@@ -33,7 +33,7 @@ class TestDocument(unittest.TestCase):
     def test_document_id_is_uuid(self):
         self.assertIsInstance(self.document.document_id, UUID)
 
-    def test_each_document_has_unique_id(self):
+    def test_different_content_has_different_document_id(self):
         another_document = Document(
             filename="Lecture_15_RAG.pdf",
             source_path=Path("data/documents/Lecture_15_RAG.pdf"),
@@ -45,6 +45,59 @@ class TestDocument(unittest.TestCase):
             self.document.document_id,
             another_document.document_id
         )
+
+    def test_identical_content_has_same_document_id(self):
+        another_document = Document(
+            filename="renamed_lecture.pdf",
+            source_path=Path("another/location/renamed_lecture.pdf"),
+            file_hash=VALID_HASH,
+            file_size_bytes=102400,
+        )
+
+        self.assertEqual(
+            self.document.document_id,
+            another_document.document_id
+        )
+
+    def test_document_id_is_deterministic_across_instances(self):
+        first = Document(
+            filename="lecture.pdf",
+            source_path=Path("data/lecture.pdf"),
+            file_hash=VALID_HASH,
+            file_size_bytes=100,
+        )
+
+        second = Document(
+            filename="lecture.pdf",
+            source_path=Path("data/lecture.pdf"),
+            file_hash=VALID_HASH,
+            file_size_bytes=100,
+        )
+
+        self.assertEqual(first.document_id, second.document_id)
+
+    def test_explicit_document_id_is_preserved(self):
+        custom_id = UUID("12345678-1234-5678-1234-567812345678")
+
+        document = Document(
+            filename="lecture.pdf",
+            source_path=Path("data/lecture.pdf"),
+            file_hash=VALID_HASH,
+            file_size_bytes=100,
+            document_id=custom_id,
+        )
+
+        self.assertEqual(document.document_id, custom_id)
+
+    def test_invalid_explicit_document_id_is_rejected(self):
+        with self.assertRaises(ValueError):
+            Document(
+                filename="lecture.pdf",
+                source_path=Path("data/lecture.pdf"),
+                file_hash=VALID_HASH,
+                file_size_bytes=100,
+                document_id="invalid",
+            )
 
     def test_default_timestamp_is_utc_aware(self):
         self.assertIsNotNone(self.document.created_at.tzinfo)

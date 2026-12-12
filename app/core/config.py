@@ -242,6 +242,8 @@ class Settings(BaseSettings):
         default=0.05,
         gt=0,
     )
+    # Retrieval relevance evaluation
+    minimum_relevance_score: float = Field(default=-3.68213, allow_inf_nan=False,)
 
 
 @lru_cache

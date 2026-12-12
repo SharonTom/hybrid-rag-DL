@@ -1,6 +1,7 @@
 
 from uuid import uuid4
 
+from app.core.config import get_settings
 from app.models.chunk import Chunk
 from app.models.retrieval import (
     RetrievalResponse,
@@ -32,15 +33,18 @@ def create_result(text, score, rank):
 
 
 def main():
-    print("Starting relevance evaluator integration check...")
+    print("Starting configured relevance evaluator integration check...")
+
+    settings = get_settings()
+    threshold = settings.minimum_relevance_score
+
+    print(f"Configured minimum relevance score: {threshold}")
 
     evaluator = RelevanceEvaluator(
-        minimum_relevance_score=1.0
+        minimum_relevance_score=threshold
     )
 
-    query = (
-        "How does self-attention calculate attention scores?"
-    )
+    query = "How does self-attention calculate attention scores?"
 
     relevant_response = RetrievalResponse(
         query=query,
@@ -77,38 +81,33 @@ def main():
     )
 
     print("\nScenario 1: Relevant retrieved evidence")
-
     relevant_decision = evaluator.evaluate(relevant_response)
 
     print(f"Relevant: {relevant_decision.is_relevant}")
     print(f"Reason: {relevant_decision.reason}")
 
     if not relevant_decision.is_relevant:
-        raise AssertionError(
-            "Relevant evidence should pass the evaluator."
-        )
+        raise AssertionError("Relevant evidence should pass the evaluator.")
 
     print("Answer generation: ALLOWED")
 
     print("\nScenario 2: Irrelevant retrieved evidence")
-
     irrelevant_decision = evaluator.evaluate(irrelevant_response)
 
     print(f"Relevant: {irrelevant_decision.is_relevant}")
     print(f"Reason: {irrelevant_decision.reason}")
 
     if irrelevant_decision.is_relevant:
-        raise AssertionError(
-            "Irrelevant evidence should fail the evaluator."
-        )
+        raise AssertionError("Irrelevant evidence should fail the evaluator.")
 
     print(
         "Response: I can't answer this question "
         "based on the available documents."
     )
 
-    print("\nSTEP 7C INTEGRATION CHECK PASSED")
+    print("\nCONFIGURED RELEVANCE EVALUATOR INTEGRATION CHECK PASSED")
 
 
 if __name__ == "__main__":
     main()
+

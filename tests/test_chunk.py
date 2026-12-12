@@ -27,19 +27,100 @@ class TestChunk(unittest.TestCase):
     def test_chunk_id_is_uuid(self):
         self.assertIsInstance(self.chunk.chunk_id, UUID)
 
-    def test_each_chunk_has_unique_id(self):
+    def test_different_chunk_indexes_have_different_ids(self):
         another_chunk = Chunk(
             document_id=self.document_id,
             page_number=3,
             chunk_index=1,
-            text="Query, Key and Value representations.",
-            token_count=8,
+            text="Multi-head attention uses multiple attention heads.",
+            token_count=12,
         )
 
         self.assertNotEqual(
             self.chunk.chunk_id,
             another_chunk.chunk_id,
         )
+
+    def test_identical_chunk_input_has_same_id(self):
+        another_chunk = Chunk(
+            document_id=self.document_id,
+            page_number=3,
+            chunk_index=0,
+            text="Multi-head attention uses multiple attention heads.",
+            token_count=12,
+        )
+
+        self.assertEqual(
+            self.chunk.chunk_id,
+            another_chunk.chunk_id,
+        )
+
+    def test_whitespace_variations_have_same_id(self):
+        another_chunk = Chunk(
+            document_id=self.document_id,
+            page_number=3,
+            chunk_index=0,
+            text="Multi-head   attention\nuses multiple attention heads.",
+            token_count=12,
+        )
+
+        self.assertEqual(
+            self.chunk.chunk_id,
+            another_chunk.chunk_id,
+        )
+
+    def test_different_content_has_different_id(self):
+        another_chunk = Chunk(
+            document_id=self.document_id,
+            page_number=3,
+            chunk_index=0,
+            text="Self-attention computes relationships between tokens.",
+            token_count=10,
+        )
+
+        self.assertNotEqual(
+            self.chunk.chunk_id,
+            another_chunk.chunk_id,
+        )
+
+    def test_different_documents_have_different_chunk_ids(self):
+        another_chunk = Chunk(
+            document_id=uuid4(),
+            page_number=3,
+            chunk_index=0,
+            text="Multi-head attention uses multiple attention heads.",
+            token_count=12,
+        )
+
+        self.assertNotEqual(
+            self.chunk.chunk_id,
+            another_chunk.chunk_id,
+        )
+
+    def test_explicit_chunk_id_is_preserved(self):
+        custom_id = UUID("12345678-1234-5678-1234-567812345678")
+
+        chunk = Chunk(
+            document_id=self.document_id,
+            page_number=3,
+            chunk_index=0,
+            text="Attention mechanism.",
+            token_count=5,
+            chunk_id=custom_id,
+        )
+
+        self.assertEqual(chunk.chunk_id, custom_id)
+
+    def test_invalid_explicit_chunk_id_is_rejected(self):
+        with self.assertRaises(ValueError):
+            Chunk(
+                document_id=self.document_id,
+                page_number=1,
+                chunk_index=0,
+                text="Some content.",
+                token_count=5,
+                chunk_id="invalid",
+            )
 
     def test_default_metadata_is_empty(self):
         self.assertEqual(self.chunk.metadata, {})

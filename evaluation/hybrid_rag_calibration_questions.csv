@@ -1,0 +1,31 @@
+﻿question_id,question,expected_label,source_document,supporting_evidence_or_rationale
+Q001,"How are query, key, and value matrices produced from the input sequence in self-attention?",ANSWERABLE,01_attention_mechanisms.pdf,"Q = XW_Q, K = XW_K, V = XW_V."
+Q002,Why does scaled dot-product attention divide query-key scores by sqrt(d_k)?,ANSWERABLE,01_attention_mechanisms.pdf,It controls dot-product magnitude and avoids excessively peaked softmax distributions.
+Q003,How does a causal mask affect attention in an autoregressive decoder?,ANSWERABLE,01_attention_mechanisms.pdf,It prevents positions from attending to future positions by masking logits before softmax.
+Q004,What happens after multiple attention-head outputs are concatenated?,ANSWERABLE,01_attention_mechanisms.pdf,The concatenated outputs are projected back to the model dimension.
+Q005,What are the main sublayers in a typical Transformer encoder layer?,ANSWERABLE,02_transformer_architecture.pdf,"Multi-head self-attention and a position-wise feed-forward network, with residual connections and normalization."
+Q006,How does cross-attention differ from masked self-attention in an encoder-decoder Transformer?,ANSWERABLE,02_transformer_architecture.pdf,Cross-attention uses decoder states as queries and encoder outputs as keys and values; masked self-attention blocks future decoder positions.
+Q007,Why do Transformers need positional information?,ANSWERABLE,02_transformer_architecture.pdf,Self-attention alone is permutation-equivariant and does not inherently encode token order.
+Q008,How do top-k and top-p sampling differ?,ANSWERABLE,02_transformer_architecture.pdf,Top-k samples from the k most likely tokens; top-p samples from the smallest set reaching cumulative probability p.
+Q009,What is the basic parameter update rule for gradient descent?,ANSWERABLE,03_optimization_and_regularization.pdf,theta_new = theta_old - eta times the gradient of the loss.
+Q010,"How do batch, stochastic, and mini-batch gradient descent differ?",ANSWERABLE,03_optimization_and_regularization.pdf,"They use the entire training set, one example, or a subset of examples to compute each gradient."
+Q011,How do L1 and L2 regularization differ?,ANSWERABLE,03_optimization_and_regularization.pdf,L1 penalizes absolute parameter values and can encourage sparsity; L2 penalizes squared parameter values.
+Q012,What training/validation pattern can indicate overfitting?,ANSWERABLE,03_optimization_and_regularization.pdf,Training loss decreases while validation performance stops improving or becomes worse.
+Q013,What is the output-height formula for a 2D convolution?,ANSWERABLE,04_convolutional_neural_networks.pdf,floor((H + 2P - K)/S) + 1.
+Q014,"For a 32x32 input, 3x3 kernel, padding 1 and stride 2, what is the output spatial size?",ANSWERABLE,04_convolutional_neural_networks.pdf,16x16.
+Q015,How does max pooling differ from average pooling?,ANSWERABLE,04_convolutional_neural_networks.pdf,Max pooling returns the maximum in each window; average pooling returns the average.
+Q016,What does parameter sharing mean in a CNN?,ANSWERABLE,04_convolutional_neural_networks.pdf,The same filter weights are reused at multiple spatial locations.
+Q017,How is precision calculated for a binary classifier?,ANSWERABLE,05_evaluation_metrics_for_ml.pdf,TP/(TP+FP).
+Q018,What does mean reciprocal rank measure?,ANSWERABLE,05_evaluation_metrics_for_ml.pdf,It averages the reciprocal rank of the first relevant result across queries.
+Q019,Why should a threshold be selected on validation data rather than repeatedly tuned on test data?,ANSWERABLE,05_evaluation_metrics_for_ml.pdf,Repeated test-set tuning leaks test information and makes final evaluation optimistic.
+Q020,Why are raw cross-encoder ranking scores not automatically probabilities?,ANSWERABLE,05_evaluation_metrics_for_ml.pdf,Raw ranking scores are not necessarily probabilities; logits can be negative or positive and require task-specific calibration.
+Q021,What exact learning-rate schedule does the IIT Bombay instructor use in the official course implementation?,UNANSWERABLE,,The generated corpus does not identify an official instructor implementation or schedule.
+Q022,Which GPU model and CUDA version trained the largest experiment in the original Transformer paper?,UNANSWERABLE,,The generated documents do not provide hardware details for the original Transformer experiments.
+Q023,What is the current enrollment count for the IIT Bombay Deep Learning course?,UNANSWERABLE,,The corpus contains no current enrollment data.
+Q024,What is the exact examination date and grading weight for the next IIT Bombay Deep Learning end-semester examination?,UNANSWERABLE,,The generated notes contain no examination schedule or grading policy.
+Q025,Which proprietary dataset and license were used to train BAAI/bge-small-en-v1.5?,UNANSWERABLE,,The corpus does not document the BGE model's training data or license.
+Q026,What is the exact parameter count of ResNet-152?,UNANSWERABLE,,"CNN concepts are covered, but this architecture and its parameter count are not documented."
+Q027,What are the numerical default beta coefficients of Adam in the original paper?,UNANSWERABLE,,"Adam is described conceptually, but the beta coefficient values are not provided."
+Q028,Derive the full backpropagation gradients for a two-layer Transformer encoder with layer normalization.,UNANSWERABLE,,The notes describe Transformer architecture but do not provide these detailed derivations.
+Q029,What exact perplexity did GPT-3 achieve on the Penn Treebank test set?,UNANSWERABLE,,The corpus does not cover GPT-3 benchmark results or Penn Treebank perplexity.
+Q030,Which fitted calibration parameters convert cross-encoder/ms-marco-MiniLM-L6-v2 logits into probabilities for this corpus?,UNANSWERABLE,,The notes explain calibration but contain no fitted model or corpus-specific parameters.

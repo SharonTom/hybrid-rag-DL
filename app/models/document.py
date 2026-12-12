@@ -2,19 +2,21 @@
 """
 Document domain model.
 
-Defines the identity, file metadata and lifecycle status of a
-document registered in the Hybrid RAG application.
-
-This module contains domain-level definitions only. It does not
-depend on databases, APIs, vector stores or PDF processing libraries.
+Defines document identity, file metadata and lifecycle status.
+Document identity is deterministic and derived from the file's
+SHA-256 content hash.
 """
 
+import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from enum import Enum
 from pathlib import Path
-from uuid import UUID, uuid4
-import re
+from uuid import UUID, uuid5
+from enum import Enum
+
+
+# Fixed namespace: must remain unchanged to preserve document identities.
+DOCUMENT_ID_NAMESPACE = UUID("6f1d4c2a-8b73-4e95-a621-3c9f0d7b52e8")
 
 
 class DocumentStatus(str, Enum):
@@ -35,14 +37,14 @@ class Document:
     file_hash: str
     file_size_bytes: int
 
-    document_id: UUID = field(default_factory=uuid4)
+    document_id: UUID | None = None
     created_at: datetime = field(
         default_factory=lambda: datetime.now(timezone.utc)
     )
     status: DocumentStatus = DocumentStatus.REGISTERED
 
     def __post_init__(self) -> None:
-        """Validate document metadata after object creation."""
+        """Validate metadata and derive a deterministic document ID."""
 
         self.source_path = Path(self.source_path)
 
@@ -52,14 +54,31 @@ class Document:
         if not self.source_path.name:
             raise ValueError("Document source path must identify a file.")
 
-        if not re.fullmatch(r"[a-fA-F0-9]{64}", self.file_hash):
+        if not isinstance(self.file_hash, str) or not re.fullmatch(
+            r"[a-fA-F0-9]{64}", self.file_hash
+        ):
             raise ValueError("file_hash must be a valid SHA-256 hex digest.")
 
-        if self.file_size_bytes <= 0:
-            raise ValueError("Document file size must be greater than zero.")
+        if (
+            isinstance(self.file_size_bytes, bool)
+            or not isinstance(self.file_size_bytes, int)
+            or self.file_size_bytes <= 0
+        ):
+            raise ValueError("file_size_bytes must be a positive integer.")
+
+        if not isinstance(self.created_at, datetime):
+            raise ValueError("created_at must be a datetime.")
 
         if self.created_at.tzinfo is None:
             raise ValueError("created_at must be timezone-aware.")
 
         if not isinstance(self.status, DocumentStatus):
             raise ValueError("status must be a valid DocumentStatus.")
+
+        if self.document_id is None:
+            self.document_id = uuid5(
+                DOCUMENT_ID_NAMESPACE,
+                self.file_hash.lower(),
+            )
+        elif not isinstance(self.document_id, UUID):
+            raise ValueError("document_id must be a UUID.")

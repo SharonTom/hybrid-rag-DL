@@ -1,0 +1,212 @@
+[
+  {
+    "question_id":"Q001",
+    "question":"How are query, key, and value matrices produced from the input sequence in self-attention?",
+    "expected_label":"ANSWERABLE",
+    "source_document":"01_attention_mechanisms.pdf",
+    "supporting_evidence_or_rationale":"Q = XW_Q, K = XW_K, V = XW_V."
+  },
+  {
+    "question_id":"Q002",
+    "question":"Why does scaled dot-product attention divide query-key scores by sqrt(d_k)?",
+    "expected_label":"ANSWERABLE",
+    "source_document":"01_attention_mechanisms.pdf",
+    "supporting_evidence_or_rationale":"It controls dot-product magnitude and avoids excessively peaked softmax distributions."
+  },
+  {
+    "question_id":"Q003",
+    "question":"How does a causal mask affect attention in an autoregressive decoder?",
+    "expected_label":"ANSWERABLE",
+    "source_document":"01_attention_mechanisms.pdf",
+    "supporting_evidence_or_rationale":"It prevents positions from attending to future positions by masking logits before softmax."
+  },
+  {
+    "question_id":"Q004",
+    "question":"What happens after multiple attention-head outputs are concatenated?",
+    "expected_label":"ANSWERABLE",
+    "source_document":"01_attention_mechanisms.pdf",
+    "supporting_evidence_or_rationale":"The concatenated outputs are projected back to the model dimension."
+  },
+  {
+    "question_id":"Q005",
+    "question":"What are the main sublayers in a typical Transformer encoder layer?",
+    "expected_label":"ANSWERABLE",
+    "source_document":"02_transformer_architecture.pdf",
+    "supporting_evidence_or_rationale":"Multi-head self-attention and a position-wise feed-forward network, with residual connections and normalization."
+  },
+  {
+    "question_id":"Q006",
+    "question":"How does cross-attention differ from masked self-attention in an encoder-decoder Transformer?",
+    "expected_label":"ANSWERABLE",
+    "source_document":"02_transformer_architecture.pdf",
+    "supporting_evidence_or_rationale":"Cross-attention uses decoder states as queries and encoder outputs as keys and values; masked self-attention blocks future decoder positions."
+  },
+  {
+    "question_id":"Q007",
+    "question":"Why do Transformers need positional information?",
+    "expected_label":"ANSWERABLE",
+    "source_document":"02_transformer_architecture.pdf",
+    "supporting_evidence_or_rationale":"Self-attention alone is permutation-equivariant and does not inherently encode token order."
+  },
+  {
+    "question_id":"Q008",
+    "question":"How do top-k and top-p sampling differ?",
+    "expected_label":"ANSWERABLE",
+    "source_document":"02_transformer_architecture.pdf",
+    "supporting_evidence_or_rationale":"Top-k samples from the k most likely tokens; top-p samples from the smallest set reaching cumulative probability p."
+  },
+  {
+    "question_id":"Q009",
+    "question":"What is the basic parameter update rule for gradient descent?",
+    "expected_label":"ANSWERABLE",
+    "source_document":"03_optimization_and_regularization.pdf",
+    "supporting_evidence_or_rationale":"theta_new = theta_old - eta times the gradient of the loss."
+  },
+  {
+    "question_id":"Q010",
+    "question":"How do batch, stochastic, and mini-batch gradient descent differ?",
+    "expected_label":"ANSWERABLE",
+    "source_document":"03_optimization_and_regularization.pdf",
+    "supporting_evidence_or_rationale":"They use the entire training set, one example, or a subset of examples to compute each gradient."
+  },
+  {
+    "question_id":"Q011",
+    "question":"How do L1 and L2 regularization differ?",
+    "expected_label":"ANSWERABLE",
+    "source_document":"03_optimization_and_regularization.pdf",
+    "supporting_evidence_or_rationale":"L1 penalizes absolute parameter values and can encourage sparsity; L2 penalizes squared parameter values."
+  },
+  {
+    "question_id":"Q012",
+    "question":"What training\/validation pattern can indicate overfitting?",
+    "expected_label":"ANSWERABLE",
+    "source_document":"03_optimization_and_regularization.pdf",
+    "supporting_evidence_or_rationale":"Training loss decreases while validation performance stops improving or becomes worse."
+  },
+  {
+    "question_id":"Q013",
+    "question":"What is the output-height formula for a 2D convolution?",
+    "expected_label":"ANSWERABLE",
+    "source_document":"04_convolutional_neural_networks.pdf",
+    "supporting_evidence_or_rationale":"floor((H + 2P - K)\/S) + 1."
+  },
+  {
+    "question_id":"Q014",
+    "question":"For a 32x32 input, 3x3 kernel, padding 1 and stride 2, what is the output spatial size?",
+    "expected_label":"ANSWERABLE",
+    "source_document":"04_convolutional_neural_networks.pdf",
+    "supporting_evidence_or_rationale":"16x16."
+  },
+  {
+    "question_id":"Q015",
+    "question":"How does max pooling differ from average pooling?",
+    "expected_label":"ANSWERABLE",
+    "source_document":"04_convolutional_neural_networks.pdf",
+    "supporting_evidence_or_rationale":"Max pooling returns the maximum in each window; average pooling returns the average."
+  },
+  {
+    "question_id":"Q016",
+    "question":"What does parameter sharing mean in a CNN?",
+    "expected_label":"ANSWERABLE",
+    "source_document":"04_convolutional_neural_networks.pdf",
+    "supporting_evidence_or_rationale":"The same filter weights are reused at multiple spatial locations."
+  },
+  {
+    "question_id":"Q017",
+    "question":"How is precision calculated for a binary classifier?",
+    "expected_label":"ANSWERABLE",
+    "source_document":"05_evaluation_metrics_for_ml.pdf",
+    "supporting_evidence_or_rationale":"TP\/(TP+FP)."
+  },
+  {
+    "question_id":"Q018",
+    "question":"What does mean reciprocal rank measure?",
+    "expected_label":"ANSWERABLE",
+    "source_document":"05_evaluation_metrics_for_ml.pdf",
+    "supporting_evidence_or_rationale":"It averages the reciprocal rank of the first relevant result across queries."
+  },
+  {
+    "question_id":"Q019",
+    "question":"Why should a threshold be selected on validation data rather than repeatedly tuned on test data?",
+    "expected_label":"ANSWERABLE",
+    "source_document":"05_evaluation_metrics_for_ml.pdf",
+    "supporting_evidence_or_rationale":"Repeated test-set tuning leaks test information and makes final evaluation optimistic."
+  },
+  {
+    "question_id":"Q020",
+    "question":"Why are raw cross-encoder ranking scores not automatically probabilities?",
+    "expected_label":"ANSWERABLE",
+    "source_document":"05_evaluation_metrics_for_ml.pdf",
+    "supporting_evidence_or_rationale":"Raw ranking scores are not necessarily probabilities; logits can be negative or positive and require task-specific calibration."
+  },
+  {
+    "question_id":"Q021",
+    "question":"What exact learning-rate schedule does the IIT Bombay instructor use in the official course implementation?",
+    "expected_label":"UNANSWERABLE",
+    "source_document":"",
+    "supporting_evidence_or_rationale":"The generated corpus does not identify an official instructor implementation or schedule."
+  },
+  {
+    "question_id":"Q022",
+    "question":"Which GPU model and CUDA version trained the largest experiment in the original Transformer paper?",
+    "expected_label":"UNANSWERABLE",
+    "source_document":"",
+    "supporting_evidence_or_rationale":"The generated documents do not provide hardware details for the original Transformer experiments."
+  },
+  {
+    "question_id":"Q023",
+    "question":"What is the current enrollment count for the IIT Bombay Deep Learning course?",
+    "expected_label":"UNANSWERABLE",
+    "source_document":"",
+    "supporting_evidence_or_rationale":"The corpus contains no current enrollment data."
+  },
+  {
+    "question_id":"Q024",
+    "question":"What is the exact examination date and grading weight for the next IIT Bombay Deep Learning end-semester examination?",
+    "expected_label":"UNANSWERABLE",
+    "source_document":"",
+    "supporting_evidence_or_rationale":"The generated notes contain no examination schedule or grading policy."
+  },
+  {
+    "question_id":"Q025",
+    "question":"Which proprietary dataset and license were used to train BAAI\/bge-small-en-v1.5?",
+    "expected_label":"UNANSWERABLE",
+    "source_document":"",
+    "supporting_evidence_or_rationale":"The corpus does not document the BGE model's training data or license."
+  },
+  {
+    "question_id":"Q026",
+    "question":"What is the exact parameter count of ResNet-152?",
+    "expected_label":"UNANSWERABLE",
+    "source_document":"",
+    "supporting_evidence_or_rationale":"CNN concepts are covered, but this architecture and its parameter count are not documented."
+  },
+  {
+    "question_id":"Q027",
+    "question":"What are the numerical default beta coefficients of Adam in the original paper?",
+    "expected_label":"UNANSWERABLE",
+    "source_document":"",
+    "supporting_evidence_or_rationale":"Adam is described conceptually, but the beta coefficient values are not provided."
+  },
+  {
+    "question_id":"Q028",
+    "question":"Derive the full backpropagation gradients for a two-layer Transformer encoder with layer normalization.",
+    "expected_label":"UNANSWERABLE",
+    "source_document":"",
+    "supporting_evidence_or_rationale":"The notes describe Transformer architecture but do not provide these detailed derivations."
+  },
+  {
+    "question_id":"Q029",
+    "question":"What exact perplexity did GPT-3 achieve on the Penn Treebank test set?",
+    "expected_label":"UNANSWERABLE",
+    "source_document":"",
+    "supporting_evidence_or_rationale":"The corpus does not cover GPT-3 benchmark results or Penn Treebank perplexity."
+  },
+  {
+    "question_id":"Q030",
+    "question":"Which fitted calibration parameters convert cross-encoder\/ms-marco-MiniLM-L6-v2 logits into probabilities for this corpus?",
+    "expected_label":"UNANSWERABLE",
+    "source_document":"",
+    "supporting_evidence_or_rationale":"The notes explain calibration but contain no fitted model or corpus-specific parameters."
+  }
+]
