@@ -21,7 +21,7 @@ class RetrievalSource(str, Enum):
     """Identifies the retrieval strategy that produced a result."""
 
     DENSE = "dense"
-    BM25 = "bm25"
+    BM25 = "BM25"
     HYBRID = "hybrid"
 
 

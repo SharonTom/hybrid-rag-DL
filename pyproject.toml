@@ -10,6 +10,9 @@ dependencies = [
     "pydantic>=2.14,<3.0",
     "pydantic-settings>=2.14,<3.0",
     "pymupdf>=1.26,<2.0",
+    "pytest>=9.2.0",
+    "qdrant-client>=1.20.0",
+    "rank-bm25>=0.2.2",
     "sentence-transformers>=6.3.0",
     "torch>=2.15.0",
     "transformers>=5.27.0",
@@ -20,6 +23,11 @@ package = false
 
 [tool.uv.sources]
 torch = { index = "pytorch" }
+qdrant-client = { index = "pypi" }
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
 
 [[tool.uv.index]]
 name = "pytorch"
