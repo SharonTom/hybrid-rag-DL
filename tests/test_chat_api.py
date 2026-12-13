@@ -150,3 +150,21 @@ def test_extractive_generator_without_usable_sentences():
     generated = ExtractiveAnswerGenerator().generate("q", [Evidence(1, "Too short.")])
     assert generated.text == ""
     assert generated.cited_numbers == ()
+
+
+def test_chat_reports_retrieval_metrics():
+    client, _ = make_client()
+    with client:
+        everything = client.post("/api/chat", json={"question": "attention scores"}).json()
+        scoped = client.post(
+            "/api/chat", json={"question": "attention scores", "document_id": str(DOC_A)}
+        ).json()
+        weak_client, _ = make_client(scores=(-6.0, -7.0, -8.0))
+    with weak_client:
+        abstained = weak_client.post("/api/chat", json={"question": "world cup"}).json()
+
+    assert everything["metrics"]["chunks_searched"] == 3
+    assert everything["metrics"]["top_relevance_score"] == 5.0
+    assert scoped["metrics"]["chunks_searched"] == 2
+    # Metrics are still reported when the answer abstains.
+    assert abstained["metrics"]["top_relevance_score"] == -6.0
