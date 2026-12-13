@@ -113,6 +113,7 @@ STYLES = """
   details[open] .hr-preview {display: none;}
   details[open] .hr-full {display: block;}
 
+  .hr-scope {color: #9CA3AF; font-size: 0.82rem;}
   .hr-hint {color: #9CA3AF; font-size: 0.8rem; margin: 1.1rem 0 0.5rem;}
   .st-key-examples button {border-radius: 999px; background: #fff; border: 1px solid #E5E7EB;
                            color: #374151; font-size: 0.85rem; min-height: 2.3rem;
@@ -157,10 +158,9 @@ def load_documents():
     return response.json()
 
 
-def ask(question, document_id):
+def ask(question):
+    """Ask across all indexed documents."""
     payload = {"question": question}
-    if document_id:
-        payload["document_id"] = document_id
     response = httpx.post(f"{API_URL}/api/chat", json=payload, timeout=120)
     if response.status_code != 200:
         try:
@@ -234,10 +234,6 @@ st.markdown(
 if api_error:
     st.error(f"Can't reach the API at {API_URL}. Is it running? ({api_error})")
 
-scope_options = {"All documents": None} | {
-    d["filename"]: d["document_id"] for d in documents
-}
-
 # Questions the sample PDFs answer well; shown as chips on the empty page.
 EXAMPLES = [
     "How does multi-head attention work?",
@@ -303,22 +299,16 @@ with left:
             label_visibility="collapsed",
             key="question",
         )
-        col_scope, col_button = st.columns([3, 1], vertical_alignment="center")
-        with col_scope:
-            # Search everything by default; picking a document is opt-in.
-            limit = st.toggle("Limit to one document", disabled=not documents)
+        col_hint, col_button = st.columns([3, 1], vertical_alignment="center")
+        with col_hint:
+            if documents:
+                st.markdown(
+                    f'<div class="hr-scope">Searches all {len(documents)} documents</div>',
+                    unsafe_allow_html=True,
+                )
         with col_button:
             submitted = st.button(
                 "Ask", type="primary", disabled=not documents, use_container_width=True
-            )
-        scope = None
-        if limit:
-            scope = st.selectbox(
-                "Document",
-                list(scope_options)[1:],
-                label_visibility="collapsed",
-                placeholder="Choose a document",
-                index=None,
             )
 
     if submitted or st.session_state.pop("run_now", False):
@@ -327,9 +317,7 @@ with left:
         else:
             with st.spinner("Searching the documents…"):
                 try:
-                    st.session_state.result = ask(
-                        question.strip(), scope_options.get(scope)
-                    )
+                    st.session_state.result = ask(question.strip())
                     remember(st.session_state.result)
                 except Exception as exc:
                     st.session_state.result = None
