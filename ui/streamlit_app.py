@@ -23,7 +23,9 @@ st.set_page_config(page_title="Hybrid RAG · Team Scarlet", page_icon="📄", la
 STYLES = """
 <style>
   #MainMenu, footer {visibility: hidden;}
-  [data-testid="stHeader"] {display: none;}
+  [data-testid="stHeader"] {background: transparent; pointer-events: none;}
+  [data-testid="stHeader"] button {pointer-events: auto;}
+  [data-testid="stToolbar"] {display: none;}
   .block-container {padding-top: 0; padding-bottom: 3rem; max-width: 1240px;}
 
   .hr-topbar {position: relative; display: flex; align-items: center; gap: 0.75rem;
@@ -66,7 +68,8 @@ STYLES = """
   .hr-metric b {color: #1F2430; font-weight: 600;}
 
   .st-key-cites {position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto;
-                 padding-right: 0.25rem;}
+                 padding: 0 0.25rem 0.5rem 0;}
+  .st-key-cites .stMarkdown {padding-bottom: 1rem;}
   [data-testid="stHorizontalBlock"]:has(.st-key-cites) {align-items: flex-start;}
   .hr-label-top {margin-top: 0;}
   .hr-empty {color: #9CA3AF; font-size: 0.88rem; border: 1px dashed #D1D5DB; border-radius: 12px;
@@ -96,6 +99,24 @@ STYLES = """
             max-height: 14rem; overflow-y: auto;}
   details[open] .hr-preview {display: none;}
   details[open] .hr-full {display: block;}
+
+  .hr-hint {color: #9CA3AF; font-size: 0.8rem; margin: 1.1rem 0 0.5rem;}
+  .st-key-examples button {border-radius: 999px; background: #fff; border: 1px solid #E5E7EB;
+                           color: #374151; font-size: 0.85rem; min-height: 2.3rem;
+                           justify-content: flex-start; text-align: left;}
+  .st-key-examples {flex-wrap: wrap;}
+  .st-key-examples button p {white-space: normal;}
+  .st-key-examples button:hover {border-color: #9E1B32; color: #9E1B32; background: #F8E9EC;}
+
+  [data-testid="stSidebar"] {background: #fff; border-right: 1px solid #E5E7EB;}
+  [data-testid="stSidebar"] .hr-label {margin-top: 0.5rem;}
+  .st-key-history button {justify-content: flex-start; text-align: left; font-size: 0.85rem;
+                          color: #374151; padding: 0.35rem 0.6rem; border-radius: 8px;
+                          width: 100%;}
+  .st-key-history button:hover {background: #F8E9EC; color: #9E1B32;}
+  .st-key-history button p {display: -webkit-box; -webkit-line-clamp: 2;
+                            -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4;}
+  .hr-side-empty {color: #9CA3AF; font-size: 0.82rem; line-height: 1.5;}
 
   .hr-docs {display: flex; flex-wrap: wrap; gap: 0.5rem;}
   .hr-doc {background: #fff; border: 1px solid #E5E7EB; border-radius: 10px;
@@ -181,6 +202,34 @@ scope_options = {"All documents": None} | {
     d["filename"]: d["document_id"] for d in documents
 }
 
+# Questions the sample PDFs answer well; shown as chips on the empty page.
+EXAMPLES = [
+    "How does multi-head attention work?",
+    "What does dropout do during training?",
+    "What is a convolutional neural network designed for?",
+    "What is the difference between precision and recall?",
+]
+HISTORY_LIMIT = 10
+
+st.session_state.setdefault("history", [])
+
+
+def pick_example(text):
+    st.session_state.question = text
+    st.session_state.run_now = True
+
+
+def open_history(index):
+    entry = st.session_state.history[index]
+    st.session_state.result = entry
+    st.session_state.question = entry["question"]
+
+
+def remember(result):
+    history = [h for h in st.session_state.history if h["question"] != result["question"]]
+    st.session_state.history = [result, *history][:HISTORY_LIMIT]
+
+
 left, right = st.columns([3, 2], gap="large")
 
 with left:
@@ -190,6 +239,7 @@ with left:
             height=90,
             placeholder="e.g. What is scaled dot-product attention?",
             label_visibility="collapsed",
+            key="question",
         )
         col_scope, col_button = st.columns([3, 1], vertical_alignment="center")
         with col_scope:
@@ -209,7 +259,7 @@ with left:
                 index=None,
             )
 
-    if submitted:
+    if submitted or st.session_state.pop("run_now", False):
         if not question.strip():
             st.warning("Type a question first.")
         else:
@@ -218,11 +268,22 @@ with left:
                     st.session_state.result = ask(
                         question.strip(), scope_options.get(scope)
                     )
+                    remember(st.session_state.result)
                 except Exception as exc:
                     st.session_state.result = None
                     st.error(f"Something went wrong: {exc}")
 
     result = st.session_state.get("result")
+    if not result and documents:
+        st.markdown('<div class="hr-hint">Try one of these</div>', unsafe_allow_html=True)
+        with st.container(key="examples", horizontal=True, gap="small"):
+            for i, example in enumerate(EXAMPLES):
+                st.button(
+                    example,
+                    key=f"example-{i}",
+                    on_click=pick_example,
+                    args=(example,),
+                )
     if result:
         st.markdown('<div class="hr-label">Answer</div>', unsafe_allow_html=True)
         if result["answered"]:
@@ -287,5 +348,25 @@ with right, st.container(key="cites"):
         st.markdown(
             f'<div class="hr-label hr-label-top">Citations</div>'
             f'<div class="hr-empty">{msg}</div>',
+            unsafe_allow_html=True,
+        )
+
+# Rendered last so a question asked in this run is already in the list.
+with st.sidebar:
+    st.markdown('<div class="hr-label">Recent questions</div>', unsafe_allow_html=True)
+    if st.session_state.history:
+        with st.container(key="history"):
+            for i, entry in enumerate(st.session_state.history):
+                st.button(
+                    entry["question"],
+                    key=f"history-{i}",
+                    type="tertiary",
+                    on_click=open_history,
+                    args=(i,),
+                )
+    else:
+        st.markdown(
+            '<div class="hr-side-empty">Questions you ask will show up here, '
+            "so you can jump back to an earlier answer.</div>",
             unsafe_allow_html=True,
         )
