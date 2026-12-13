@@ -25,3 +25,6 @@ dist/
 
 # Logs
 *.log
+
+# Q&A UI recent questions (local only)
+data/ui_recent_questions.json

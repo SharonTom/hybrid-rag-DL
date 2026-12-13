@@ -8,8 +8,10 @@ The UI only talks to the API and never sees provider keys.
 """
 
 import html
+import json
 import os
 import re
+from pathlib import Path
 
 import httpx
 import streamlit as st
@@ -28,8 +30,12 @@ STYLES = """
   /* Hide the toolbar's menu items but keep it: it holds the button that reopens the sidebar. */
   [data-testid="stToolbarActions"], [data-testid="stMainMenu"],
   [data-testid="stAppDeployButton"] {display: none;}
-  [data-testid="stExpandSidebarButton"] {background: #fff; border: 1px solid #E5E7EB;
-                                         border-radius: 8px; color: #9E1B32;}
+  /* Sidebar toggle: always visible, not only on hover. */
+  [data-testid="stExpandSidebarButton"],
+  [data-testid="stSidebarCollapseButton"] button {background: #fff; border: 1px solid #E5E7EB;
+                                                  border-radius: 8px; color: #9E1B32;}
+  [data-testid="stSidebarCollapseButton"],
+  [data-testid="stSidebarCollapseButton"] * {visibility: visible !important;}
   .block-container {padding-top: 0; padding-bottom: 3rem; max-width: 1240px;}
 
   .hr-topbar {position: relative; display: flex; align-items: center; gap: 0.75rem;
@@ -241,7 +247,32 @@ EXAMPLES = [
 ]
 HISTORY_LIMIT = 10
 
-st.session_state.setdefault("history", [])
+# Saved to a local file so the list survives page reloads and restarts.
+HISTORY_FILE = Path(
+    os.environ.get(
+        "HYBRID_RAG_UI_HISTORY",
+        Path(__file__).resolve().parent.parent / "data" / "ui_recent_questions.json",
+    )
+)
+
+
+def load_history():
+    try:
+        return json.loads(HISTORY_FILE.read_text())[:HISTORY_LIMIT]
+    except (OSError, ValueError):
+        return []
+
+
+def save_history(history):
+    try:
+        HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
+        HISTORY_FILE.write_text(json.dumps(history))
+    except OSError:
+        pass  # Keeping the list in memory is enough if the file can't be written.
+
+
+if "history" not in st.session_state:
+    st.session_state.history = load_history()
 
 
 def pick_example(text):
@@ -258,6 +289,7 @@ def open_history(index):
 def remember(result):
     history = [h for h in st.session_state.history if h["question"] != result["question"]]
     st.session_state.history = [result, *history][:HISTORY_LIMIT]
+    save_history(st.session_state.history)
 
 
 left, right = st.columns([3, 2], gap="large")
