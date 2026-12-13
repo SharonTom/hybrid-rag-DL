@@ -7,7 +7,9 @@ Set HYBRID_RAG_API_URL if the API isn't on http://127.0.0.1:8000.
 The UI only talks to the API and never sees provider keys.
 """
 
+import html
 import os
+import re
 
 import httpx
 import streamlit as st
@@ -17,7 +19,60 @@ API_URL = os.environ.get("HYBRID_RAG_API_URL", "http://127.0.0.1:8000").rstrip("
 PUBLIC_API_URL = os.environ.get("HYBRID_RAG_PUBLIC_API_URL", API_URL).rstrip("/")
 
 st.set_page_config(page_title="Hybrid RAG", page_icon="📄", layout="centered")
-st.title("Hybrid RAG")
+
+STYLES = """
+<style>
+  #MainMenu, header [data-testid="stToolbar"], footer {visibility: hidden;}
+  .block-container {padding-top: 3rem; padding-bottom: 4rem; max-width: 760px;}
+
+  .hr-header {margin-bottom: 1.5rem;}
+  .hr-title {font-size: 2rem; line-height: 1.2; display: flex; align-items: center; font-weight: 700; letter-spacing: -0.02em; margin: 0;}
+  .hr-sub {color: #6B7280; font-size: 0.95rem; margin-top: 0.25rem;}
+  .hr-status {display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem;
+              color: #374151; background: #fff; border: 1px solid #E5E7EB;
+              border-radius: 999px; padding: 0.15rem 0.65rem; margin-left: 0.5rem;}
+  .hr-dot {width: 7px; height: 7px; border-radius: 50%; background: #16A34A;}
+  .hr-dot.off {background: #DC2626;}
+
+  .st-key-ask {background: #fff; border: 1px solid #E5E7EB; border-radius: 14px;
+                          padding: 1.1rem 1.2rem 1rem; box-shadow: 0 1px 2px rgba(16,24,40,.04);}
+  .st-key-ask textarea {font-size: 1rem;}
+
+  .hr-label {font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em;
+             text-transform: uppercase; color: #6B7280; margin: 2rem 0 0.6rem;}
+
+  .hr-answer {background: #fff; border: 1px solid #E5E7EB; border-left: 4px solid #3B5BDB;
+              border-radius: 12px; padding: 1.1rem 1.3rem; font-size: 1.02rem; line-height: 1.7;}
+  .hr-answer.abstain {border-left-color: #D97706; color: #4B5563;}
+  .hr-cite {display: inline-block; min-width: 1.35rem; text-align: center; font-size: 0.72rem;
+            font-weight: 600; color: #3B5BDB; background: #EEF2FF; border-radius: 6px;
+            padding: 0 0.3rem; margin: 0 0.1rem; vertical-align: 0.15em; text-decoration: none !important;}
+  .hr-cite:hover {background: #DBE4FF;}
+  .hr-meta {color: #9CA3AF; font-size: 0.8rem; margin-top: 0.5rem;}
+
+  .hr-card {background: #fff; border: 1px solid #E5E7EB; border-radius: 12px;
+            padding: 0.85rem 1.1rem; margin-bottom: 0.6rem; scroll-margin-top: 2rem;}
+  .hr-card-head {display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem;}
+  .hr-num {flex: none; width: 1.6rem; height: 1.6rem; border-radius: 8px; background: #3B5BDB;
+           color: #fff; font-weight: 600; font-size: 0.8rem; display: flex;
+           align-items: center; justify-content: center;}
+  .hr-file {font-weight: 600; color: #1F2430;}
+  .hr-loc {color: #6B7280;}
+  .hr-open {margin-left: auto; font-size: 0.8rem; color: #3B5BDB !important; text-decoration: none !important;
+            white-space: nowrap;}
+  .hr-open:hover {text-decoration: underline;}
+  .hr-quote {color: #4B5563; font-size: 0.9rem; line-height: 1.6; margin: 0.6rem 0 0 2.2rem;
+             border-left: 2px solid #E5E7EB; padding-left: 0.8rem;
+             display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;}
+
+  .hr-docs {display: flex; flex-wrap: wrap; gap: 0.5rem;}
+  .hr-doc {background: #fff; border: 1px solid #E5E7EB; border-radius: 10px;
+           padding: 0.55rem 0.85rem; font-size: 0.85rem;}
+  .hr-doc a {color: #3B5BDB !important; text-decoration: none !important;}
+  .hr-doc .hr-loc {font-size: 0.8rem;}
+</style>
+"""
+st.markdown(STYLES, unsafe_allow_html=True)
 
 
 @st.cache_data(ttl=30, show_spinner=False)
@@ -45,20 +100,60 @@ def pdf_link(document_id, page):
     return f"{PUBLIC_API_URL}/api/documents/{document_id}/file#page={page}"
 
 
+def render_answer(text):
+    """Escape the answer and turn [n] markers into links to citation cards."""
+    escaped = html.escape(text)
+    return re.sub(r"\[(\d+)\]", r'<a class="hr-cite" href="#cite-\1">\1</a>', escaped)
+
+
 try:
     documents = load_documents()
+    api_error = None
 except Exception as exc:  # API down or still indexing
-    documents = []
-    st.error(f"Can't reach the API at {API_URL}. Is it running? ({exc})")
+    documents, api_error = [], exc
+
+status = (
+    f'<span class="hr-status"><span class="hr-dot"></span>{len(documents)} documents indexed</span>'
+    if documents
+    else '<span class="hr-status"><span class="hr-dot off"></span>API offline</span>'
+)
+st.markdown(
+    f'<div class="hr-header"><div class="hr-title">Hybrid RAG {status}</div>'
+    '<div class="hr-sub">Ask a question and get an answer grounded in your documents, '
+    "with the exact passages it comes from.</div></div>",
+    unsafe_allow_html=True,
+)
+if api_error:
+    st.error(f"Can't reach the API at {API_URL}. Is it running? ({api_error})")
 
 scope_options = {"All documents": None} | {
     d["filename"]: d["document_id"] for d in documents
 }
 
-with st.form("ask"):
-    question = st.text_area("Question", height=80, placeholder="Ask about your documents…")
-    scope = st.selectbox("Search in", list(scope_options), disabled=not documents)
-    submitted = st.form_submit_button("Ask", type="primary", disabled=not documents)
+with st.container(key="ask"):
+    question = st.text_area(
+        "Question",
+        height=90,
+        placeholder="e.g. What is scaled dot-product attention?",
+        label_visibility="collapsed",
+    )
+    col_scope, col_button = st.columns([3, 1], vertical_alignment="center")
+    with col_scope:
+        # Search everything by default; picking a document is opt-in.
+        limit = st.toggle("Limit to one document", disabled=not documents)
+    with col_button:
+        submitted = st.button(
+            "Ask", type="primary", disabled=not documents, use_container_width=True
+        )
+    scope = None
+    if limit:
+        scope = st.selectbox(
+            "Document",
+            list(scope_options)[1:],
+            label_visibility="collapsed",
+            placeholder="Choose a document",
+            index=None,
+        )
 
 if submitted:
     if not question.strip():
@@ -66,37 +161,57 @@ if submitted:
     else:
         with st.spinner("Searching the documents…"):
             try:
-                st.session_state.result = ask(question.strip(), scope_options[scope])
+                st.session_state.result = ask(question.strip(), scope_options.get(scope))
             except Exception as exc:
                 st.session_state.result = None
                 st.error(f"Something went wrong: {exc}")
 
 result = st.session_state.get("result")
 if result:
-    st.subheader("Answer")
+    st.markdown('<div class="hr-label">Answer</div>', unsafe_allow_html=True)
     if result["answered"]:
-        st.markdown(result["answer"])
+        body = f'<div class="hr-answer">{render_answer(result["answer"])}</div>'
     else:
-        st.warning(result["answer"])
-        if result.get("abstain_reason"):
-            st.caption(result["abstain_reason"])
-    st.caption(f"{result['latency_ms']:.0f} ms · generator: {result['generator']}")
+        reason = result.get("abstain_reason")
+        extra = f'<div class="hr-meta">{html.escape(reason)}</div>' if reason else ""
+        body = f'<div class="hr-answer abstain">{html.escape(result["answer"])}{extra}</div>'
+    meta = f"{result['latency_ms'] / 1000:.1f} s · {html.escape(result['generator'])} answer"
+    st.markdown(f'{body}<div class="hr-meta">{meta}</div>', unsafe_allow_html=True)
 
     if result["citations"]:
-        st.subheader("Citations")
+        cards = []
         for c in result["citations"]:
-            label = f"[{c['number']}] {c['filename']} · page {c['page_number']}"
+            loc = f"page {c['page_number']}"
             if c.get("section_title"):
-                label += f" · {c['section_title']}"
-            with st.expander(label):
-                st.markdown(f"> {c['text']}")
-                st.markdown(f"[Open page {c['page_number']}]({pdf_link(c['document_id'], c['page_number'])})")
+                loc += f" · {html.escape(c['section_title'])}"
+            cards.append(
+                f'<div class="hr-card" id="cite-{c["number"]}">'
+                f'<div class="hr-card-head"><span class="hr-num">{c["number"]}</span>'
+                f'<span class="hr-file">{html.escape(c["filename"])}</span>'
+                f'<span class="hr-loc">{loc}</span>'
+                f'<a class="hr-open" href="{pdf_link(c["document_id"], c["page_number"])}" '
+                f'target="_blank">Open page ↗</a></div>'
+                f'<div class="hr-quote">{html.escape(" ".join(c["text"].split()))}</div></div>'
+            )
+        st.markdown(
+            f'<div class="hr-label">Citations</div>{"".join(cards)}',
+            unsafe_allow_html=True,
+        )
 
     if result["documents"]:
-        st.subheader("Documents")
+        chips = []
         for d in result["documents"]:
             pages = ", ".join(
-                f"[{p}]({pdf_link(d['document_id'], p)})" for p in d["pages"]
+                f'<a href="{pdf_link(d["document_id"], p)}" target="_blank">{p}</a>'
+                for p in d["pages"]
             )
-            cites = ", ".join(f"[{n}]" for n in d["citation_numbers"])
-            st.markdown(f"📄 **{d['filename']}** — pages {pages} — cited as {cites}")
+            cites = " ".join(f"[{n}]" for n in d["citation_numbers"])
+            label = "page" if len(d["pages"]) == 1 else "pages"
+            chips.append(
+                f'<div class="hr-doc">📄 <b>{html.escape(d["filename"])}</b> '
+                f'<span class="hr-loc">· {label} {pages} · cited {cites}</span></div>'
+            )
+        st.markdown(
+            f'<div class="hr-label">Documents</div><div class="hr-docs">{"".join(chips)}</div>',
+            unsafe_allow_html=True,
+        )
