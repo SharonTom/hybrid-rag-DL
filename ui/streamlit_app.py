@@ -18,12 +18,12 @@ API_URL = os.environ.get("HYBRID_RAG_API_URL", "http://127.0.0.1:8000").rstrip("
 # Link the browser uses to open PDFs; can differ from API_URL behind Docker.
 PUBLIC_API_URL = os.environ.get("HYBRID_RAG_PUBLIC_API_URL", API_URL).rstrip("/")
 
-st.set_page_config(page_title="Hybrid RAG", page_icon="📄", layout="centered")
+st.set_page_config(page_title="Hybrid RAG", page_icon="📄", layout="wide")
 
 STYLES = """
 <style>
   #MainMenu, header [data-testid="stToolbar"], footer {visibility: hidden;}
-  .block-container {padding-top: 3rem; padding-bottom: 4rem; max-width: 760px;}
+  .block-container {padding-top: 2.5rem; padding-bottom: 3rem; max-width: 1240px;}
 
   .hr-header {margin-bottom: 1.5rem;}
   .hr-title {font-size: 2rem; line-height: 1.2; display: flex; align-items: center; font-weight: 700; letter-spacing: -0.02em; margin: 0;}
@@ -50,20 +50,37 @@ STYLES = """
   .hr-cite:hover {background: #DBE4FF;}
   .hr-meta {color: #9CA3AF; font-size: 0.8rem; margin-top: 0.5rem;}
 
+  .st-key-cites {position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto;
+                 padding-right: 0.25rem;}
+  [data-testid="stHorizontalBlock"]:has(.st-key-cites) {align-items: flex-start;}
+  .hr-label-top {margin-top: 0;}
+  .hr-empty {color: #9CA3AF; font-size: 0.88rem; border: 1px dashed #D1D5DB; border-radius: 12px;
+             padding: 1.2rem; text-align: center;}
+
   .hr-card {background: #fff; border: 1px solid #E5E7EB; border-radius: 12px;
-            padding: 0.85rem 1.1rem; margin-bottom: 0.6rem; scroll-margin-top: 2rem;}
-  .hr-card-head {display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem;}
-  .hr-num {flex: none; width: 1.6rem; height: 1.6rem; border-radius: 8px; background: #3B5BDB;
-           color: #fff; font-weight: 600; font-size: 0.8rem; display: flex;
+            padding: 0.7rem 0.9rem; margin-bottom: 0.5rem; scroll-margin-top: 1rem;
+            transition: border-color .2s, box-shadow .2s;}
+  .hr-card:target {border-color: #3B5BDB; box-shadow: 0 0 0 3px #DBE4FF;}
+  .hr-card summary {list-style: none; cursor: pointer;}
+  .hr-card summary::-webkit-details-marker {display: none;}
+  .hr-card-head {display: flex; align-items: center; gap: 0.55rem; font-size: 0.86rem;}
+  .hr-num {flex: none; width: 1.45rem; height: 1.45rem; border-radius: 7px; background: #3B5BDB;
+           color: #fff; font-weight: 600; font-size: 0.75rem; display: flex;
            align-items: center; justify-content: center;}
-  .hr-file {font-weight: 600; color: #1F2430;}
-  .hr-loc {color: #6B7280;}
-  .hr-open {margin-left: auto; font-size: 0.8rem; color: #3B5BDB !important; text-decoration: none !important;
+  .hr-file {font-weight: 600; color: #1F2430; overflow: hidden; text-overflow: ellipsis;
             white-space: nowrap;}
-  .hr-open:hover {text-decoration: underline;}
-  .hr-quote {color: #4B5563; font-size: 0.9rem; line-height: 1.6; margin: 0.6rem 0 0 2.2rem;
-             border-left: 2px solid #E5E7EB; padding-left: 0.8rem;
-             display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;}
+  .hr-loc {color: #6B7280;}
+  .hr-sec {font-size: 0.78rem; margin: 0.15rem 0 0 2rem;}
+  .hr-open {margin-left: auto; font-size: 0.78rem; color: #3B5BDB !important;
+            text-decoration: none !important; white-space: nowrap;}
+  .hr-open:hover {text-decoration: underline !important;}
+  .hr-quote {color: #4B5563; font-size: 0.84rem; line-height: 1.55; margin: 0.4rem 0 0 2rem;}
+  .hr-preview {display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+               overflow: hidden;}
+  .hr-full {display: none; border-left: 2px solid #E5E7EB; padding-left: 0.7rem;
+            max-height: 14rem; overflow-y: auto;}
+  details[open] .hr-preview {display: none;}
+  details[open] .hr-full {display: block;}
 
   .hr-docs {display: flex; flex-wrap: wrap; gap: 0.5rem;}
   .hr-doc {background: #fff; border: 1px solid #E5E7EB; border-radius: 10px;
@@ -130,88 +147,112 @@ scope_options = {"All documents": None} | {
     d["filename"]: d["document_id"] for d in documents
 }
 
-with st.container(key="ask"):
-    question = st.text_area(
-        "Question",
-        height=90,
-        placeholder="e.g. What is scaled dot-product attention?",
-        label_visibility="collapsed",
-    )
-    col_scope, col_button = st.columns([3, 1], vertical_alignment="center")
-    with col_scope:
-        # Search everything by default; picking a document is opt-in.
-        limit = st.toggle("Limit to one document", disabled=not documents)
-    with col_button:
-        submitted = st.button(
-            "Ask", type="primary", disabled=not documents, use_container_width=True
-        )
-    scope = None
-    if limit:
-        scope = st.selectbox(
-            "Document",
-            list(scope_options)[1:],
+left, right = st.columns([3, 2], gap="large")
+
+with left:
+    with st.container(key="ask"):
+        question = st.text_area(
+            "Question",
+            height=90,
+            placeholder="e.g. What is scaled dot-product attention?",
             label_visibility="collapsed",
-            placeholder="Choose a document",
-            index=None,
         )
+        col_scope, col_button = st.columns([3, 1], vertical_alignment="center")
+        with col_scope:
+            # Search everything by default; picking a document is opt-in.
+            limit = st.toggle("Limit to one document", disabled=not documents)
+        with col_button:
+            submitted = st.button(
+                "Ask", type="primary", disabled=not documents, use_container_width=True
+            )
+        scope = None
+        if limit:
+            scope = st.selectbox(
+                "Document",
+                list(scope_options)[1:],
+                label_visibility="collapsed",
+                placeholder="Choose a document",
+                index=None,
+            )
 
-if submitted:
-    if not question.strip():
-        st.warning("Type a question first.")
-    else:
-        with st.spinner("Searching the documents…"):
-            try:
-                st.session_state.result = ask(question.strip(), scope_options.get(scope))
-            except Exception as exc:
-                st.session_state.result = None
-                st.error(f"Something went wrong: {exc}")
+    if submitted:
+        if not question.strip():
+            st.warning("Type a question first.")
+        else:
+            with st.spinner("Searching the documents…"):
+                try:
+                    st.session_state.result = ask(
+                        question.strip(), scope_options.get(scope)
+                    )
+                except Exception as exc:
+                    st.session_state.result = None
+                    st.error(f"Something went wrong: {exc}")
 
-result = st.session_state.get("result")
-if result:
-    st.markdown('<div class="hr-label">Answer</div>', unsafe_allow_html=True)
-    if result["answered"]:
-        body = f'<div class="hr-answer">{render_answer(result["answer"])}</div>'
-    else:
-        reason = result.get("abstain_reason")
-        extra = f'<div class="hr-meta">{html.escape(reason)}</div>' if reason else ""
-        body = f'<div class="hr-answer abstain">{html.escape(result["answer"])}{extra}</div>'
-    meta = f"{result['latency_ms'] / 1000:.1f} s · {html.escape(result['generator'])} answer"
-    st.markdown(f'{body}<div class="hr-meta">{meta}</div>', unsafe_allow_html=True)
+    result = st.session_state.get("result")
+    if result:
+        st.markdown('<div class="hr-label">Answer</div>', unsafe_allow_html=True)
+        if result["answered"]:
+            body = f'<div class="hr-answer">{render_answer(result["answer"])}</div>'
+        else:
+            reason = result.get("abstain_reason")
+            extra = f'<div class="hr-meta">{html.escape(reason)}</div>' if reason else ""
+            body = (
+                f'<div class="hr-answer abstain">{html.escape(result["answer"])}{extra}</div>'
+            )
+        meta = f"{result['latency_ms'] / 1000:.1f} s · {html.escape(result['generator'])} answer"
+        st.markdown(f'{body}<div class="hr-meta">{meta}</div>', unsafe_allow_html=True)
 
-    if result["citations"]:
+        if result["documents"]:
+            chips = []
+            for d in result["documents"]:
+                pages = ", ".join(
+                    f'<a href="{pdf_link(d["document_id"], p)}" target="_blank">{p}</a>'
+                    for p in d["pages"]
+                )
+                cites = " ".join(f"[{n}]" for n in d["citation_numbers"])
+                label = "page" if len(d["pages"]) == 1 else "pages"
+                chips.append(
+                    f'<div class="hr-doc">📄 <b>{html.escape(d["filename"])}</b> '
+                    f'<span class="hr-loc">· {label} {pages} · cited {cites}</span></div>'
+                )
+            st.markdown(
+                f'<div class="hr-label">Documents</div><div class="hr-docs">{"".join(chips)}</div>',
+                unsafe_allow_html=True,
+            )
+
+# Citations sit beside the answer in a panel that stays in view while scrolling.
+with right, st.container(key="cites"):
+    citations = result["citations"] if result else []
+    if citations:
         cards = []
-        for c in result["citations"]:
-            loc = f"page {c['page_number']}"
+        for c in citations:
+            loc = f"p. {c['page_number']}"
             if c.get("section_title"):
                 loc += f" · {html.escape(c['section_title'])}"
+            quote = html.escape(" ".join(c["text"].split()))
             cards.append(
-                f'<div class="hr-card" id="cite-{c["number"]}">'
+                f'<details class="hr-card" id="cite-{c["number"]}"><summary>'
                 f'<div class="hr-card-head"><span class="hr-num">{c["number"]}</span>'
                 f'<span class="hr-file">{html.escape(c["filename"])}</span>'
-                f'<span class="hr-loc">{loc}</span>'
                 f'<a class="hr-open" href="{pdf_link(c["document_id"], c["page_number"])}" '
-                f'target="_blank">Open page ↗</a></div>'
-                f'<div class="hr-quote">{html.escape(" ".join(c["text"].split()))}</div></div>'
+                f'target="_blank">Open ↗</a></div>'
+                f'<div class="hr-loc hr-sec">{loc}</div>'
+                f'<div class="hr-quote hr-preview">{quote}</div></summary>'
+                f'<div class="hr-quote hr-full">{quote}</div></details>'
             )
         st.markdown(
-            f'<div class="hr-label">Citations</div>{"".join(cards)}',
+            f'<div class="hr-label hr-label-top">Citations · {len(citations)}</div>'
+            f'{"".join(cards)}',
             unsafe_allow_html=True,
         )
-
-    if result["documents"]:
-        chips = []
-        for d in result["documents"]:
-            pages = ", ".join(
-                f'<a href="{pdf_link(d["document_id"], p)}" target="_blank">{p}</a>'
-                for p in d["pages"]
-            )
-            cites = " ".join(f"[{n}]" for n in d["citation_numbers"])
-            label = "page" if len(d["pages"]) == 1 else "pages"
-            chips.append(
-                f'<div class="hr-doc">📄 <b>{html.escape(d["filename"])}</b> '
-                f'<span class="hr-loc">· {label} {pages} · cited {cites}</span></div>'
-            )
+    else:
+        msg = (
+            "This answer has no citations."
+            if result
+            else "Citations for the answer will show up here, with the page each one comes from."
+        )
         st.markdown(
-            f'<div class="hr-label">Documents</div><div class="hr-docs">{"".join(chips)}</div>',
+            f'<div class="hr-label hr-label-top">Citations</div>'
+            f'<div class="hr-empty">{msg}</div>',
             unsafe_allow_html=True,
         )
