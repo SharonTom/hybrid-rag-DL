@@ -42,6 +42,14 @@ class SourceDocument(BaseModel):
     citation_numbers: list[int]
 
 
+class AnswerMetrics(BaseModel):
+    """Retrieval numbers shown under the answer."""
+
+    chunks_searched: int
+    candidates_reranked: int | None = None
+    top_relevance_score: float | None = None
+
+
 class ChatResponse(BaseModel):
     """The answer, its citations and the documents they come from."""
 
@@ -53,6 +61,7 @@ class ChatResponse(BaseModel):
     citations: list[Citation]
     documents: list[SourceDocument]
     latency_ms: float
+    metrics: AnswerMetrics | None = None
 
 
 class DocumentInfo(BaseModel):

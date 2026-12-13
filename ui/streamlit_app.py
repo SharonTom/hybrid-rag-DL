@@ -29,8 +29,8 @@ STYLES = """
   .hr-topbar {position: relative; display: flex; align-items: center; gap: 0.75rem;
               padding: 1.1rem 0 0.9rem; margin-bottom: 1.75rem; border-bottom: 1px solid #E5E7EB;}
   .hr-topbar::before {content: ""; position: fixed; top: 0; left: 0; right: 0; height: 3px;
-                      background: #C8102E; z-index: 1000;}
-  .hr-mark {width: 0.7rem; height: 0.7rem; border-radius: 3px; background: #C8102E;}
+                      background: #9E1B32; z-index: 1000;}
+  .hr-mark {width: 0.7rem; height: 0.7rem; border-radius: 3px; background: #9E1B32;}
   .hr-team {font-weight: 700; font-size: 0.95rem; letter-spacing: 0.01em; color: #1F2430;}
   .hr-sep {width: 1px; height: 1rem; background: #D1D5DB;}
   .hr-project {font-size: 0.95rem; color: #6B7280;}
@@ -52,14 +52,18 @@ STYLES = """
   .hr-label {font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em;
              text-transform: uppercase; color: #6B7280; margin: 2rem 0 0.6rem;}
 
-  .hr-answer {background: #fff; border: 1px solid #E5E7EB; border-left: 4px solid #C8102E;
+  .hr-answer {background: #fff; border: 1px solid #E5E7EB; border-left: 4px solid #9E1B32;
               border-radius: 12px; padding: 1.1rem 1.3rem; font-size: 1.02rem; line-height: 1.7;}
   .hr-answer.abstain {border-left-color: #D97706; color: #4B5563;}
   .hr-cite {display: inline-block; min-width: 1.35rem; text-align: center; font-size: 0.72rem;
-            font-weight: 600; color: #C8102E; background: #FDECEE; border-radius: 6px;
+            font-weight: 600; color: #9E1B32; background: #F8E9EC; border-radius: 6px;
             padding: 0 0.3rem; margin: 0 0.1rem; vertical-align: 0.15em; text-decoration: none !important;}
-  .hr-cite:hover {background: #FAD1D7;}
+  .hr-cite:hover {background: #EFCBD3;}
   .hr-meta {color: #9CA3AF; font-size: 0.8rem; margin-top: 0.5rem;}
+  .hr-metrics {display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem;}
+  .hr-metric {font-size: 0.78rem; color: #4B5563; background: #fff; border: 1px solid #E5E7EB;
+              border-radius: 999px; padding: 0.15rem 0.65rem;}
+  .hr-metric b {color: #1F2430; font-weight: 600;}
 
   .st-key-cites {position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto;
                  padding-right: 0.25rem;}
@@ -71,18 +75,18 @@ STYLES = """
   .hr-card {background: #fff; border: 1px solid #E5E7EB; border-radius: 12px;
             padding: 0.7rem 0.9rem; margin-bottom: 0.5rem; scroll-margin-top: 1rem;
             transition: border-color .2s, box-shadow .2s;}
-  .hr-card:target {border-color: #C8102E; box-shadow: 0 0 0 3px #FAD1D7;}
+  .hr-card:target {border-color: #9E1B32; box-shadow: 0 0 0 3px #EFCBD3;}
   .hr-card summary {list-style: none; cursor: pointer;}
   .hr-card summary::-webkit-details-marker {display: none;}
   .hr-card-head {display: flex; align-items: center; gap: 0.55rem; font-size: 0.86rem;}
-  .hr-num {flex: none; width: 1.45rem; height: 1.45rem; border-radius: 7px; background: #C8102E;
+  .hr-num {flex: none; width: 1.45rem; height: 1.45rem; border-radius: 7px; background: #9E1B32;
            color: #fff; font-weight: 600; font-size: 0.75rem; display: flex;
            align-items: center; justify-content: center;}
   .hr-file {font-weight: 600; color: #1F2430; overflow: hidden; text-overflow: ellipsis;
             white-space: nowrap;}
   .hr-loc {color: #6B7280;}
   .hr-sec {font-size: 0.78rem; margin: 0.15rem 0 0 2rem;}
-  .hr-open {margin-left: auto; font-size: 0.78rem; color: #C8102E !important;
+  .hr-open {margin-left: auto; font-size: 0.78rem; color: #9E1B32 !important;
             text-decoration: none !important; white-space: nowrap;}
   .hr-open:hover {text-decoration: underline !important;}
   .hr-quote {color: #4B5563; font-size: 0.84rem; line-height: 1.55; margin: 0.4rem 0 0 2rem;}
@@ -96,7 +100,7 @@ STYLES = """
   .hr-docs {display: flex; flex-wrap: wrap; gap: 0.5rem;}
   .hr-doc {background: #fff; border: 1px solid #E5E7EB; border-radius: 10px;
            padding: 0.55rem 0.85rem; font-size: 0.85rem;}
-  .hr-doc a {color: #C8102E !important; text-decoration: none !important;}
+  .hr-doc a {color: #9E1B32 !important; text-decoration: none !important;}
   .hr-doc .hr-loc {font-size: 0.8rem;}
 </style>
 """
@@ -132,6 +136,22 @@ def render_answer(text):
     """Escape the answer and turn [n] markers into links to citation cards."""
     escaped = html.escape(text)
     return re.sub(r"\[(\d+)\]", r'<a class="hr-cite" href="#cite-\1">\1</a>', escaped)
+
+
+def render_metrics(result):
+    """One row of small pills: response time, chunks searched, top relevance."""
+    m = result.get("metrics") or {}
+    pills = [f"<b>{result['latency_ms'] / 1000:.2f} s</b> response time"]
+    if m.get("chunks_searched") is not None:
+        pills.append(f"<b>{m['chunks_searched']:,}</b> chunks searched")
+    if m.get("candidates_reranked") is not None:
+        pills.append(f"<b>{m['candidates_reranked']}</b> reranked")
+    if m.get("top_relevance_score") is not None:
+        pills.append(f"<b>{m['top_relevance_score']:.2f}</b> top relevance")
+    pills.append(f"{html.escape(result['generator'])} answer")
+    return '<div class="hr-metrics">' + "".join(
+        f'<span class="hr-metric">{p}</span>' for p in pills
+    ) + "</div>"
 
 
 try:
@@ -213,8 +233,7 @@ with left:
             body = (
                 f'<div class="hr-answer abstain">{html.escape(result["answer"])}{extra}</div>'
             )
-        meta = f"{result['latency_ms'] / 1000:.1f} s · {html.escape(result['generator'])} answer"
-        st.markdown(f'{body}<div class="hr-meta">{meta}</div>', unsafe_allow_html=True)
+        st.markdown(f"{body}{render_metrics(result)}", unsafe_allow_html=True)
 
         if result["documents"]:
             chips = []

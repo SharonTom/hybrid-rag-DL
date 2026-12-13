@@ -6,7 +6,7 @@ from time import perf_counter
 from uuid import UUID
 
 from app.api.answer_generator import AnswerGenerator, Evidence
-from app.api.schemas import ChatResponse, Citation, SourceDocument
+from app.api.schemas import AnswerMetrics, ChatResponse, Citation, SourceDocument
 from app.models.query import Query
 
 ABSTAIN_MESSAGE = "I can't answer this question based on the available documents."
@@ -46,10 +46,12 @@ class ChatService:
             key=lambda r: r.rerank_rank if r.rerank_rank is not None else r.rank,
         )
 
+        metrics = self._metrics(retrieval, results, document_id)
+
         decision = self.relevance_evaluator.evaluate(retrieval)
         if not decision.is_relevant:
             return self._response(
-                question, ABSTAIN_MESSAGE, False, decision.reason, [], start
+                question, ABSTAIN_MESSAGE, False, decision.reason, [], start, metrics
             )
 
         evidence = [
@@ -64,6 +66,7 @@ class ChatService:
                 "No answer could be built from the retrieved evidence.",
                 [],
                 start,
+                metrics,
             )
 
         # Only keep citations the answer actually uses, renumbered 1..n.
@@ -92,9 +95,26 @@ class ChatService:
                 )
             )
 
-        return self._response(question, answer, True, None, citations, start)
+        return self._response(question, answer, True, None, citations, start, metrics)
 
-    def _response(self, question, answer, answered, reason, citations, start):
+    def _metrics(self, retrieval, results, document_id) -> AnswerMetrics:
+        """Chunks in the searched scope, candidates the reranker scored, best score."""
+        if document_id is not None:
+            record = self.documents.get(document_id)
+            searched = record.chunk_count if record else 0
+        else:
+            searched = sum(d.chunk_count for d in self.documents.values())
+        metadata = getattr(retrieval, "metadata", None) or {}
+        scores = [r.rerank_score for r in results if r.rerank_score is not None]
+        return AnswerMetrics(
+            chunks_searched=searched,
+            candidates_reranked=metadata.get("input_candidate_count"),
+            top_relevance_score=max(scores) if scores else None,
+        )
+
+    def _response(
+        self, question, answer, answered, reason, citations, start, metrics=None
+    ):
         documents: dict[UUID, SourceDocument] = {}
         for c in citations:
             doc = documents.setdefault(
@@ -121,4 +141,5 @@ class ChatService:
             citations=citations,
             documents=list(documents.values()),
             latency_ms=(perf_counter() - start) * 1000,
+            metrics=metrics,
         )
