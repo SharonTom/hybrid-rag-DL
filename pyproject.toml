@@ -6,6 +6,8 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 
 dependencies = [
+    "fastapi>=0.115",
+    "httpx>=0.28",
     "psutil",
     "pydantic>=2.14,<3.0",
     "pydantic-settings>=2.14,<3.0",
@@ -14,8 +16,10 @@ dependencies = [
     "qdrant-client>=1.20.0",
     "rank-bm25>=0.2.2",
     "sentence-transformers>=6.3.0",
+    "streamlit>=1.40",
     "torch>=2.15.0",
     "transformers>=5.27.0",
+    "uvicorn>=0.32",
 ]
 
 [tool.uv]
