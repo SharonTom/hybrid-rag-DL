@@ -18,15 +18,26 @@ API_URL = os.environ.get("HYBRID_RAG_API_URL", "http://127.0.0.1:8000").rstrip("
 # Link the browser uses to open PDFs; can differ from API_URL behind Docker.
 PUBLIC_API_URL = os.environ.get("HYBRID_RAG_PUBLIC_API_URL", API_URL).rstrip("/")
 
-st.set_page_config(page_title="Hybrid RAG", page_icon="📄", layout="wide")
+st.set_page_config(page_title="Hybrid RAG · Team Scarlet", page_icon="📄", layout="wide")
 
 STYLES = """
 <style>
-  #MainMenu, header [data-testid="stToolbar"], footer {visibility: hidden;}
-  .block-container {padding-top: 2.5rem; padding-bottom: 3rem; max-width: 1240px;}
+  #MainMenu, footer {visibility: hidden;}
+  [data-testid="stHeader"] {display: none;}
+  .block-container {padding-top: 0; padding-bottom: 3rem; max-width: 1240px;}
+
+  .hr-topbar {position: relative; display: flex; align-items: center; gap: 0.75rem;
+              padding: 1.1rem 0 0.9rem; margin-bottom: 1.75rem; border-bottom: 1px solid #E5E7EB;}
+  .hr-topbar::before {content: ""; position: fixed; top: 0; left: 0; right: 0; height: 3px;
+                      background: #C8102E; z-index: 1000;}
+  .hr-mark {width: 0.7rem; height: 0.7rem; border-radius: 3px; background: #C8102E;}
+  .hr-team {font-weight: 700; font-size: 0.95rem; letter-spacing: 0.01em; color: #1F2430;}
+  .hr-sep {width: 1px; height: 1rem; background: #D1D5DB;}
+  .hr-project {font-size: 0.95rem; color: #6B7280;}
+  .hr-topbar .hr-status {margin-left: auto;}
 
   .hr-header {margin-bottom: 1.5rem;}
-  .hr-title {font-size: 2rem; line-height: 1.2; display: flex; align-items: center; font-weight: 700; letter-spacing: -0.02em; margin: 0;}
+  .hr-title {font-size: 1.75rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin: 0;}
   .hr-sub {color: #6B7280; font-size: 0.95rem; margin-top: 0.25rem;}
   .hr-status {display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem;
               color: #374151; background: #fff; border: 1px solid #E5E7EB;
@@ -41,13 +52,13 @@ STYLES = """
   .hr-label {font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em;
              text-transform: uppercase; color: #6B7280; margin: 2rem 0 0.6rem;}
 
-  .hr-answer {background: #fff; border: 1px solid #E5E7EB; border-left: 4px solid #3B5BDB;
+  .hr-answer {background: #fff; border: 1px solid #E5E7EB; border-left: 4px solid #C8102E;
               border-radius: 12px; padding: 1.1rem 1.3rem; font-size: 1.02rem; line-height: 1.7;}
   .hr-answer.abstain {border-left-color: #D97706; color: #4B5563;}
   .hr-cite {display: inline-block; min-width: 1.35rem; text-align: center; font-size: 0.72rem;
-            font-weight: 600; color: #3B5BDB; background: #EEF2FF; border-radius: 6px;
+            font-weight: 600; color: #C8102E; background: #FDECEE; border-radius: 6px;
             padding: 0 0.3rem; margin: 0 0.1rem; vertical-align: 0.15em; text-decoration: none !important;}
-  .hr-cite:hover {background: #DBE4FF;}
+  .hr-cite:hover {background: #FAD1D7;}
   .hr-meta {color: #9CA3AF; font-size: 0.8rem; margin-top: 0.5rem;}
 
   .st-key-cites {position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto;
@@ -60,18 +71,18 @@ STYLES = """
   .hr-card {background: #fff; border: 1px solid #E5E7EB; border-radius: 12px;
             padding: 0.7rem 0.9rem; margin-bottom: 0.5rem; scroll-margin-top: 1rem;
             transition: border-color .2s, box-shadow .2s;}
-  .hr-card:target {border-color: #3B5BDB; box-shadow: 0 0 0 3px #DBE4FF;}
+  .hr-card:target {border-color: #C8102E; box-shadow: 0 0 0 3px #FAD1D7;}
   .hr-card summary {list-style: none; cursor: pointer;}
   .hr-card summary::-webkit-details-marker {display: none;}
   .hr-card-head {display: flex; align-items: center; gap: 0.55rem; font-size: 0.86rem;}
-  .hr-num {flex: none; width: 1.45rem; height: 1.45rem; border-radius: 7px; background: #3B5BDB;
+  .hr-num {flex: none; width: 1.45rem; height: 1.45rem; border-radius: 7px; background: #C8102E;
            color: #fff; font-weight: 600; font-size: 0.75rem; display: flex;
            align-items: center; justify-content: center;}
   .hr-file {font-weight: 600; color: #1F2430; overflow: hidden; text-overflow: ellipsis;
             white-space: nowrap;}
   .hr-loc {color: #6B7280;}
   .hr-sec {font-size: 0.78rem; margin: 0.15rem 0 0 2rem;}
-  .hr-open {margin-left: auto; font-size: 0.78rem; color: #3B5BDB !important;
+  .hr-open {margin-left: auto; font-size: 0.78rem; color: #C8102E !important;
             text-decoration: none !important; white-space: nowrap;}
   .hr-open:hover {text-decoration: underline !important;}
   .hr-quote {color: #4B5563; font-size: 0.84rem; line-height: 1.55; margin: 0.4rem 0 0 2rem;}
@@ -85,7 +96,7 @@ STYLES = """
   .hr-docs {display: flex; flex-wrap: wrap; gap: 0.5rem;}
   .hr-doc {background: #fff; border: 1px solid #E5E7EB; border-radius: 10px;
            padding: 0.55rem 0.85rem; font-size: 0.85rem;}
-  .hr-doc a {color: #3B5BDB !important; text-decoration: none !important;}
+  .hr-doc a {color: #C8102E !important; text-decoration: none !important;}
   .hr-doc .hr-loc {font-size: 0.8rem;}
 </style>
 """
@@ -135,7 +146,10 @@ status = (
     else '<span class="hr-status"><span class="hr-dot off"></span>API offline</span>'
 )
 st.markdown(
-    f'<div class="hr-header"><div class="hr-title">Hybrid RAG {status}</div>'
+    f'<div class="hr-topbar"><span class="hr-mark"></span>'
+    '<span class="hr-team">Team Scarlet</span><span class="hr-sep"></span>'
+    f'<span class="hr-project">Hybrid RAG</span>{status}</div>'
+    '<div class="hr-header"><div class="hr-title">Ask your documents</div>'
     '<div class="hr-sub">Ask a question and get an answer grounded in your documents, '
     "with the exact passages it comes from.</div></div>",
     unsafe_allow_html=True,
