@@ -25,11 +25,15 @@ STYLES = """
   #MainMenu, footer {visibility: hidden;}
   [data-testid="stHeader"] {background: transparent; pointer-events: none;}
   [data-testid="stHeader"] button {pointer-events: auto;}
-  [data-testid="stToolbar"] {display: none;}
+  /* Hide the toolbar's menu items but keep it: it holds the button that reopens the sidebar. */
+  [data-testid="stToolbarActions"], [data-testid="stMainMenu"],
+  [data-testid="stAppDeployButton"] {display: none;}
+  [data-testid="stExpandSidebarButton"] {background: #fff; border: 1px solid #E5E7EB;
+                                         border-radius: 8px; color: #9E1B32;}
   .block-container {padding-top: 0; padding-bottom: 3rem; max-width: 1240px;}
 
   .hr-topbar {position: relative; display: flex; align-items: center; gap: 0.75rem;
-              padding: 1.1rem 0 0.9rem; margin-bottom: 1.75rem; border-bottom: 1px solid #E5E7EB;}
+              padding: 0.9rem 0 0.75rem; margin-bottom: 1.1rem; border-bottom: 1px solid #E5E7EB;}
   .hr-topbar::before {content: ""; position: fixed; top: 0; left: 0; right: 0; height: 3px;
                       background: #9E1B32; z-index: 1000;}
   .hr-mark {width: 0.7rem; height: 0.7rem; border-radius: 3px; background: #9E1B32;}
@@ -38,9 +42,9 @@ STYLES = """
   .hr-project {font-size: 0.95rem; color: #6B7280;}
   .hr-topbar .hr-status {margin-left: auto;}
 
-  .hr-header {margin-bottom: 1.5rem;}
-  .hr-title {font-size: 1.75rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin: 0;}
-  .hr-sub {color: #6B7280; font-size: 0.95rem; margin-top: 0.25rem;}
+  .hr-header {margin-bottom: 1rem;}
+  .hr-title {font-size: 1.5rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin: 0;}
+  .hr-sub {color: #6B7280; font-size: 0.9rem; margin-top: 0.2rem;}
   .hr-status {display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem;
               color: #374151; background: #fff; border: 1px solid #E5E7EB;
               border-radius: 999px; padding: 0.15rem 0.65rem; margin-left: 0.5rem;}
@@ -48,24 +52,27 @@ STYLES = """
   .hr-dot.off {background: #DC2626;}
 
   .st-key-ask {background: #fff; border: 1px solid #E5E7EB; border-radius: 14px;
-                          padding: 1.1rem 1.2rem 1rem; box-shadow: 0 1px 2px rgba(16,24,40,.04);}
+                          padding: 0.85rem 1rem 0.75rem; box-shadow: 0 1px 2px rgba(16,24,40,.04);}
   .st-key-ask textarea {font-size: 1rem;}
 
   .hr-label {font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em;
-             text-transform: uppercase; color: #6B7280; margin: 2rem 0 0.6rem;}
+             text-transform: uppercase; color: #6B7280; margin: 1.25rem 0 0.5rem;}
 
   .hr-answer {background: #fff; border: 1px solid #E5E7EB; border-left: 4px solid #9E1B32;
-              border-radius: 12px; padding: 1.1rem 1.3rem; font-size: 1.02rem; line-height: 1.7;}
+              border-radius: 12px; padding: 0.9rem 1.15rem; font-size: 1rem; line-height: 1.65;}
   .hr-answer.abstain {border-left-color: #D97706; color: #4B5563;}
   .hr-cite {display: inline-block; min-width: 1.35rem; text-align: center; font-size: 0.72rem;
             font-weight: 600; color: #9E1B32; background: #F8E9EC; border-radius: 6px;
             padding: 0 0.3rem; margin: 0 0.1rem; vertical-align: 0.15em; text-decoration: none !important;}
   .hr-cite:hover {background: #EFCBD3;}
   .hr-meta {color: #9CA3AF; font-size: 0.8rem; margin-top: 0.5rem;}
-  .hr-metrics {display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem;}
-  .hr-metric {font-size: 0.78rem; color: #4B5563; background: #fff; border: 1px solid #E5E7EB;
-              border-radius: 999px; padding: 0.15rem 0.65rem;}
-  .hr-metric b {color: #1F2430; font-weight: 600;}
+  .hr-answer-head {display: flex; align-items: baseline; justify-content: space-between;
+                   gap: 1rem; flex-wrap: wrap;}
+  .hr-metrics {display: flex; flex-wrap: wrap; gap: 0.35rem; text-transform: none;
+               letter-spacing: normal; font-weight: 400;}
+  .hr-metric {font-size: 0.76rem; color: #6B7280; white-space: nowrap;}
+  .hr-metric + .hr-metric::before {content: "·"; margin-right: 0.35rem; color: #D1D5DB;}
+  .hr-metric b {color: #374151; font-weight: 600;}
 
   .st-key-cites {position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto;
                  padding: 0 0.25rem 0.5rem 0;}
@@ -118,9 +125,18 @@ STYLES = """
                             -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4;}
   .hr-side-empty {color: #9CA3AF; font-size: 0.82rem; line-height: 1.5;}
 
-  .hr-docs {display: flex; flex-wrap: wrap; gap: 0.5rem;}
+  .hr-more > summary {list-style: none; cursor: pointer; font-size: 0.8rem; font-weight: 600;
+                      color: #9E1B32; padding: 0.15rem 0 0.4rem;}
+  .hr-more > summary::-webkit-details-marker {display: none;}
+  .hr-more > summary::before {content: "▸ ";}
+  .hr-more[open] > summary {display: none;}
+  .hr-doc-name {font-weight: 600; color: #1F2430; overflow: hidden; text-overflow: ellipsis;
+                white-space: nowrap; min-width: 0;}
+  .hr-docs {display: flex; flex-direction: column; gap: 0.5rem;}
+  .hr-docs .hr-more {display: flex; flex-direction: column; gap: 0.5rem;}
   .hr-doc {background: #fff; border: 1px solid #E5E7EB; border-radius: 10px;
-           padding: 0.55rem 0.85rem; font-size: 0.85rem;}
+           padding: 0.55rem 0.85rem; font-size: 0.85rem; display: flex; flex-direction: column;}
+  .hr-doc .hr-doc-name {display: block;}
   .hr-doc a {color: #9E1B32 !important; text-decoration: none !important;}
   .hr-doc .hr-loc {font-size: 0.8rem;}
 </style>
@@ -159,17 +175,31 @@ def render_answer(text):
     return re.sub(r"\[(\d+)\]", r'<a class="hr-cite" href="#cite-\1">\1</a>', escaped)
 
 
+VISIBLE_ITEMS = 2
+
+
+def show_first(items, noun, visible=VISIBLE_ITEMS):
+    """Show the first few items; tuck the rest behind a 'Show N more' toggle."""
+    shown, hidden = items[:visible], items[visible:]
+    if not hidden:
+        return "".join(shown)
+    label = f"Show {len(hidden)} more {noun}{'s' if len(hidden) > 1 else ''}"
+    return (
+        "".join(shown)
+        + f'<details class="hr-more"><summary>{label}</summary>{"".join(hidden)}</details>'
+    )
+
+
 def render_metrics(result):
-    """One row of small pills: response time, chunks searched, top relevance."""
+    """One slim line: response time, chunks searched, reranked, top relevance."""
     m = result.get("metrics") or {}
-    pills = [f"<b>{result['latency_ms'] / 1000:.2f} s</b> response time"]
+    pills = [f"<b>{result['latency_ms'] / 1000:.2f} s</b>"]
     if m.get("chunks_searched") is not None:
         pills.append(f"<b>{m['chunks_searched']:,}</b> chunks searched")
     if m.get("candidates_reranked") is not None:
         pills.append(f"<b>{m['candidates_reranked']}</b> reranked")
     if m.get("top_relevance_score") is not None:
-        pills.append(f"<b>{m['top_relevance_score']:.2f}</b> top relevance")
-    pills.append(f"{html.escape(result['generator'])} answer")
+        pills.append(f"top relevance <b>{m['top_relevance_score']:.2f}</b>")
     return '<div class="hr-metrics">' + "".join(
         f'<span class="hr-metric">{p}</span>' for p in pills
     ) + "</div>"
@@ -236,7 +266,7 @@ with left:
     with st.container(key="ask"):
         question = st.text_area(
             "Question",
-            height=90,
+            height=68,
             placeholder="e.g. What is scaled dot-product attention?",
             label_visibility="collapsed",
             key="question",
@@ -285,7 +315,6 @@ with left:
                     args=(example,),
                 )
     if result:
-        st.markdown('<div class="hr-label">Answer</div>', unsafe_allow_html=True)
         if result["answered"]:
             body = f'<div class="hr-answer">{render_answer(result["answer"])}</div>'
         else:
@@ -294,25 +323,12 @@ with left:
             body = (
                 f'<div class="hr-answer abstain">{html.escape(result["answer"])}{extra}</div>'
             )
-        st.markdown(f"{body}{render_metrics(result)}", unsafe_allow_html=True)
+        st.markdown(
+            f'<div class="hr-label hr-answer-head"><span>Answer</span>{render_metrics(result)}</div>'
+            f"{body}",
+            unsafe_allow_html=True,
+        )
 
-        if result["documents"]:
-            chips = []
-            for d in result["documents"]:
-                pages = ", ".join(
-                    f'<a href="{pdf_link(d["document_id"], p)}" target="_blank">{p}</a>'
-                    for p in d["pages"]
-                )
-                cites = " ".join(f"[{n}]" for n in d["citation_numbers"])
-                label = "page" if len(d["pages"]) == 1 else "pages"
-                chips.append(
-                    f'<div class="hr-doc">📄 <b>{html.escape(d["filename"])}</b> '
-                    f'<span class="hr-loc">· {label} {pages} · cited {cites}</span></div>'
-                )
-            st.markdown(
-                f'<div class="hr-label">Documents</div><div class="hr-docs">{"".join(chips)}</div>',
-                unsafe_allow_html=True,
-            )
 
 # Citations sit beside the answer in a panel that stays in view while scrolling.
 with right, st.container(key="cites"):
@@ -336,7 +352,7 @@ with right, st.container(key="cites"):
             )
         st.markdown(
             f'<div class="hr-label hr-label-top">Citations · {len(citations)}</div>'
-            f'{"".join(cards)}',
+            f'{show_first(cards, "citation")}',
             unsafe_allow_html=True,
         )
     else:
@@ -348,6 +364,25 @@ with right, st.container(key="cites"):
         st.markdown(
             f'<div class="hr-label hr-label-top">Citations</div>'
             f'<div class="hr-empty">{msg}</div>',
+            unsafe_allow_html=True,
+        )
+
+    if result and result["documents"]:
+        chips = []
+        for d in result["documents"]:
+            pages = ", ".join(
+                f'<a href="{pdf_link(d["document_id"], p)}" target="_blank">{p}</a>'
+                for p in d["pages"]
+            )
+            cites = " ".join(f"[{n}]" for n in d["citation_numbers"])
+            label = "p." if len(d["pages"]) == 1 else "pp."
+            chips.append(
+                f'<div class="hr-doc"><span class="hr-doc-name">📄 {html.escape(d["filename"])}</span>'
+                f'<span class="hr-loc">{label} {pages} · cited {cites}</span></div>'
+            )
+        st.markdown(
+            f'<div class="hr-label">Documents · {len(chips)}</div>'
+            f'<div class="hr-docs">{show_first(chips, "document")}</div>',
             unsafe_allow_html=True,
         )
 
