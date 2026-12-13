@@ -1,7 +1,7 @@
 """Minimal Hybrid RAG UI (Phase 5, Step 17): question, answer, citations, documents.
 
 Run the API first, then:
-    uv run streamlit run ui/streamlit_app.py
+    uv run streamlit run ui/rag_ui.py
 
 Set HYBRID_RAG_API_URL if the API isn't on http://127.0.0.1:8000.
 The UI only talks to the API and never sees provider keys.

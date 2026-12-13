@@ -12,7 +12,7 @@ hybrid retrieval → cross-encoder rerank → relevance gate → answer.
 uv lock && uv sync                       # new deps: fastapi, uvicorn, streamlit, httpx
 docker compose up -d                      # Qdrant
 uv run uvicorn app.api.main:app --port 8000
-uv run streamlit run ui/streamlit_app.py  # opens http://localhost:8501
+uv run streamlit run ui/rag_ui.py  # opens http://localhost:8501
 ```
 
 On startup the API indexes every PDF in `dataset/` into the
