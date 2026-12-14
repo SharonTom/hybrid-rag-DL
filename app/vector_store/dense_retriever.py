@@ -1,4 +1,3 @@
-
 """Dense vector retrieval from Qdrant using query embeddings."""
 
 import math
@@ -58,8 +57,8 @@ class DenseRetriever:
         default_top_k: int | None = None,
     ) -> None:
         """Initialize the retriever with a Qdrant connection and embedder."""
-        if not isinstance(connection, QdrantConnection):
-            raise ValueError("connection must be a QdrantConnection")
+        if connection is None or not callable(getattr(getattr(connection, "client", None), "query_points", None)):
+            raise ValueError("connection must provide a callable client.query_points")
 
         if embedding_provider is None or not callable(
             getattr(embedding_provider, "embed", None)

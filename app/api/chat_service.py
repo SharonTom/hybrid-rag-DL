@@ -37,6 +37,9 @@ class ChatService:
         self.documents = documents
 
     def ask(self, question: str, document_id: UUID | None = None) -> ChatResponse:
+        if document_id is not None and document_id not in self.documents:
+            raise LookupError("Document not found")
+
         start = perf_counter()
         retrieval = self.retrieval_pipeline.search(
             Query(text=question), document_id=document_id
