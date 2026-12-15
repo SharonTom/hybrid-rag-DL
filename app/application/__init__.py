@@ -1,1 +1,1 @@
-"""Application orchestration services."""
+"""Application services (document lifecycle)."""

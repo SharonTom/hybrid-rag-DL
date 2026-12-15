@@ -28,3 +28,8 @@ dist/
 
 # Q&A UI recent questions (local only)
 data/ui_recent_questions.json
+
+# Runtime state (SQLite, uploaded PDFs): created by the app, never committed
+data/hybrid_rag.db
+data/uploads/
+data/raw/

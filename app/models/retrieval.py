@@ -23,6 +23,7 @@ class RetrievalSource(str, Enum):
     DENSE = "dense"
     BM25 = "BM25"
     HYBRID = "hybrid"
+    WEB = "web"
 
 
 @dataclass

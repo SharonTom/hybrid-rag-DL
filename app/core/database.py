@@ -84,6 +84,15 @@ class Database:
     def initialize(self) -> None:
         with self.connect() as connection:
             connection.executescript(SCHEMA)
+            # Columns added after the first schema version.
+            columns = {row["name"] for row in connection.execute("PRAGMA table_info(documents)")}
+            for name, ddl in (
+                ("page_count", "ALTER TABLE documents ADD COLUMN page_count INTEGER"),
+                ("chunk_count", "ALTER TABLE documents ADD COLUMN chunk_count INTEGER NOT NULL DEFAULT 0"),
+                ("source", "ALTER TABLE documents ADD COLUMN source TEXT NOT NULL DEFAULT 'upload'"),
+            ):
+                if name not in columns:
+                    connection.execute(ddl)
 
     def execute(self, statement: str, parameters: tuple[Any, ...] = ()) -> str:
         with self.connect() as connection:

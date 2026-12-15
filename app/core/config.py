@@ -246,8 +246,52 @@ class Settings(BaseSettings):
     kaggle_dataset_file: str | None = None
     kaggle_dataset_sql_query: str | None = None
 
-    # Corrective retrieval evidence threshold
+    # Corrective retrieval evidence threshold (lower CRAG band edge).
+    # Below it the evidence is INCORRECT. Calibrated on 30 questions:
+    # docs/decision/Hybrid_RAG_Final_Relevance_Gate_Decision.md
     minimum_relevance_score: float = -3.68213
+
+    # Logging
+    log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
+
+    # Corpus locations and upload limits
+    dataset_dir: Path = PROJECT_ROOT / "dataset"
+    upload_dir: Path = PROJECT_ROOT / "data" / "uploads"
+    max_upload_bytes: int = Field(default=50 * 1024 * 1024, gt=0)
+
+    # LLM generation
+    llm_timeout_seconds: float = Field(default=60.0, gt=0)
+    llm_max_retries: int = Field(default=2, ge=0, le=5)
+    llm_retry_backoff_seconds: float = Field(default=1.0, ge=0)
+    llm_temperature: float = Field(default=0.1, ge=0, le=2)
+    llm_max_output_tokens: int = Field(default=1024, gt=0)
+
+    # Answer validation (Step 14)
+    min_citation_coverage: float = Field(default=0.6, ge=0, le=1)
+    min_support_overlap: float = Field(default=0.2, ge=0, le=1)
+
+    # CRAG corrective retrieval (Step 11). Top score at or above the
+    # upper edge is CORRECT; between the edges it is AMBIGUOUS.
+    # docs/decision/Phase_3_to_6_Completion_Decisions.md
+    crag_correct_threshold: float = 1.70
+    crag_max_attempts: int = Field(default=2, ge=0, le=5)
+    crag_use_llm_judge: bool = True
+    crag_use_llm_rewriter: bool = True
+
+    # Web fallback for CRAG (off unless enabled and a key is set)
+    web_search_enabled: bool = False
+    tavily_api_key: SecretStr | None = None
+    web_search_max_results: int = Field(default=5, gt=0, le=20)
+    web_search_timeout_seconds: float = Field(default=15.0, gt=0)
+    web_search_allowed_domains: list[str] = [
+        "en.wikipedia.org",
+        "arxiv.org",
+        "pytorch.org",
+        "scikit-learn.org",
+        "d2l.ai",
+        "distill.pub",
+        "developers.google.com",
+    ]
 
 
 @lru_cache
