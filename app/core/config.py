@@ -1,4 +1,3 @@
-
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -242,8 +241,13 @@ class Settings(BaseSettings):
         default=0.05,
         gt=0,
     )
-    # Retrieval relevance evaluation
-    minimum_relevance_score: float = Field(default=-3.68213, allow_inf_nan=False,)
+
+    # Kaggle dataset ingestion
+    kaggle_dataset_file: str | None = None
+    kaggle_dataset_sql_query: str | None = None
+
+    # Corrective retrieval evidence threshold
+    minimum_relevance_score: float = -3.68213
 
 
 @lru_cache
