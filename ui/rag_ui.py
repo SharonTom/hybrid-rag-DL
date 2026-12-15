@@ -1,4 +1,4 @@
-"""Minimal Hybrid RAG UI (Phase 5, Step 17): question, answer, citations, documents.
+"""Hybrid RAG UI (Phase 5, Step 17): ask, answer with citations, manage documents.
 
 Run the API first, then:
     uv run streamlit run ui/rag_ui.py
@@ -131,6 +131,13 @@ STYLES = """
   .st-key-history button p {display: -webkit-box; -webkit-line-clamp: 2;
                             -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4;}
   .hr-side-empty {color: #9CA3AF; font-size: 0.82rem; line-height: 1.5;}
+  .hr-warn {background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; border-radius: 10px;
+            padding: 0.45rem 0.8rem; font-size: 0.82rem; margin-top: 0.5rem;}
+  .hr-web {font-size: 0.68rem; font-weight: 600; color: #1D4ED8; background: #DBEAFE;
+           border-radius: 6px; padding: 0.05rem 0.4rem; flex: none;}
+  .hr-side-doc {font-size: 0.82rem; color: #374151; overflow: hidden; text-overflow: ellipsis;
+                white-space: nowrap; padding-top: 0.35rem;}
+  .st-key-doclist button {font-size: 0.75rem; min-height: 1.8rem; padding: 0 0.5rem;}
 
   .hr-more > summary {list-style: none; cursor: pointer; font-size: 0.8rem; font-weight: 600;
                       color: #9E1B32; padding: 0.15rem 0 0.4rem;}
@@ -160,7 +167,7 @@ def load_documents():
 
 def ask(question):
     """Ask across all indexed documents."""
-    payload = {"question": question}
+    payload = {"question": question, "session_id": st.session_state.session_id}
     response = httpx.post(f"{API_URL}/api/chat", json=payload, timeout=120)
     if response.status_code != 200:
         try:
@@ -173,6 +180,45 @@ def ask(question):
 
 def pdf_link(document_id, page):
     return f"{PUBLIC_API_URL}/api/documents/{document_id}/file#page={page}"
+
+
+def citation_link(c):
+    if c.get("source_type") == "web":
+        return c.get("url") or "#"
+    return pdf_link(c["document_id"], c["page_number"])
+
+
+def api_error_detail(response):
+    try:
+        return response.json().get("detail") or response.text
+    except ValueError:
+        return response.text
+
+
+def upload_pdf(uploaded):
+    response = httpx.post(
+        f"{API_URL}/api/documents",
+        files={"file": (uploaded.name, uploaded.getvalue(), "application/pdf")},
+        timeout=600,
+    )
+    if response.status_code != 200:
+        raise RuntimeError(api_error_detail(response))
+    return response.json()
+
+
+def delete_document(document_id):
+    response = httpx.delete(f"{API_URL}/api/documents/{document_id}", timeout=60)
+    if response.status_code != 200:
+        raise RuntimeError(api_error_detail(response))
+    return response.json()
+
+
+CRAG_LABELS = {
+    "accepted": None,
+    "corrected": "found after rewriting the question",
+    "web_fallback": "includes web sources",
+    "ambiguous": "partial match",
+}
 
 
 def render_answer(text):
@@ -206,6 +252,12 @@ def render_metrics(result):
         pills.append(f"<b>{m['candidates_reranked']}</b> reranked")
     if m.get("top_relevance_score") is not None:
         pills.append(f"top relevance <b>{m['top_relevance_score']:.2f}</b>")
+    correction = result.get("correction") or {}
+    label = CRAG_LABELS.get(correction.get("status"))
+    if label:
+        pills.append(f"<b>{label}</b>")
+    if result.get("provider"):
+        pills.append(f"{html.escape(result['provider'])}")
     return '<div class="hr-metrics">' + "".join(
         f'<span class="hr-metric">{p}</span>' for p in pills
     ) + "</div>"
@@ -218,9 +270,9 @@ except Exception as exc:  # API down or still indexing
     documents, api_error = [], exc
 
 status = (
-    f'<span class="hr-status"><span class="hr-dot"></span>{len(documents)} documents indexed</span>'
-    if documents
-    else '<span class="hr-status"><span class="hr-dot off"></span>API offline</span>'
+    '<span class="hr-status"><span class="hr-dot off"></span>API offline</span>'
+    if api_error
+    else f'<span class="hr-status"><span class="hr-dot"></span>{len(documents)} documents indexed</span>'
 )
 st.markdown(
     f'<div class="hr-topbar"><span class="hr-mark"></span>'
@@ -269,6 +321,10 @@ def save_history(history):
 
 if "history" not in st.session_state:
     st.session_state.history = load_history()
+if "session_id" not in st.session_state:
+    import uuid
+
+    st.session_state.session_id = str(uuid.uuid4())
 
 
 def pick_example(text):
@@ -343,9 +399,12 @@ with left:
             body = (
                 f'<div class="hr-answer abstain">{html.escape(result["answer"])}{extra}</div>'
             )
+        warnings = "".join(
+            f'<div class="hr-warn">{html.escape(w)}</div>' for w in result.get("warnings") or []
+        )
         st.markdown(
             f'<div class="hr-label hr-answer-head"><span>Answer</span>{render_metrics(result)}</div>'
-            f"{body}",
+            f"{body}{warnings}",
             unsafe_allow_html=True,
         )
 
@@ -356,16 +415,21 @@ with right, st.container(key="cites"):
     if citations:
         cards = []
         for c in citations:
-            loc = f"p. {c['page_number']}"
-            if c.get("section_title"):
-                loc += f" · {html.escape(c['section_title'])}"
+            is_web = c.get("source_type") == "web"
+            if is_web:
+                loc = html.escape(c.get("url") or "")
+            else:
+                loc = f"p. {c['page_number']}"
+                if c.get("section_title"):
+                    loc += f" · {html.escape(c['section_title'])}"
+            badge = '<span class="hr-web">WEB</span>' if is_web else ""
             quote = html.escape(" ".join(c["text"].split()))
+            link = html.escape(citation_link(c), quote=True)
             cards.append(
                 f'<details class="hr-card" id="cite-{c["number"]}"><summary>'
                 f'<div class="hr-card-head"><span class="hr-num">{c["number"]}</span>'
-                f'<span class="hr-file">{html.escape(c["filename"])}</span>'
-                f'<a class="hr-open" href="{pdf_link(c["document_id"], c["page_number"])}" '
-                f'target="_blank">Open ↗</a></div>'
+                f'<span class="hr-file">{html.escape(c["filename"])}</span>{badge}'
+                f'<a class="hr-open" href="{link}" target="_blank" rel="noopener noreferrer">Open ↗</a></div>'
                 f'<div class="hr-loc hr-sec">{loc}</div>'
                 f'<div class="hr-quote hr-preview">{quote}</div></summary>'
                 f'<div class="hr-quote hr-full">{quote}</div></details>'
@@ -384,6 +448,21 @@ with right, st.container(key="cites"):
         st.markdown(
             f'<div class="hr-label hr-label-top">Citations</div>'
             f'<div class="hr-empty">{msg}</div>',
+            unsafe_allow_html=True,
+        )
+
+    if result and result.get("web_sources"):
+        web_chips = [
+            f'<div class="hr-doc"><span class="hr-doc-name"><span class="hr-web">WEB</span> '
+            f'{html.escape(w["title"])}</span><span class="hr-loc">'
+            f'<a href="{html.escape(w["url"], quote=True)}" target="_blank" rel="noopener noreferrer">'
+            f'{html.escape(w["url"])}</a> · cited {" ".join(f"[{n}]" for n in w["citation_numbers"])}'
+            "</span></div>"
+            for w in result["web_sources"]
+        ]
+        st.markdown(
+            f'<div class="hr-label">Web sources · {len(web_chips)}</div>'
+            f'<div class="hr-docs">{"".join(web_chips)}</div>',
             unsafe_allow_html=True,
         )
 
@@ -408,6 +487,41 @@ with right, st.container(key="cites"):
 
 # Rendered last so a question asked in this run is already in the list.
 with st.sidebar:
+    st.markdown('<div class="hr-label">Documents</div>', unsafe_allow_html=True)
+    if not api_error:
+        uploaded = st.file_uploader("Add a PDF", type=["pdf"], label_visibility="collapsed")
+        if uploaded is not None and st.button("Upload and index", type="primary", use_container_width=True):
+            with st.spinner(f"Indexing {uploaded.name}…"):
+                try:
+                    info = upload_pdf(uploaded)
+                    load_documents.clear()
+                    if info["status"] == "DUPLICATE":
+                        st.info(f"{info['filename']} is already indexed.")
+                    else:
+                        st.success(f"Indexed {info['filename']}: {info['chunk_count']} chunks.")
+                except Exception as exc:
+                    st.error(f"Upload failed: {exc}")
+        with st.container(key="doclist"):
+            try:
+                current_docs = load_documents()
+            except Exception:
+                current_docs = []
+            for doc in current_docs:
+                name_col, del_col = st.columns([4, 1], vertical_alignment="center")
+                with name_col:
+                    st.markdown(
+                        f'<div class="hr-side-doc" title="{html.escape(doc["filename"], quote=True)}">'
+                        f'📄 {html.escape(doc["filename"])}</div>',
+                        unsafe_allow_html=True,
+                    )
+                with del_col:
+                    if st.button("✕", key=f"del-{doc['document_id']}", help=f"Delete {doc['filename']}"):
+                        try:
+                            delete_document(doc["document_id"])
+                            load_documents.clear()
+                            st.rerun()
+                        except Exception as exc:
+                            st.error(f"Delete failed: {exc}")
     st.markdown('<div class="hr-label">Recent questions</div>', unsafe_allow_html=True)
     if st.session_state.history:
         with st.container(key="history"):
