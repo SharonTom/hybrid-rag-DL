@@ -72,6 +72,7 @@ def build_app_services(close_callbacks: list):
     from app.vector_store.hybrid_retriever import HybridRetriever
     from app.vector_store.locked_bm25 import LockedBM25Retriever
     from app.vector_store.qdrant_connection import QdrantConnection
+    from app.vector_store.sparse_bm25_retriever import SparseBM25Retriever
     from app.vector_store.vector_index import QdrantVectorIndex
 
     settings = get_settings()
@@ -105,7 +106,8 @@ def build_app_services(close_callbacks: list):
 
     repository = DocumentRepository(Database(settings.sqlite_db_path))
     vector_index = QdrantVectorIndex(connection, collection, dims)
-    bm25 = LockedBM25Retriever(BM25Retriever(default_top_k=settings.bm25_top_k))
+    bm25_class = SparseBM25Retriever if settings.bm25_index == "inverted" else BM25Retriever
+    bm25 = LockedBM25Retriever(bm25_class(default_top_k=settings.bm25_top_k))
     documents: dict = {}
     document_service = DocumentService(
         repository=repository,

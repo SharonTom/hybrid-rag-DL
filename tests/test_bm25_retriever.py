@@ -10,6 +10,17 @@ from app.vector_store.bm25_retriever import (
     BM25RetrievalError,
     BM25Retriever,
 )
+from app.vector_store.sparse_bm25_retriever import SparseBM25Retriever
+
+_SCAN_RETRIEVER = BM25Retriever
+
+
+@pytest.fixture(autouse=True, params=["scan", "inverted"])
+def bm25_index(request, monkeypatch):
+    """Run every test against both keyword indexes (BM25_INDEX=scan and inverted)."""
+    cls = SparseBM25Retriever if request.param == "inverted" else _SCAN_RETRIEVER
+    monkeypatch.setitem(globals(), "BM25Retriever", cls)
+    return request.param
 
 
 def make_chunk(
