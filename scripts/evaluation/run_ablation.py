@@ -78,7 +78,7 @@ def main() -> None:
         ]
         if args.with_answers:
             # Retrieval metrics for this row use the chunks the answer actually cited.
-            strategies.append(Strategy("full-answer", _full_answer(chat)))
+            strategies.append(Strategy("full-answer", _full_answer(chat), scores_retrieval_on_abstain=False))
 
         documents = chat.documents
 
