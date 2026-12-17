@@ -223,6 +223,9 @@ class Settings(BaseSettings):
     # Retrieval
     dense_top_k: int = Field(default=10, gt=0)
     bm25_top_k: int = Field(default=10, gt=0)
+    # Keyword index: "scan" scores every chunk per question (rank_bm25); "inverted" reads only
+    # chunks containing the question's words (same scores, far faster on large corpora).
+    bm25_index: Literal["scan", "inverted"] = "scan"
     final_top_k: int = Field(default=5, gt=0)
     # Candidates RRF passes to the cross-encoder; the best final_top_k are kept.
     rerank_candidates: int = Field(default=20, gt=0)
