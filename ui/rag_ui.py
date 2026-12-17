@@ -16,9 +16,13 @@ from pathlib import Path
 import httpx
 import streamlit as st
 
+from ui_profile import load_profile
+
 API_URL = os.environ.get("HYBRID_RAG_API_URL", "http://127.0.0.1:8000").rstrip("/")
 # Link the browser uses to open PDFs; can differ from API_URL behind Docker.
 PUBLIC_API_URL = os.environ.get("HYBRID_RAG_PUBLIC_API_URL", API_URL).rstrip("/")
+# Optional corpus profile: display names for files and example questions.
+PROFILE = load_profile(os.environ.get("HYBRID_RAG_UI_PROFILE"))
 
 st.set_page_config(page_title="Hybrid RAG · Team Scarlet", page_icon="📄", layout="wide")
 
@@ -38,13 +42,15 @@ STYLES = """
   [data-testid="stSidebarCollapseButton"] * {visibility: visible !important;}
   .block-container {padding-top: 0; padding-bottom: 3rem; max-width: 1240px;}
 
-  .hr-topbar {position: relative; display: flex; align-items: center; gap: 0.75rem;
+  .hr-topbar {position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem;
               padding: 0.9rem 0 0.75rem; margin-bottom: 1.1rem; border-bottom: 1px solid #E5E7EB;}
   .hr-topbar::before {content: ""; position: fixed; top: 0; left: 0; right: 0; height: 3px;
                       background: #9E1B32; z-index: 1000;}
   .hr-mark {width: 0.7rem; height: 0.7rem; border-radius: 3px; background: #9E1B32;}
   .hr-team {font-weight: 700; font-size: 0.95rem; letter-spacing: 0.01em; color: #1F2430;}
   .hr-sep {width: 1px; height: 1rem; background: #D1D5DB;}
+  .hr-team, .hr-members, .hr-project, .hr-status {white-space: nowrap;}
+  .hr-members {font-size: 0.85rem; color: #6B7280;}
   .hr-project {font-size: 0.95rem; color: #6B7280;}
   .hr-topbar .hr-status {margin-left: auto;}
 
@@ -213,18 +219,39 @@ def delete_document(document_id):
     return response.json()
 
 
+TEAM_MEMBERS = "Ranjit · Manisha · Subijoy · Sharon"
+
+# How the evidence was found, beyond the sources themselves (shown as an extra pill).
 CRAG_LABELS = {
-    "accepted": None,
     "corrected": "found after rewriting the question",
-    "web_fallback": "includes web sources",
     "ambiguous": "partial match",
 }
+
+
+def source_label(result):
+    """Where the answer's cited evidence came from: documents, web, or both."""
+    if not result.get("answered"):
+        return None
+    kinds = {c.get("source_type", "document") for c in result.get("citations") or []}
+    if kinds == {"document", "web"}:
+        return "documents + web"
+    if kinds == {"web"}:
+        return "web"
+    if kinds == {"document"}:
+        return "documents"
+    return None
 
 
 def render_answer(text):
     """Escape the answer and turn [n] markers into links to citation cards."""
     escaped = html.escape(text)
-    return re.sub(r"\[(\d+)\]", r'<a class="hr-cite" href="#cite-\1">\1</a>', escaped)
+
+    def link(match):
+        numbers = re.findall(r"\d+", match.group(1))
+        return "".join(f'<a class="hr-cite" href="#cite-{n}">{n}</a>' for n in numbers)
+
+    # [3] and grouped markers like [1, 2] or [1,2,4]: one clickable chip per number.
+    return re.sub(r"\[(\d+(?:\s*,\s*\d+)*)\]", link, escaped)
 
 
 VISIBLE_ITEMS = 2
@@ -253,9 +280,14 @@ def render_metrics(result):
     if m.get("top_relevance_score") is not None:
         pills.append(f"top relevance <b>{m['top_relevance_score']:.2f}</b>")
     correction = result.get("correction") or {}
+    source = source_label(result)
+    if source:
+        pills.append(f"<b>{source}</b>")
     label = CRAG_LABELS.get(correction.get("status"))
     if label:
         pills.append(f"<b>{label}</b>")
+    if correction.get("web_query") and source not in ("web", "documents + web"):
+        pills.append("<b>web searched</b>")
     if result.get("provider"):
         pills.append(f"{html.escape(result['provider'])}")
     return '<div class="hr-metrics">' + "".join(
@@ -276,7 +308,8 @@ status = (
 )
 st.markdown(
     f'<div class="hr-topbar"><span class="hr-mark"></span>'
-    '<span class="hr-team">Team Scarlet</span><span class="hr-sep"></span>'
+    f'<span class="hr-team">Team Scarlet</span><span class="hr-members">{TEAM_MEMBERS}</span>'
+    '<span class="hr-sep"></span>'
     f'<span class="hr-project">Hybrid RAG</span>{status}</div>'
     '<div class="hr-header"><div class="hr-title">Ask your documents</div>'
     '<div class="hr-sub">Ask a question and get an answer grounded in your documents, '
@@ -286,13 +319,11 @@ st.markdown(
 if api_error:
     st.error(f"Can't reach the API at {API_URL}. Is it running? ({api_error})")
 
-# Questions the sample PDFs answer well; shown as chips on the empty page.
-EXAMPLES = [
-    "How does multi-head attention work?",
-    "What does dropout do during training?",
-    "What is a convolutional neural network designed for?",
-    "What is the difference between precision and recall?",
-]
+if PROFILE.error:
+    st.warning(PROFILE.error)
+
+# Questions the loaded corpus answers well; shown as chips on the empty page.
+EXAMPLES = list(PROFILE.examples)
 HISTORY_LIMIT = 10
 
 # Saved to a local file so the list survives page reloads and restarts.
@@ -351,7 +382,7 @@ with left:
         question = st.text_area(
             "Question",
             height=68,
-            placeholder="e.g. What is scaled dot-product attention?",
+            placeholder=PROFILE.placeholder,
             label_visibility="collapsed",
             key="question",
         )
@@ -428,7 +459,8 @@ with right, st.container(key="cites"):
             cards.append(
                 f'<details class="hr-card" id="cite-{c["number"]}"><summary>'
                 f'<div class="hr-card-head"><span class="hr-num">{c["number"]}</span>'
-                f'<span class="hr-file">{html.escape(c["filename"])}</span>{badge}'
+                f'<span class="hr-file" title="{html.escape(c["filename"], quote=True)}">'
+                f'{html.escape(c["filename"] if is_web else PROFILE.label(c["filename"]))}</span>{badge}'
                 f'<a class="hr-open" href="{link}" target="_blank" rel="noopener noreferrer">Open ↗</a></div>'
                 f'<div class="hr-loc hr-sec">{loc}</div>'
                 f'<div class="hr-quote hr-preview">{quote}</div></summary>'
@@ -462,7 +494,7 @@ with right, st.container(key="cites"):
         ]
         st.markdown(
             f'<div class="hr-label">Web sources · {len(web_chips)}</div>'
-            f'<div class="hr-docs">{"".join(web_chips)}</div>',
+            f'<div class="hr-docs">{show_first(web_chips, "web source")}</div>',
             unsafe_allow_html=True,
         )
 
@@ -476,7 +508,8 @@ with right, st.container(key="cites"):
             cites = " ".join(f"[{n}]" for n in d["citation_numbers"])
             label = "p." if len(d["pages"]) == 1 else "pp."
             chips.append(
-                f'<div class="hr-doc"><span class="hr-doc-name">📄 {html.escape(d["filename"])}</span>'
+                f'<div class="hr-doc"><span class="hr-doc-name" title="{html.escape(d["filename"], quote=True)}">'
+                f'📄 {html.escape(PROFILE.label(d["filename"]))}</span>'
                 f'<span class="hr-loc">{label} {pages} · cited {cites}</span></div>'
             )
         st.markdown(
@@ -506,16 +539,16 @@ with st.sidebar:
                 current_docs = load_documents()
             except Exception:
                 current_docs = []
-            for doc in current_docs:
+            for doc in sorted(current_docs, key=lambda d: PROFILE.label(d["filename"]).lower()):
                 name_col, del_col = st.columns([4, 1], vertical_alignment="center")
                 with name_col:
                     st.markdown(
                         f'<div class="hr-side-doc" title="{html.escape(doc["filename"], quote=True)}">'
-                        f'📄 {html.escape(doc["filename"])}</div>',
+                        f'📄 {html.escape(PROFILE.label(doc["filename"]))}</div>',
                         unsafe_allow_html=True,
                     )
                 with del_col:
-                    if st.button("✕", key=f"del-{doc['document_id']}", help=f"Delete {doc['filename']}"):
+                    if st.button("✕", key=f"del-{doc['document_id']}", help=f"Delete {PROFILE.label(doc['filename'])}"):
                         try:
                             delete_document(doc["document_id"])
                             load_documents.clear()

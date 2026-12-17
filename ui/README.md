@@ -31,3 +31,17 @@ On startup the API registers documents already indexed, indexes any new PDF in
 - `GET /health`, `GET /ready`, `GET /api/admin/consistency`
 
 Set `HYBRID_RAG_API_URL` if the API isn't on http://127.0.0.1:8000.
+
+## Corpus profile
+
+Set `HYBRID_RAG_UI_PROFILE` to a JSON file to show readable document names and
+example questions that suit the loaded corpus (see `ui/ui_profile.py`). For the
+Enterprise RAG annual reports, whose files are named by SHA-1:
+
+```bash
+HYBRID_RAG_UI_PROFILE=ui/profiles/enterprise_rag.json uv run streamlit run ui/rag_ui.py
+```
+
+The profile maps each file name to its company name (from the dataset's
+`subset.json`) and replaces the lecture example questions. File names stay
+visible as tooltips. Without a profile the UI shows file names as they are.
