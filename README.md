@@ -35,7 +35,13 @@ The team's keys are committed only in encrypted form, in `.env.enc`, using
 [SOPS](https://github.com/getsops/sops) with [age](https://github.com/FiloSottile/age).
 Only holders of a team private key can read it; everyone else sees `ENC[...]` values.
 
-Team members, once (`brew install sops age`), save the private key you were given to
+Please get in touch with one of the team members for the decryption key.
+
+The private key is never committed
+and is shared only directly, through a password manager or a one-time secret link, never
+in chat or email.
+
+Team members, once (`brew install sops age`), save the private key to
 `~/.config/sops/age/keys.txt`, then:
 
 ```bash
