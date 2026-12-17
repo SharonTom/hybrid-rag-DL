@@ -223,3 +223,38 @@ def test_legacy_row_with_same_hash_is_replaced(env):
     result = upload(service)
     assert result.status == "INDEXED"
     assert repo.db.fetchone("SELECT * FROM documents WHERE id='legacy'") is None
+
+
+def test_failed_reindex_after_vectors_removed_drops_the_document(env, tmp_path):
+    service, repo, index, _, documents, _ = env
+    dataset = tmp_path / "dataset"
+    dataset.mkdir()
+    (dataset / "lecture.pdf").write_bytes(PDF.read_bytes())
+    service.sync(dataset)
+    document_id = document_id_for_hash(sha256_file(PDF))
+    assert document_id in documents
+
+    def broken_upsert(chunks, embeddings):
+        raise RuntimeError("qdrant write failed")
+
+    index.upsert = broken_upsert
+    with pytest.raises(IngestionFailedError):
+        service._index_pdf(dataset / "lecture.pdf", sha256_file(PDF), "dataset", "lecture.pdf")
+    assert document_id not in documents  # its old vectors are gone, so it must not be answered from
+    assert service.bm25.indexed_chunk_count == 0
+    assert repo.get(document_id)["status"] == "FAILED"
+
+
+def test_database_connections_are_closed_and_rolled_back(tmp_path):
+    import sqlite3
+
+    db = Database(tmp_path / "x.db")
+    with db.connect() as conn:
+        conn.execute("INSERT INTO chat_messages (id, session_id, role, content, created_at) VALUES ('1','s','user','hi','t')")
+    with pytest.raises(sqlite3.ProgrammingError):
+        conn.execute("SELECT 1")  # closed after the block
+    with pytest.raises(RuntimeError):
+        with db.connect() as conn:
+            conn.execute("INSERT INTO chat_messages (id, session_id, role, content, created_at) VALUES ('2','s','user','x','t')")
+            raise RuntimeError("boom")
+    assert [r["id"] for r in db.fetchall("SELECT id FROM chat_messages")] == ["1"]

@@ -155,6 +155,7 @@ class DocumentService:
             document_id, display_name, content_hash, str(path.resolve()), source,
             "pdf-v1", CHUNKING_CONFIG, self.embedding_model, self.collection_name,
         )
+        old_vectors_removed = False
         try:
             result = self.pdf_pipeline.run(path)
             if result.ingestion.document.document_id != document_id:
@@ -163,8 +164,12 @@ class DocumentService:
                 raise IngestionFailedError("No text could be extracted from this PDF.")
             # Remove stale points of an earlier version before writing the new ones.
             self.vector_index.delete_document(document_id)
+            old_vectors_removed = True
             upserted = self.vector_index.upsert(result.chunks, result.embeddings)
         except Exception as exc:
+            if old_vectors_removed and self.documents.pop(document_id, None) is not None:
+                # Its earlier vectors are gone: stop answering from it and drop it from BM25.
+                self.rebuild_bm25()
             self.repo.mark_failed(document_id, version_id, job_id, str(exc))
             logger.error("Indexing %s failed: %s", display_name, exc)
             raise IngestionFailedError(f"Indexing failed: {exc}") from exc
