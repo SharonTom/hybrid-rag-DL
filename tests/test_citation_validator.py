@@ -69,3 +69,59 @@ def test_marker_after_the_full_stop_belongs_to_the_previous_sentence():
     )
     check = CitationValidator(min_citation_coverage=1.0).validate(answer, EVIDENCE)
     assert check.is_valid and check.supported_count == 2
+
+
+EVIDENCE_TRANSFORMER = {
+    1: "The transformer uses multi-head self attention with scaled dot product attention over queries keys and values."
+}
+
+
+def test_partial_answer_with_not_covered_line_is_accepted():
+    answer = (
+        "The transformer uses multi-head self attention [1].\n"
+        "Not covered: the evidence does not say how many encoder layers are used or what training data was used."
+    )
+    check = CitationValidator(0.6, 0.2).validate(answer, EVIDENCE_TRANSFORMER)
+    assert check.is_valid
+    assert check.claim_count == 1
+    assert "Not covered:" in check.answer_text
+
+
+def test_not_covered_sentence_inline_is_also_skipped():
+    answer = "The transformer uses multi-head self attention [1]. Not covered: the number of encoder layers is not given."
+    assert CitationValidator(0.6, 0.2).validate(answer, EVIDENCE_TRANSFORMER).is_valid
+
+
+def test_uncited_claims_outside_the_not_covered_line_still_count():
+    answer = (
+        "The transformer uses multi-head self attention [1]. "
+        "It was trained on eight GPUs for three days. "
+        "It reached state of the art translation quality."
+    )
+    check = CitationValidator(0.6, 0.2).validate(answer, EVIDENCE_TRANSFORMER)
+    assert not check.is_valid
+
+
+def test_split_sentences_keeps_initials_and_abbreviations_together():
+    from app.generation.citation_validator import split_sentences
+
+    text = ("HCA operated 182 hospitals [1]. HCA was founded by Thomas F. Frist Sr., "
+            "Thomas F. Frist Jr., and Jack C. Massey [2]. See e.g. the annual report. Done!")
+    assert split_sentences(text) == [
+        "HCA operated 182 hospitals [1].",
+        "HCA was founded by Thomas F. Frist Sr., Thomas F. Frist Jr., and Jack C. Massey [2].",
+        "See e.g. the annual report.",
+        "Done!",
+    ]
+
+
+def test_names_with_initials_do_not_create_uncited_fragments():
+    evidence = {
+        1: "At December 31, 2022 HCA operated 182 hospitals.",
+        2: "Founders Thomas F. Frist Sr. Thomas F. Frist Jr. Jack C. Massey founded HCA in 1968.",
+    }
+    answer = ("At December 31, 2022, HCA Healthcare operated 182 hospitals [1]. HCA was founded by "
+              "Thomas F. Frist Sr., Thomas F. Frist Jr., and Jack C. Massey [2].")
+    check = CitationValidator().validate(answer, evidence)
+    assert check.is_valid
+    assert check.claim_count == 2 and check.supported_count == 2

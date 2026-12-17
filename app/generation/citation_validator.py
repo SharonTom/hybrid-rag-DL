@@ -19,9 +19,48 @@ import re
 from dataclasses import dataclass
 
 INSUFFICIENT_EVIDENCE_MARKER = "INSUFFICIENT_EVIDENCE"
+# Prefix of the line where a partial answer states what the evidence does not
+# cover. That line describes the evidence, so it needs no citation.
+NOT_COVERED_PREFIX = "Not covered:"
 
 _MARKER = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
-_SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+")
+_BOUNDARY = re.compile(r"[.!?]+\s+")
+# A full stop after these words (or after an initial such as "F.") ends no sentence.
+_ABBREVIATIONS = frozenset(
+    "mr mrs ms dr prof sr jr st mt inc co corp ltd plc llc bros no nos vs etc approx est "
+    "fig figs eq eqs vol pp ed eds dept univ gov jan feb mar apr jun jul aug sep sept oct nov dec".split()
+)
+_DOTTED = re.compile(r"(?:[A-Za-z]\.)+[A-Za-z]?\.?$")  # e.g. i.e. U.S. U.K.
+
+
+def split_sentences(text: str) -> list[str]:
+    """Split text into sentences without breaking on initials or abbreviations.
+
+    "Founded by Thomas F. Frist Sr. and Jack C. Massey [2]." stays one
+    sentence. A full stop followed by a lowercase word is not a boundary.
+    """
+    sentences: list[str] = []
+    start = 0
+    for match in _BOUNDARY.finditer(text):
+        before = text[start:match.start()].split()
+        word = before[-1] if before else ""
+        rest = text[match.end():]
+        if match.group(0).startswith(".") and word:
+            bare = word.strip("([\"'")
+            if (
+                (len(bare) == 1 and bare.isalpha())
+                or bare.lower() in _ABBREVIATIONS
+                or _DOTTED.fullmatch(bare + ".")
+            ):
+                continue
+        if rest[:1].islower():
+            continue
+        sentences.append(text[start:match.end()].strip())
+        start = match.end()
+    tail = text[start:].strip()
+    if tail:
+        sentences.append(tail)
+    return [s for s in sentences if s]
 _LEADING_MARKERS = re.compile(r"^(?:\s*\[\d+(?:\s*,\s*\d+)*\])+")
 _WORD = re.compile(r"[a-z0-9]+")
 _STOPWORDS = frozenset(
@@ -93,7 +132,7 @@ class CitationValidator:
 
     @staticmethod
     def _sentences(text: str) -> list[str]:
-        raw = [s.strip() for s in _SENTENCE_SPLIT.split(text) if s.strip()]
+        raw = split_sentences(text)
         merged: list[str] = []
         for sentence in raw:
             # "...vectors. [1] Next sentence" puts [1] at the start of the next
@@ -120,12 +159,18 @@ class CitationValidator:
             )
 
         text, invalid = self._strip_invalid(answer, set(evidence))
+        claim_text = "\n".join(
+            line for line in text.splitlines()
+            if not line.strip().lower().startswith(NOT_COVERED_PREFIX.lower())
+        )
         evidence_terms = {n: content_terms(t) for n, t in evidence.items()}
 
         claims = 0
         supported = 0
         unsupported: list[str] = []
-        for sentence in self._sentences(text):
+        for sentence in self._sentences(claim_text):
+            if sentence.lower().startswith(NOT_COVERED_PREFIX.lower()):
+                continue
             words = _MARKER.sub("", sentence).split()
             if len(words) < 4:
                 continue
