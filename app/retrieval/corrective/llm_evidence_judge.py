@@ -32,7 +32,9 @@ INCORRECT: the evidence is about something else or does not contain the answer."
 
 
 class LLMEvidenceJudge:
-    def __init__(self, llm, max_evidence: int = 5, max_chars: int = 1500) -> None:
+    def __init__(self, llm, max_evidence: int = 5, max_chars: int = 6000) -> None:
+        # max_chars must cover whole chunks: a cut-off chunk makes the judge
+        # report missing evidence (chunks reach about 4,000 characters).
         if not callable(getattr(llm, "generate", None)):
             raise ValueError("llm must provide a callable generate method.")
         self.llm = llm

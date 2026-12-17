@@ -15,8 +15,20 @@ class RetrievalPipelineError(Exception):
 class RetrievalPipeline:
     """Coordinate hybrid retrieval and cross-encoder reranking."""
 
-    def __init__(self, hybrid_retriever, reranker):
-        """Initialize the pipeline with retrieval and reranking components."""
+    def __init__(self, hybrid_retriever, reranker, final_top_k: int | None = None):
+        """Initialize the pipeline with retrieval and reranking components.
+
+        ``final_top_k`` keeps only the best reranked results. The hybrid
+        retriever should return a wider candidate pool than this, so the
+        cross-encoder can promote passages that RRF ranked lower.
+        ``None`` keeps every reranked candidate.
+        """
+
+        if final_top_k is not None and (
+            isinstance(final_top_k, bool) or not isinstance(final_top_k, int) or final_top_k <= 0
+        ):
+            raise RetrievalPipelineError("final_top_k must be a positive integer or None.")
+        self.final_top_k = final_top_k
 
         if not callable(getattr(hybrid_retriever, "search", None)):
             raise RetrievalPipelineError(
@@ -83,6 +95,12 @@ class RetrievalPipeline:
                 reranked_response.retrieval_time_ms - hybrid_time_ms,
             )
 
+            ranked = sorted(
+                reranked_response.results,
+                key=lambda r: r.rerank_rank if r.rerank_rank is not None else r.rank,
+            )
+            final_results = ranked if self.final_top_k is None else ranked[: self.final_top_k]
+
             pipeline_time_ms = (perf_counter() - start_time) * 1000
 
             # Stage 3: Preserve metadata from both components.
@@ -96,13 +114,13 @@ class RetrievalPipeline:
                     "reranking_time_ms": reranking_time_ms,
                     "pipeline_latency_ms": pipeline_time_ms,
                     "input_candidate_count": len(hybrid_response.results),
-                    "final_result_count": len(reranked_response.results),
+                    "final_result_count": len(final_results),
                 }
             )
 
             return RetrievalResponse(
                 query=query.text,
-                results=reranked_response.results,
+                results=final_results,
                 retrieval_time_ms=pipeline_time_ms,
                 metadata=metadata,
             )

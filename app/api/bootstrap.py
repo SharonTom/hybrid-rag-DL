@@ -134,9 +134,10 @@ def build_app_services(close_callbacks: list):
             bm25_retriever=bm25,
             dense_top_k=settings.dense_top_k,
             bm25_top_k=settings.bm25_top_k,
-            final_top_k=settings.final_top_k,
+            final_top_k=max(settings.rerank_candidates, settings.final_top_k),
         ),
         reranker=reranker,
+        final_top_k=settings.final_top_k,
     )
 
     llm = build_llm(settings)
@@ -163,6 +164,9 @@ def build_app_services(close_callbacks: list):
         judge=LLMEvidenceJudge(llm) if (llm is not None and settings.crag_use_llm_judge) else None,
         web_search=web_search,
         max_attempts=settings.crag_max_attempts,
+        incorrect_straight_to_web=settings.crag_incorrect_straight_to_web,
+        # Grade only evidence from active documents (deleted or orphaned chunks are not answered).
+        keep=lambda r: r.chunk.metadata.get("source_type") == "web" or r.chunk.document_id in documents,
     )
     extractive = ExtractiveAnswerGenerator()
     chat = ChatService(
@@ -175,6 +179,7 @@ def build_app_services(close_callbacks: list):
         if llm is not None else None,
         corrective_controller=controller,
         fallback_generator=extractive if llm is not None else None,
+        web_prefetch=settings.crag_web_prefetch,
     )
 
     def kaggle_ingest(request):

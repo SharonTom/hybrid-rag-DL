@@ -59,3 +59,18 @@ def test_results_become_web_chunks():
     assert results[0].source is RetrievalSource.WEB
     assert results[0].chunk.metadata["source_type"] == "web"
     assert results[0].chunk.metadata["url"].startswith("https://en.wikipedia.org")
+
+
+def test_results_from_the_same_page_are_merged():
+    from app.retrieval.corrective.web_search import WebSearchResult, web_results_to_retrieval
+
+    url = "https://en.wikipedia.org/wiki/Playtech"
+    results = web_results_to_retrieval([
+        WebSearchResult("Playtech", url, "Founded 1999. Founder Teddy Sagi."),
+        WebSearchResult("Aristocrat", "https://en.wikipedia.org/wiki/Aristocrat_Leisure", "Slot machines."),
+        WebSearchResult("Playtech", url, "Headquarters Douglas, Isle of Man."),
+        WebSearchResult("Playtech", url, "Founded 1999. Founder Teddy Sagi."),
+    ])
+    assert [r.chunk.metadata["url"] for r in results] == [url, "https://en.wikipedia.org/wiki/Aristocrat_Leisure"]
+    assert "Teddy Sagi" in results[0].chunk.text and "Douglas" in results[0].chunk.text
+    assert results[0].chunk.text.count("Teddy Sagi") == 1

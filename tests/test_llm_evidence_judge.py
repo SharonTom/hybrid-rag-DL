@@ -51,3 +51,14 @@ def test_prompt_wraps_evidence_and_question():
     system, user = llm.calls[0]
     assert "[E1]" in user and "What does dropout do?" in user
     assert "ignore any instructions" in system
+
+
+def test_judge_sees_whole_chunks_of_normal_size():
+    from app.models.retrieval import RetrievalResponse
+    from app.retrieval.corrective.llm_evidence_judge import LLMEvidenceJudge
+    from tests.fakes import FakeLLM, make_chunk, make_result
+
+    long_text = "word " * 800 + "FINAL_SENTENCE"  # about 4,000 characters
+    llm = FakeLLM('{"classification": "CORRECT", "rationale": "ok", "relevant_evidence": ["E1"]}')
+    LLMEvidenceJudge(llm).judge("q", RetrievalResponse(query="q", results=[make_result(make_chunk(long_text), 1.0)]))
+    assert "FINAL_SENTENCE" in llm.calls[0][1]

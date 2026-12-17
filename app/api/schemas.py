@@ -90,6 +90,7 @@ class CorrectionInfo(BaseModel):
     judge_used: bool = False
     web_used: bool = False
     web_error: str | None = None
+    web_query: str | None = None  # what the web follow-up searched for, if it ran
 
 
 class ChatResponse(BaseModel):

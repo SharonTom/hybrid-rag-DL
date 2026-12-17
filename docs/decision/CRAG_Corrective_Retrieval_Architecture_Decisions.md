@@ -278,6 +278,32 @@ validation errors according to the failure policy.
 The two-attempt limit is a project policy, not a value mandated by the
 CRAG paper. Revisit it using measured quality, latency, and cost.
 
+### Revision (16 December 2026): INCORRECT evidence goes straight to the web
+
+**Decision.** When the web fallback can run (web search enabled and the
+question is not scoped to one document), INCORRECT evidence skips the
+local corrective attempts and goes straight to the web fallback. This is
+the CRAG paper's rule: on Incorrect it discards the retrieved documents
+and searches the web, with no local re-retrieval. Setting:
+`CRAG_INCORRECT_STRAIGHT_TO_WEB` (default `true`).
+
+**Unchanged.** AMBIGUOUS evidence still uses up to two local attempts
+before the web. INCORRECT evidence still uses them when web search is off
+or the question is scoped to one document, since no other source exists
+then. The web fallback still grades local and web evidence together.
+
+**Evidence.**
+
+- Lecture PDFs, runs 2 and 3: 16 questions started INCORRECT (top scores
+  −10.76 to −3.92). Local retries never lifted one above INCORRECT.
+- Enterprise reports: 1 question started INCORRECT (−5.42); local
+  retries lifted it to AMBIGUOUS. With web search on, it now goes to the
+  web instead. Its local evidence still counts, because the fallback
+  grades local and web evidence together.
+- Latency: for an off-topic question (the CEO of an AI company) the
+  two local attempts cost about 5 s (two Gemini rewrites plus two hybrid
+  searches) before the web search that answered it.
+
 ## 9. Gemini secondary evaluator contract
 
 Gemini is used only for ambiguous cases.
@@ -506,3 +532,44 @@ These papers provide research context. The thresholds, retry limit,
 module boundaries, Gemini fallback policy, and engineering workflow
 above are project-level decisions; they are not claims that the papers
 prescribe those exact values.
+
+### Revision (16 December 2026): web follow-up for uncovered parts
+
+**Problem.** A question with one part in the documents and one part only
+on the web ("How many hospitals did HCA operate at December 31, 2022, and
+who founded HCA?") grades CORRECT on the document part, so the web
+fallback never runs. The answer covered the document part and ended with
+"Not covered: … who founded HCA". The CRAG paper has the same gap: it
+mixes local and web knowledge only for Ambiguous evidence.
+
+**Decision.** After generation, when the answer has a "Not covered:" line,
+the question is not scoped to one document and no web evidence was used
+yet, the system searches the allowlisted web sources once. Web results
+that clear the minimum relevance edge (reranked against the question) are
+added after the document evidence, and the answer is generated again. The
+CRAG status becomes `web_supplement`.
+
+**Safeguards.** The second answer replaces the first only if it passes the
+same citation check. If the web finds nothing relevant, the second answer
+fails its checks, or the LLM fails (so the extractive fallback would
+answer), the first answer with its "Not covered:" line is returned.
+
+**Search query.** The web is searched for the uncovered part only ("The
+provided evidence does not state who founded HCA." becomes "who founded
+HCA"), and web results are reranked against that part. Searching with the
+whole question returned pages about the covered part (Charter
+Communications for a Liberty Broadband question).
+
+**Refusals go to the web too.** When the documents grade CORRECT or
+AMBIGUOUS but the model declines to answer from them (or the answer fails
+the citation check), the web is searched for the whole question before
+abstaining. This is the paper's rule (local knowledge cannot answer, so
+search) applied after generation rather than at grading.
+
+**No silent drops.** If the second answer cites no web source, the first
+answer is kept: the model sometimes dropped the "Not covered:" line
+without adding anything from the web.
+
+**Cost.** One web search and one more LLM call, only on answers that say
+something was not covered. Implementation: `ChatService._web_follow_up`
+and `CorrectiveRetrievalController.web_supplement`.

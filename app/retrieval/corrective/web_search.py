@@ -13,7 +13,7 @@ path when the indexed corpus cannot support an answer:
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from urllib.parse import urlparse
 from uuid import NAMESPACE_URL, uuid5
 
@@ -107,9 +107,22 @@ class TavilyWebSearch:
 
 
 def web_results_to_retrieval(results: list[WebSearchResult]) -> list[RetrievalResult]:
-    """Wrap web results as retrieval results so the reranker can score them."""
+    """Wrap web results as retrieval results so the reranker can score them.
+
+    Several results from the same page (the search engine sometimes returns
+    two extracts of one article) become one result holding all their text,
+    so the answer cannot cite a cut-short copy of a page.
+    """
+    merged: dict[str, WebSearchResult] = {}
+    for item in results:
+        if item.url not in merged:
+            merged[item.url] = item
+            continue
+        first = merged[item.url]
+        if item.content and item.content not in first.content:
+            merged[item.url] = replace(first, content=f"{first.content}\n\n{item.content}")
     out = []
-    for rank, item in enumerate(results, start=1):
+    for rank, item in enumerate(merged.values(), start=1):
         chunk = Chunk(
             document_id=uuid5(NAMESPACE_URL, item.url),
             page_number=1,
