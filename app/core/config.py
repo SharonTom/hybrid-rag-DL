@@ -199,16 +199,16 @@ class Settings(BaseSettings):
     api_host: str = "127.0.0.1"
     api_port: int = Field(default=8000, gt=0, le=65535)
 
-    # LLM providers
+    # LLM providers. llm_provider picks the primary; the other one, if it has a key, is the fallback.
+    llm_provider: Literal["gemini", "groq"] = "gemini"
     gemini_api_key: SecretStr | None = None
     groq_api_key: SecretStr | None = None
 
-    gemini_model: str = "gemini-2.5-flash"
-    groq_model: str = "llama-3.3-70b-versatile"
+    gemini_model: str = "gemini-3.5-flash-lite"
+    groq_model: str = "openai/gpt-oss-120b"
 
     # Embedding
     embedding_model: str = "BAAI/bge-small-en-v1.5"
-    embedding_device: Literal["cpu", "cuda"] = "cpu"
 
     # Reranking
     reranker_model: str = "cross-encoder/ms-marco-MiniLM-L6-v2"
@@ -224,12 +224,14 @@ class Settings(BaseSettings):
     dense_top_k: int = Field(default=10, gt=0)
     bm25_top_k: int = Field(default=10, gt=0)
     final_top_k: int = Field(default=5, gt=0)
+    # Candidates RRF passes to the cross-encoder; the best final_top_k are kept.
+    rerank_candidates: int = Field(default=20, gt=0)
 
     # Context management
     max_context_tokens: int = Field(default=6000, gt=0)
 
     # Embedding configuration
-    embedding_device: Literal["cpu", "cuda"] = "cpu"
+    embedding_device: Literal["cpu", "cuda", "mps"] = "cpu"  # mps = Apple-silicon GPU
     embedding_batch_size: int = Field(default=8, gt=0)
     embedding_dimensions: int = Field(default=384, gt=0)
 
@@ -277,6 +279,10 @@ class Settings(BaseSettings):
     crag_max_attempts: int = Field(default=2, ge=0, le=5)
     crag_use_llm_judge: bool = True
     crag_use_llm_rewriter: bool = True
+    # INCORRECT evidence skips local retries when web search can run (CRAG paper rule).
+    crag_incorrect_straight_to_web: bool = True
+    # Start the web search for multi-part questions while the first answer is written.
+    crag_web_prefetch: bool = True
 
     # Web fallback for CRAG (off unless enabled and a key is set)
     web_search_enabled: bool = False

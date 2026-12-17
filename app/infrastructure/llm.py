@@ -160,7 +160,7 @@ class _HTTPProvider:
 class GeminiProvider(_HTTPProvider):
     name = "gemini"
 
-    def __init__(self, api_key: str, model: str = "gemini-2.5-flash", **kwargs) -> None:
+    def __init__(self, api_key: str, model: str = "gemini-3.5-flash-lite", **kwargs) -> None:
         super().__init__(api_key, model, **kwargs)
 
     def _request(self, system_prompt, user_prompt):
@@ -183,6 +183,11 @@ class GeminiProvider(_HTTPProvider):
         text = "".join(part.get("text", "") for part in parts).strip()
         if not text:
             raise LLMProviderError("gemini returned empty content", provider=self.name)
+        if candidates[0].get("finishReason") == "MAX_TOKENS":
+            raise LLMProviderError(
+                "gemini output was cut off at the token limit (raise LLM_MAX_OUTPUT_TOKENS)",
+                provider=self.name,
+            )
         usage = data.get("usageMetadata") or {}
         return GenerationResult(
             text=text,
@@ -197,7 +202,7 @@ class GeminiProvider(_HTTPProvider):
 class GroqProvider(_HTTPProvider):
     name = "groq"
 
-    def __init__(self, api_key: str, model: str = "llama-3.3-70b-versatile", **kwargs) -> None:
+    def __init__(self, api_key: str, model: str = "openai/gpt-oss-120b", **kwargs) -> None:
         super().__init__(api_key, model, **kwargs)
 
     def _request(self, system_prompt, user_prompt):
@@ -210,6 +215,10 @@ class GroqProvider(_HTTPProvider):
             "temperature": self.temperature,
             "max_tokens": self.max_output_tokens,
         }
+        if "gpt-oss" in self.model:
+            # Reasoning model: keep its hidden reasoning short and out of the reply.
+            payload["reasoning_effort"] = "low"
+            payload["include_reasoning"] = False
         return (
             "https://api.groq.com/openai/v1/chat/completions",
             {"Authorization": f"Bearer {self.api_key}"},
@@ -223,6 +232,11 @@ class GroqProvider(_HTTPProvider):
         text = (choices[0].get("message", {}).get("content") or "").strip()
         if not text:
             raise LLMProviderError("groq returned empty content", provider=self.name)
+        if choices[0].get("finish_reason") == "length":
+            raise LLMProviderError(
+                "groq output was cut off at the token limit (raise LLM_MAX_OUTPUT_TOKENS)",
+                provider=self.name,
+            )
         usage = data.get("usage") or {}
         return GenerationResult(
             text=text,
@@ -259,7 +273,7 @@ class LLMFallback:
 
 
 def build_llm(settings, transport: httpx.BaseTransport | None = None) -> LLMFallback | None:
-    """Build Gemini (primary) with Groq (fallback) from settings; None when no key is set."""
+    """Build the primary LLM (settings.llm_provider) with the other as fallback; None without keys."""
     common = dict(
         timeout=settings.llm_timeout_seconds,
         max_retries=settings.llm_max_retries,
@@ -279,4 +293,6 @@ def build_llm(settings, transport: httpx.BaseTransport | None = None) -> LLMFall
         ))
     if not providers:
         return None
+    # LLM_PROVIDER picks the primary; the other configured provider becomes the fallback.
+    providers.sort(key=lambda p: p.name != getattr(settings, "llm_provider", "gemini"))
     return LLMFallback(providers[0], providers[1] if len(providers) > 1 else None)

@@ -118,3 +118,21 @@ def test_build_llm_from_settings():
     assert only_groq.primary.name == "groq" and only_groq.fallback is None
     both = build_llm(Settings(_env_file=None, gemini_api_key="a", groq_api_key="b"))
     assert (both.primary.name, both.fallback.name) == ("gemini", "groq")
+    groq_first = build_llm(Settings(_env_file=None, llm_provider="groq", gemini_api_key="a", groq_api_key="b"))
+    assert (groq_first.primary.name, groq_first.fallback.name) == ("groq", "gemini")
+    only_gemini = build_llm(Settings(_env_file=None, llm_provider="groq", gemini_api_key="a", groq_api_key=None))
+    assert only_gemini.primary.name == "gemini" and only_gemini.fallback is None
+
+
+def test_gemini_output_cut_off_at_token_limit_is_an_error():
+    cut = {"candidates": [{"content": {"parts": [{"text": "Partial ans"}]}, "finishReason": "MAX_TOKENS"}]}
+    with pytest.raises(LLMProviderError) as exc:
+        gemini([httpx.Response(200, json=cut)]).generate("s", "u")
+    assert not exc.value.transient
+    assert "cut off" in str(exc.value)
+
+
+def test_groq_output_cut_off_at_token_limit_is_an_error():
+    cut = {"choices": [{"message": {"content": "Partial"}, "finish_reason": "length"}]}
+    with pytest.raises(LLMProviderError):
+        groq([httpx.Response(200, json=cut)]).generate("s", "u")

@@ -40,8 +40,8 @@ class BGEEmbeddingProvider:
         if not isinstance(model_name, str) or not model_name.strip():
             raise ValueError("model_name must be a non-empty string")
 
-        if device not in {"cpu", "cuda"}:
-            raise ValueError("device must be either 'cpu' or 'cuda'")
+        if device not in {"cpu", "cuda", "mps"}:
+            raise ValueError("device must be 'cpu', 'cuda' or 'mps'")
 
         self.model_name = model_name
         self.device = device
