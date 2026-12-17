@@ -70,3 +70,21 @@ def test_bad_labels(tmp_path):
     bad.write_text('[{"question_id": "X", "question": "q", "expected_label": "MAYBE"}]')
     with pytest.raises(ValueError):
         load_questions(bad)
+
+
+def test_abstained_full_answer_is_not_scored_as_a_retrieval_miss():
+    from app.evaluation.ablation import AblationRunner, EvalQuestion, Strategy, StrategyOutput
+
+    questions = [
+        EvalQuestion("Q1", "a?", "ANSWERABLE", "doc.pdf"),
+        EvalQuestion("Q2", "b?", "ANSWERABLE", "doc.pdf"),
+    ]
+    from tests.fakes import make_chunk, make_result
+
+    hit = StrategyOutput([make_result(make_chunk("text"), 1.0)], answered=True)
+    outputs = {"a?": hit, "b?": StrategyOutput([], answered=False)}
+    strategy = Strategy("full-answer", lambda q: outputs[q], scores_retrieval_on_abstain=False)
+    report = AblationRunner([strategy], filename_of=lambda r: "doc.pdf", k=5).run(questions)
+    summary = report.summary[0]
+    assert summary["recall"] == 1.0  # only the answered question is scored for retrieval
+    assert summary["answer_rate"] == 0.5

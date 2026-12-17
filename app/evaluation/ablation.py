@@ -51,6 +51,8 @@ class StrategyOutput:
 class Strategy:
     name: str
     run: Callable[[str], StrategyOutput]
+    # False when the results are only meaningful for answered questions (full-answer scores its citations).
+    scores_retrieval_on_abstain: bool = True
 
 
 def load_questions(path: str | Path) -> list[EvalQuestion]:
@@ -153,15 +155,18 @@ class AblationRunner:
                 latency = (perf_counter() - start) * 1000
                 names = [self.filename_of(r) for r in output.results]
                 relevance = [q.source_document is not None and n == q.source_document for n in names]
+                # A strategy that abstains (and has no retrieval of its own to score, such as
+                # full-answer, which scores its citations) is judged on the abstain decision only.
+                scored = q.answerable and not (output.answered is False and not strategy.scores_retrieval_on_abstain)
                 rows.append({
                     "strategy": strategy.name,
                     "question_id": q.question_id,
                     "label": q.label,
                     "source_document": q.source_document or "",
-                    "recall": recall_at_k(relevance, self.k) if q.answerable else "",
-                    "precision": precision_at_k(relevance, self.k) if q.answerable else "",
-                    "mrr": reciprocal_rank(relevance, self.k) if q.answerable else "",
-                    "ndcg": ndcg_at_k(relevance, self.k) if q.answerable else "",
+                    "recall": recall_at_k(relevance, self.k) if scored else "",
+                    "precision": precision_at_k(relevance, self.k) if scored else "",
+                    "mrr": reciprocal_rank(relevance, self.k) if scored else "",
+                    "ndcg": ndcg_at_k(relevance, self.k) if scored else "",
                     "answered": "" if output.answered is None else output.answered,
                     "top_document": names[0] if names else "",
                     "top_score": next((r.rerank_score for r in output.results if r.rerank_score is not None), ""),
@@ -176,15 +181,16 @@ class AblationRunner:
         for strategy in self.strategies:
             mine = [r for r in rows if r["strategy"] == strategy.name]
             ans = [r for r in mine if r["label"] == "ANSWERABLE"]
+            scored = [r for r in ans if r["recall"] != ""]
             unans = [r for r in mine if r["label"] == "UNANSWERABLE"]
             decided = [r for r in mine if r["answered"] != ""]
             entry = {
                 "strategy": strategy.name,
                 "questions": len(mine),
-                "recall": statistics.fmean(r["recall"] for r in ans) if ans else 0.0,
-                "precision": statistics.fmean(r["precision"] for r in ans) if ans else 0.0,
-                "mrr": statistics.fmean(r["mrr"] for r in ans) if ans else 0.0,
-                "ndcg": statistics.fmean(r["ndcg"] for r in ans) if ans else 0.0,
+                "recall": statistics.fmean(r["recall"] for r in scored) if scored else 0.0,
+                "precision": statistics.fmean(r["precision"] for r in scored) if scored else 0.0,
+                "mrr": statistics.fmean(r["mrr"] for r in scored) if scored else 0.0,
+                "ndcg": statistics.fmean(r["ndcg"] for r in scored) if scored else 0.0,
                 "mean_latency_ms": statistics.fmean(r["latency_ms"] for r in mine) if mine else 0.0,
                 "p95_latency_ms": _p95([r["latency_ms"] for r in mine]),
                 "answer_rate": None,
