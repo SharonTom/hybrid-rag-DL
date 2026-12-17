@@ -1,0 +1,1367 @@
+{
+ "V1": {
+  "question": "How many hospitals did HCA Healthcare operate at December 31, 2022?",
+  "answer": "HCA Healthcare operated 182 hospitals at December\u202f31,\u202f2022[1][2]",
+  "answered": true,
+  "abstain_reason": null,
+  "generator": "llm",
+  "citations": [
+   {
+    "number": 1,
+    "source_type": "document",
+    "chunk_id": "8fb67ab7-5692-5738-97bf-d852b0862aef",
+    "document_id": "aa01bd6a-e1cc-5b60-bcd1-20dfcea49c90",
+    "filename": "a69ebee82a9acd54117407ca3697db0d7bfbfdac.pdf",
+    "page_number": 10,
+    "section_title": "General",
+    "url": null,
+    "text": "General\n\nHCA Healthcare, Inc. is one of the leading health care services companies in the United States. At December 31,\n2022, we operated 182 hospitals, comprised of 175 general, acute care hospitals; five psychiatric hospitals; and two\nrehabilitation hospitals. In addition, we operated 126 freestanding surgery centers and 21 freestanding endoscopy centers.\nOur facilities are located in 20 states and England.\n\nThe terms \u201cCompany,\u201d \u201cHCA,\u201d \u201cHCA Healthcare,\u201d \u201cwe,\u201d \u201cour\u201d or \u201cus,\u201d as used herein and unless otherwise stated\nor indicated by context, refer to HCA Healthcare, Inc. and its affiliates. The term \u201caffiliates\u201d means direct and indirect\nsubsidiaries of HCA Healthcare, Inc. and partnerships and joint ventures in which such subsidiaries are partners. The\nterms \u201cfacilities\u201d or \u201chospitals\u201d refer to entities owned and operated by affiliates of HCA, and the term \u201cemployees\u201d refers\nto employees of affiliates of HCA.\n\nOur primary objective is to provide a comprehensive array of quality health care services in the most cost-effective\nmanner possible. Our general, acute care hospitals typically provide a full range of services to accommodate such medical\nspecialties as internal medicine, general surgery, cardiology, oncology, neurosurgery, orthopedics and obstetrics, as well\nas diagnostic and emergency services. Outpatient and ancillary health care services are provided by our general, acute\ncare hospitals, freestanding surgery centers, freestanding emergency care facilities, urgent care facilities, walk-in clinics,\ndiagnostic centers and rehabilitation facilities. Our psychiatric hospitals provide a full range of mental health care services\nthrough inpatient, partial hospitalization and outpatient settings.",
+    "rerank_score": 9.537440299987793
+   },
+   {
+    "number": 2,
+    "source_type": "document",
+    "chunk_id": "3a1b5011-2392-50bb-b6be-976cb913daab",
+    "document_id": "aa01bd6a-e1cc-5b60-bcd1-20dfcea49c90",
+    "filename": "a69ebee82a9acd54117407ca3697db0d7bfbfdac.pdf",
+    "page_number": 106,
+    "section_title": "Reporting Entity",
+    "url": null,
+    "text": "Reporting Entity\n\nHCA Healthcare, Inc. is a holding company whose affiliates own and operate hospitals and related health care\nentities. The term \u201caffiliates\u201d includes direct and indirect subsidiaries of HCA Healthcare, Inc. and partnerships and joint\nventures in which such subsidiaries are partners. At December 31, 2022 these affiliates owned and operated 182 hospitals,\n126 freestanding surgery centers, 21 freestanding endoscopy centers and provided extensive outpatient and ancillary\nservices. HCA Healthcare, Inc.\u2019s facilities are located in 20 states and England. The terms \u201cCompany,\u201d \u201cHCA,\u201d \u201cwe,\u201d\n\u201cour\u201d or \u201cus,\u201d as used herein and unless otherwise stated or indicated by context, refer to HCA Healthcare, Inc. and its\naffiliates. The terms \u201cfacilities\u201d or \u201chospitals\u201d refer to entities owned and operated by affiliates of HCA and the term\n\u201cemployees\u201d refers to employees of affiliates of HCA.\n\nBasis of Presentation\n\nThe preparation of financial statements in conformity with generally accepted accounting principles requires\nmanagement to make estimates and assumptions that affect the amounts reported in the consolidated financial statements\nand accompanying notes. Actual results could differ from those estimates.\n\nThe consolidated financial statements include all subsidiaries and entities controlled by HCA. We generally define\n\u201ccontrol\u201d as ownership of a majority of the voting interest of an entity. The consolidated financial statements include\nentities in which we absorb a majority of the entity\u2019s expected losses, receive a majority of the entity\u2019s expected residual\nreturns, or both, as a result of ownership, contractual or other financial interests in the entity. The accounts of acquired\nentities are included in our consolidated financial statements for periods subsequent to our acquisition of controlling\ninterests. Significant intercompany transactions have been eliminated. Investments in entities we do not control, but in\nwhich we have a substantial ownership interest and can exercise significant influence, are accounted for using the equity\nmethod.",
+    "rerank_score": 7.863532066345215
+   }
+  ],
+  "documents": [
+   {
+    "document_id": "aa01bd6a-e1cc-5b60-bcd1-20dfcea49c90",
+    "filename": "a69ebee82a9acd54117407ca3697db0d7bfbfdac.pdf",
+    "pages": [
+     10,
+     106
+    ],
+    "citation_numbers": [
+     1,
+     2
+    ]
+   }
+  ],
+  "web_sources": [],
+  "latency_ms": 3897.717375017237,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 15,
+   "top_relevance_score": 9.537440299987793,
+   "context_tokens": 1683,
+   "input_tokens": 2217,
+   "output_tokens": 76
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "correction": {
+   "status": "accepted",
+   "initial_category": "CORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 9.54 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": false,
+   "web_used": false,
+   "web_error": null,
+   "web_query": null
+  },
+  "warnings": [],
+  "wall_ms": 3929.7944579739124
+ },
+ "V2": {
+  "question": "How many employees did HCA Healthcare have at the end of 2022, and how many of them were part-time or PRN?",
+  "answer": "HCA Healthcare had approximately\u202f294,000\u202femployees at the end of\u202f2022\u202f[1].\u202fOf those, about\u202f87,000\u202fwere part\u2011time or\u202fPRN\u202femployees\u202f[1].",
+  "answered": true,
+  "abstain_reason": null,
+  "generator": "llm",
+  "citations": [
+   {
+    "number": 1,
+    "source_type": "document",
+    "chunk_id": "a975a364-eadf-5815-9eaf-bbeb2d769cd6",
+    "document_id": "aa01bd6a-e1cc-5b60-bcd1-20dfcea49c90",
+    "filename": "a69ebee82a9acd54117407ca3697db0d7bfbfdac.pdf",
+    "page_number": 35,
+    "section_title": "Human Capital Resources",
+    "url": null,
+    "text": "Human Capital Resources\n\nOur workforce  is comprised of approximately 294,000 employees (as of December 31, 2022), including\napproximately 87,000 part-time and PRN employees (references herein to \u201cemployees\u201d refer to employees of our\naffiliates). Our Board of Directors and its committees oversee human capital matters through regular reporting from\nmanagement and advisors.",
+    "rerank_score": 6.003238677978516
+   }
+  ],
+  "documents": [
+   {
+    "document_id": "aa01bd6a-e1cc-5b60-bcd1-20dfcea49c90",
+    "filename": "a69ebee82a9acd54117407ca3697db0d7bfbfdac.pdf",
+    "pages": [
+     35
+    ],
+    "citation_numbers": [
+     1
+    ]
+   }
+  ],
+  "web_sources": [],
+  "latency_ms": 2584.3516249442473,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 18,
+   "top_relevance_score": 6.003238677978516,
+   "context_tokens": 1233,
+   "input_tokens": 1800,
+   "output_tokens": 86
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "correction": {
+   "status": "accepted",
+   "initial_category": "CORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 6.00 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": false,
+   "web_used": false,
+   "web_error": null,
+   "web_query": null
+  },
+  "warnings": [],
+  "wall_ms": 2595.0557499891147
+ },
+ "V3": {
+  "question": "How much money was available under Liberty Broadband's share repurchase program as of December 31, 2021?",
+  "answer": "As of December\u202f31\u202f2021, Liberty Broadband had $669\u202fmillion available for use under its share repurchase program[1].",
+  "answered": true,
+  "abstain_reason": null,
+  "generator": "llm",
+  "citations": [
+   {
+    "number": 1,
+    "source_type": "document",
+    "chunk_id": "577523a3-3543-58ba-b253-11f513229dbc",
+    "document_id": "3481b77a-d856-528a-b4e2-068eb7df5ff5",
+    "filename": "446545ae548543d8744f8d885ff75face3424ba4.pdf",
+    "page_number": 89,
+    "section_title": "Dividends",
+    "url": null,
+    "text": "Dividends\n\nWe have not paid any cash dividends on our common stock, and we have no present intention of so doing. Payment of\ncash dividends, if any, in the future will be determined by our board of directors in light of our earnings, financial condition and\nother relevant considerations.\n\nPurchases of Equity Securities by the Issuer\n\nAs of December 31, 2021, the Company had $669 million available to be used for share repurchases under the\nCompany\u2019s share repurchase program. On January 26, 2022, a duly authorized committee of the board of directors authorized\nthe repurchase of an additional $2.215 billion of Liberty Broadband common stock and on August 17, 2022, the board of directors\nauthorized the repurchase of an additional $2 billion of Liberty Broadband common stock.",
+    "rerank_score": 8.69111442565918
+   }
+  ],
+  "documents": [
+   {
+    "document_id": "3481b77a-d856-528a-b4e2-068eb7df5ff5",
+    "filename": "446545ae548543d8744f8d885ff75face3424ba4.pdf",
+    "pages": [
+     89
+    ],
+    "citation_numbers": [
+     1
+    ]
+   }
+  ],
+  "web_sources": [],
+  "latency_ms": 2059.8688750178553,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 17,
+   "top_relevance_score": 8.882892608642578,
+   "context_tokens": 1436,
+   "input_tokens": 1983,
+   "output_tokens": 61
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "correction": {
+   "status": "accepted",
+   "initial_category": "CORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 8.88 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": false,
+   "web_used": false,
+   "web_error": null,
+   "web_query": null
+  },
+  "warnings": [],
+  "wall_ms": 2072.2011660109274
+ },
+ "V4": {
+  "question": "What full-year revenue and adjusted OIBDA did GCI generate according to Liberty Broadband's annual report?",
+  "answer": "GCI generated full\u2011year revenue of\u202f$969\u202fmillion\u202f[1]. \nIts adjusted OIBDA for the year was a record\u202f$358\u202fmillion\u202f[1].",
+  "answered": true,
+  "abstain_reason": null,
+  "generator": "llm",
+  "citations": [
+   {
+    "number": 1,
+    "source_type": "document",
+    "chunk_id": "1736b004-4980-500b-bf7f-9e89eb929e0a",
+    "document_id": "3481b77a-d856-528a-b4e2-068eb7df5ff5",
+    "filename": "446545ae548543d8744f8d885ff75face3424ba4.pdf",
+    "page_number": 7,
+    "section_title": "2022 YEAR IN REVIEW",
+    "url": null,
+    "text": "2022 YEAR IN REVIEW\n\n\u2022 In 2022, Liberty Broadband received $3 billion of proceeds from selling shares under Charter\u2019s buyback, and used\n\nproceeds to repurchase $2.9 billion of our Series A and Series C common stock shares\n\n\u2022 Charter achieved revenue growth of 4.5% and adjusted EBITDA(1) growth of 4.8%\n\n\u2022 Charter grew customer relationships, adding 344 thousand total Internet customers and 1.7 million mobile lines in\n\n2022\n\n\u2022 Charter introduced Spectrum One in October 2022, bundling broadband, WiFi and mobile at an attractive rate\n\n\u2022 GCI generated full-year revenue of $969 million and operating income of $54 million, and grew adjusted OIBDA(1)\n\n1% to a record $358 million\n\n(1)  For a definition of Adjusted EBITDA as defined by Charter, as well as a reconciliation of Adjusted EBITDA to net income,\n          see Charter\u2019s Annual Report on Form 10-K for the year ended December 31, 2022, filed with the Securities and Exchange\n          Commission (the SEC) on January 27, 2023. For a definition of Adjusted OIBDA for GCI Holdings, as well as a reconciliation\n             of Adjusted OIBDA to operating income, see our company\u2019s Current Report on Form 8-K furnished with the SEC on\n           February 21, 2023.",
+    "rerank_score": 7.403622627258301
+   }
+  ],
+  "documents": [
+   {
+    "document_id": "3481b77a-d856-528a-b4e2-068eb7df5ff5",
+    "filename": "446545ae548543d8744f8d885ff75face3424ba4.pdf",
+    "pages": [
+     7
+    ],
+    "citation_numbers": [
+     1
+    ]
+   }
+  ],
+  "web_sources": [],
+  "latency_ms": 4012.771125009749,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 16,
+   "top_relevance_score": 7.403622627258301,
+   "context_tokens": 1258,
+   "input_tokens": 1818,
+   "output_tokens": 91
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "correction": {
+   "status": "accepted",
+   "initial_category": "CORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 7.40 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": false,
+   "web_used": false,
+   "web_error": null,
+   "web_query": null
+  },
+  "warnings": [],
+  "wall_ms": 4051.5686660073698
+ },
+ "V5": {
+  "question": "How many members does the 1-800-FLOWERS.COM Celebrations Passport loyalty program have?",
+  "answer": "The Celebrations Passport loyalty program has more than 1.4\u202fmillion members[1].",
+  "answered": true,
+  "abstain_reason": null,
+  "generator": "llm",
+  "citations": [
+   {
+    "number": 1,
+    "source_type": "document",
+    "chunk_id": "362f06a9-2cde-53b9-ad01-6d00b1daa824",
+    "document_id": "7f47d265-5834-534a-bf61-ab2afe4ad456",
+    "filename": "30f64d1043f4cb425eb636763580ae27094ffef1.pdf",
+    "page_number": 4,
+    "section_title": "Dear Fellow Shareholders,",
+    "url": null,
+    "text": "build for the future, which includes:\n\n\u2022  automating our warehouse and distribution facilities to reduce our exposure to escalating labor\n\ncosts,\n\n\u2022   buying and building inventories early to get ahead of the continuing global supply chain issues,\n\nand\n\n\u2022  implementing logistics optimization programs to enhance our outbound shipping operations and\n\nmanage rising rates.\nThese initiatives, coupled with our strategic pricing programs across our family of brands, are expected\nto help us mitigate rising costs and gradually improve our gross margins and bottom-line results\nbeginning in the latter half of fiscal 2023.\nBeyond these initiatives, our customers have strongly responded to our newest bundled product\nofferings and latest engagement initiatives. Offering Harry & David wine with Shari\u2019s Berries confections\nand 1-800-Flowers bouquets continues to be a big hit and increases our average order value. And to\ncreate a true community for our customers, we amplified our interactive engagement through a broad\nrange of non-transactional experiences and content, including our Celebrations Pulse emails,\nCelebrations Chatter podcast, interactive blogs and virtual workshops, that feature collaborative design\nand confection of everything from floral arrangements to charcuterie boards.\nThese efforts, coupled with our Connections Communities social media platform and a growing number\nof influencer campaigns, enabled us to achieve more than 127 million non-transactional consumer\nengagements, well past our goal for the year. This is significant as customers who engage with our\ncontent convert significantly higher than those who do not. A combination of these initiatives and\ncontinued product expansion enabled us to attract more than 5 million new customers this\nfiscal year. And our existing active customer base grew by 5.3 percent.\nIn addition, our Celebrations Passport loyalty program continued to grow at a double-digit rate during\nthe fiscal year with membership exceeding 1.4 million. This customer cohort along with those who\npurchase across our categories or brands represent our best customers. We believe the significant size\nand robust growth of our customer file and our Celebrations Passport loyalty program, along with our\nexpanded product offerings positions us well to inspire our customers to give more, connect more, and\nbuild more and better relationships, which in turn will continue to grow our business over the long-\nterm.\nIn this current environment where the only certainty has been uncertainty, we remain focused on\nexecuting on our strategic initiatives to grow our customer base and increase revenue from our existing\ncustomer base, while simultaneously increasing operating efficiencies through automation and logistics.",
+    "rerank_score": 2.469918727874756
+   }
+  ],
+  "documents": [
+   {
+    "document_id": "7f47d265-5834-534a-bf61-ab2afe4ad456",
+    "filename": "30f64d1043f4cb425eb636763580ae27094ffef1.pdf",
+    "pages": [
+     4
+    ],
+    "citation_numbers": [
+     1
+    ]
+   }
+  ],
+  "web_sources": [],
+  "latency_ms": 2239.77704095887,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 17,
+   "top_relevance_score": 3.7471837997436523,
+   "context_tokens": 1546,
+   "input_tokens": 1934,
+   "output_tokens": 63
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "correction": {
+   "status": "accepted",
+   "initial_category": "CORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 3.75 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": false,
+   "web_used": false,
+   "web_error": null,
+   "web_query": null
+  },
+  "warnings": [],
+  "wall_ms": 2249.7551249689423
+ },
+ "V6": {
+  "question": "What was Playtech's net debt to Adjusted EBITDA ratio at 31 December 2022 compared with 2021?",
+  "answer": "Playtech\u2019s net debt to Adjusted EBITDA ratio fell to\u202f0.7\u202ftimes at 31\u202fDecember\u202f2022, down from\u202f1.9\u202ftimes at 31\u202fDecember\u202f2021[1].",
+  "answered": true,
+  "abstain_reason": null,
+  "generator": "llm",
+  "citations": [
+   {
+    "number": 1,
+    "source_type": "document",
+    "chunk_id": "29de7766-5ad0-5dba-a80d-dfa80f6040d3",
+    "document_id": "85c9e1f8-5613-5fda-8e03-419540204000",
+    "filename": "ded965ce7e3ea0ad9b83272b8c36f529793a2887.pdf",
+    "page_number": 86,
+    "section_title": "Strategic Report",
+    "url": null,
+    "text": "Strategic Report\n\nChief Financial Officer\u2019s review continued\n\nBalance sheet, liquidity and financing continued\nNet debt\nNet debt decreased in the period by \u20ac332.6 million to \u20ac275.2 million as at 31 December 2022 (2021: \u20ac607.8 million), while net debt/Adjusted\nEBITDA was 0.7x (31 December 2021: 1.9x).\n\nFinalto sale\nThe sale of the Finalto division to Gopher Investments, which was first presented by the Group under discontinued operations at 31 December\n2020, completed in July 2022. The cash proceeds from the disposal were $228.1 million (\u20ac223.9 million), which includes an enterprise value of\nUS$250 million, offset by a completion accounts adjustment.\n\nPlaytech used part of these proceeds to repay its RCF in full in July 2022.\n\nContingent consideration\nContingent consideration and redemption liability decreased to \u20ac2.9 million (2021: \u20ac11.0 million) mostly due to the completed payment relating\nto Eyecon Limited, Wplay and Statscore. The existing liability as at 31 December 2022 comprised the following:\n\nMaximum payable earnout                  Contingent consideration and redemption    Payment date (based on\nAcquisition                                  (per terms of acquisition)                            liability as at 31 December 2022           maximum payable earnout)\n\nAUS GMTC PTY Ltd             \u20ac46.7 million                       \u20ac2.1 million                Q4 2025\n\nOther                         \u20ac0.8 million                    \u20ac0.8 million                      Various",
+    "rerank_score": 7.704824924468994
+   }
+  ],
+  "documents": [
+   {
+    "document_id": "85c9e1f8-5613-5fda-8e03-419540204000",
+    "filename": "ded965ce7e3ea0ad9b83272b8c36f529793a2887.pdf",
+    "pages": [
+     86
+    ],
+    "citation_numbers": [
+     1
+    ]
+   }
+  ],
+  "web_sources": [],
+  "latency_ms": 3000.548708019778,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 20,
+   "top_relevance_score": 7.704824924468994,
+   "context_tokens": 1292,
+   "input_tokens": 1877,
+   "output_tokens": 195
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "correction": {
+   "status": "accepted",
+   "initial_category": "CORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 7.70 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": false,
+   "web_used": false,
+   "web_error": null,
+   "web_query": null
+  },
+  "warnings": [],
+  "wall_ms": 3021.363250038121
+ },
+ "V7": {
+  "question": "In what year was James Halstead's Polyflor brand created?",
+  "answer": "Polyflor was created in 1950[1].",
+  "answered": true,
+  "abstain_reason": null,
+  "generator": "llm",
+  "citations": [
+   {
+    "number": 1,
+    "source_type": "document",
+    "chunk_id": "b2a0b7cb-bc50-5641-8520-3fb23a780d85",
+    "document_id": "7bf0d3f6-0f9c-5ed6-8e88-fa8c25c4a58b",
+    "filename": "71d137454a1524843e1f49b34603438510232919.pdf",
+    "page_number": 3,
+    "section_title": "HM Queen Elizabeth II",
+    "url": null,
+    "text": "HM Queen Elizabeth II\n\n1926 \u2013 2022\n\nPolyflor was created in 1950. At the time it seemed to many as if Britain was losing its way in\nthe post war world, but many more were optimistic. The newly formed NHS and the extension\nof the welfare state were part of what was to become the new Elizabethan age. Our company,\nand many others, were engaged in a seller\u2019s market exporting our goods, initially to the\nCommonwealth countries and then extending globally. HM Queen Elizabeth II travelled the\nworld throughout the following years as our head of state. Her honesty, sincerity, sense of duty\nand service reflected back, in no small way, on the many businesses that exported from this\nrelatively small nation.\n\nTrusted, reliable and constant.\n\nI had the honour to meet the Queen when we were presented with the Queen\u2019s Award for\nEnterprise, as did others from our business as further awards followed. I can speak for all our\nemployees from the shop floors of Manchester and Teesside, to our offices in Germany,\nAustralia, France, Asia, Scandinavia, New Zealand, Canada, India and South America \u2013 you\nserved us well your Majesty.\n\nThank you. May you Rest in Peace.",
+    "rerank_score": 1.5679705142974854
+   }
+  ],
+  "documents": [
+   {
+    "document_id": "7bf0d3f6-0f9c-5ed6-8e88-fa8c25c4a58b",
+    "filename": "71d137454a1524843e1f49b34603438510232919.pdf",
+    "pages": [
+     3
+    ],
+    "citation_numbers": [
+     1
+    ]
+   }
+  ],
+  "web_sources": [],
+  "latency_ms": 3178.926708002109,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 17,
+   "top_relevance_score": 1.5679705142974854,
+   "context_tokens": 1221,
+   "input_tokens": 1875,
+   "output_tokens": 45
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "correction": {
+   "status": "accepted",
+   "initial_category": "CORRECT",
+   "final_category": "CORRECT",
+   "reason": "LLM judge: E1 explicitly states that Polyflor was created in 1950.",
+   "attempts": [],
+   "judge_used": true,
+   "web_used": false,
+   "web_error": null,
+   "web_query": null
+  },
+  "warnings": [],
+  "wall_ms": 3198.50887497887
+ },
+ "H1": {
+  "question": "How many post offices does Poste Italiane operate and what was its revenue?",
+  "answer": "Poste Italiane operates a national network of approximately\u202f13,000 post offices[1]. \nGroup revenue for 2022 amounted to \u20ac11.9\u202fbillion[2].",
+  "answered": true,
+  "abstain_reason": null,
+  "generator": "llm",
+  "citations": [
+   {
+    "number": 1,
+    "source_type": "document",
+    "chunk_id": "f10243a0-ec1c-5c7c-8090-bcc835b42c19",
+    "document_id": "02e78126-c483-5af7-bc76-869dcca3c5c6",
+    "filename": "c74139ce26a6f803725f5074a8a0f539abb99c09.pdf",
+    "page_number": 494,
+    "section_title": "Poste Italiane Group",
+    "url": null,
+    "text": "Poste Italiane Group\n\n1. Introduction\n\nPoste Italiane SpA (the \u201cParent Company\u201d) is the company formed following conversion of the former Public Administration\nentity, \u201cPoste Italiane\u201d, under Resolution 244 of 18 December 1997. Its registered office is at Viale Europa 190, Rome (Italy).\n\nPoste Italiane\u2019s shares have been listed on the Mercato Telematico Azionario (the MTA, an electronic stock exchange) since 27\nOctober 2015. At 31 December 2022, the Company is 35% owned by CDP and 29.3% owned by the MEF, with the remaining\nshares held by institutional and retail investors. Poste Italiane SpA continues to be under the control of the MEF. At 31 December\n2022, the Parent Company holds 7,535,991 treasury shares (equal to around 0.58% of the share capital).\n\nThe Poste Italiane Group (the \u201cGroup\u201d) provides a universal postal service in Italy as well as integrated communication, logis-\ntics, financial and insurance products and services throughout the country via its national network of approximately 13,000 post\noffices.\n\nThe Group\u2019s business is assessed and presented on the basis of four operating segments: (i) Mail, Parcels and Distribution, (ii)\nPayments and Mobile, (iii) Financial Services and (iv) Insurance Services.\n\nIn addition to the mail, parcel and logistics service, the Mail, Parcels and Distribution segment also includes the activities of the\nsales network, the Post Offices and the corporate functions of Poste Italiane SpA that provide services to the other segments in\nwhich the Group operates. The sector also includes the provision of Welfare services.",
+    "rerank_score": 4.915482997894287
+   },
+   {
+    "number": 2,
+    "source_type": "document",
+    "chunk_id": "28bc3fe5-1a61-5827-b93c-c87f9431406a",
+    "document_id": "02e78126-c483-5af7-bc76-869dcca3c5c6",
+    "filename": "c74139ce26a6f803725f5074a8a0f539abb99c09.pdf",
+    "page_number": 196,
+    "section_title": "Poste Italiane Group",
+    "url": null,
+    "text": "Poste Italiane Group\n\nGroup revenue amounted to \u20ac11.9 billion, an increase of \u20ac669 million compared to 2021 (+6%) with the positive contribution of\nthe Strategic Business Units Insurance Services (+\u20ac292 million or +15.7%), Payments and Mobile (+\u20ac265 million or +30%) and\nFinancial Services (+\u20ac156 million or +3.3%). The Mail, Parcels and Distribution Strategic Business Unit recorded revenue down\nby \u20ac44 million (-1.2%) compared to 2021. The contribution of the incremental revenue for the year 2022 realised by the newly\nacquired companies during the year (Plurima, LIS, Agile and Sourcesense) totalled \u20ac147 million.\n\nThe fourth quarter of 2022 shows revenue up by \u20ac369 million (+13.3%) compared to 2021 attributable to the positive perfor-\nmance of the Strategic Business Units Insurance Services (+\u20ac167 million; +40.5%), Financial Services (+\u20ac106 million; +9.7%)\nand Payments and Mobile (+\u20ac105 million; +40.2%) only partially mitigated by the negative performance of the Mail, Parcels\nand Distribution Strategic Business Unit (-\u20ac10 million or - 1%). The revenue performance in the fourth quarter was reflected\nin an operating profit for the period of \u20ac237 million, an increase of \u20ac7 million (+2.9%) compared to the same quarter of the\nprevious year.",
+    "rerank_score": 4.230279922485352
+   }
+  ],
+  "documents": [
+   {
+    "document_id": "02e78126-c483-5af7-bc76-869dcca3c5c6",
+    "filename": "c74139ce26a6f803725f5074a8a0f539abb99c09.pdf",
+    "pages": [
+     196,
+     494
+    ],
+    "citation_numbers": [
+     1,
+     2
+    ]
+   }
+  ],
+  "web_sources": [],
+  "latency_ms": 2435.763749992475,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 18,
+   "top_relevance_score": 5.824831008911133,
+   "context_tokens": 1440,
+   "input_tokens": 1960,
+   "output_tokens": 87
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "correction": {
+   "status": "accepted",
+   "initial_category": "CORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 5.82 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": false,
+   "web_used": false,
+   "web_error": null,
+   "web_query": null
+  },
+  "warnings": [],
+  "wall_ms": 2444.893332954962
+ },
+ "H2": {
+  "question": "What cash balance did James Halstead report?",
+  "answer": "James Halstead reported cash and cash equivalents of \u00a352,144\u202fthousand at the end of the year[1]",
+  "answered": true,
+  "abstain_reason": null,
+  "generator": "llm",
+  "citations": [
+   {
+    "number": 1,
+    "source_type": "document",
+    "chunk_id": "5e7c1349-6601-5ef9-bc87-93617186c77e",
+    "document_id": "7bf0d3f6-0f9c-5ed6-8e88-fa8c25c4a58b",
+    "filename": "71d137454a1524843e1f49b34603438510232919.pdf",
+    "page_number": 37,
+    "section_title": "Consolidated Cash Flow Statement",
+    "url": null,
+    "text": "Lease interest paid                                                                         (143)                   (173)\nLease capital paid                                                                            (3,233)                  (3,010)\nEquity dividends paid                                                                     (32,298)                 (34,083)\nShares issued                                                                 823                  51\n\nCash outflow from financing activities                                                      (34,829)                 (37,193)\n\nNet (decrease)/increase in cash and cash equivalents                                        (31,262)                16,012\n\nEffect of exchange differences                                                     145                    (196)\nCash and cash equivalents at start of year                                              83,261                67,445\n\nCash and cash equivalents at end of year                                               52,144                83,261\n\n35\n\nNotes to the Consolidated Financial Statements\n\n1.   General information\n\nJames Halstead plc (\u201cthe company\u201d or \u201cthe parent company\u201d) is a limited liability company, registered in England and Wales,\ndomiciled in the United Kingdom and listed on AIM on the London Stock Exchange. The address of its registered office is Beechfield,\nHollinhurst Road, Radcliffe, Manchester, M26 1JN.\n\n2.   Accounting policies\n\nBasis of preparation\n\nOn 31 December 2020, IFRS as adopted by the European Union at that date was brought into UK Law and became UK adopted\ninternational accounting standards, with future changes being subject to endorsement by the UK Endorsement Board. The group\ntransitioned to UK adopted international accounting standards in its consolidated financial statements on 1 July 2021. There was\nno impact or changes in accounting from the transition.\n\nThe group financial statements have been prepared in accordance with UK adopted international accounting standards. The\ncompany financial statements have been prepared in accordance with Financial Reporting Standard 101 Reduced Disclosure\nFramework, and are presented separately following the group financial statements.\n\nThe group financial statements have been prepared on a going concern basis and on the historical cost basis as modified by the\nvaluation of certain financial assets and financial liabilities (being derivative instruments) at fair value.\n\nGoing concern",
+    "rerank_score": 1.708660364151001
+   }
+  ],
+  "documents": [
+   {
+    "document_id": "7bf0d3f6-0f9c-5ed6-8e88-fa8c25c4a58b",
+    "filename": "71d137454a1524843e1f49b34603438510232919.pdf",
+    "pages": [
+     37
+    ],
+    "citation_numbers": [
+     1
+    ]
+   }
+  ],
+  "web_sources": [],
+  "latency_ms": 4915.609207993839,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 17,
+   "top_relevance_score": 1.8914216756820679,
+   "context_tokens": 1121,
+   "input_tokens": 1735,
+   "output_tokens": 65
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "correction": {
+   "status": "accepted",
+   "initial_category": "CORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 1.89 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": false,
+   "web_used": false,
+   "web_error": null,
+   "web_query": null
+  },
+  "warnings": [],
+  "wall_ms": 4928.0600839992985
+ },
+ "H3": {
+  "question": "In which city was RWE founded and in what year?",
+  "answer": "RWE was founded in the city of Essen in the year 1898[1].",
+  "answered": true,
+  "abstain_reason": null,
+  "generator": "llm",
+  "citations": [
+   {
+    "number": 1,
+    "source_type": "web",
+    "chunk_id": "2b753aec-6a3a-5932-bb59-4729b292e706",
+    "document_id": null,
+    "filename": "RWE - Wikipedia",
+    "page_number": null,
+    "section_title": null,
+    "url": "https://en.wikipedia.org/wiki/Rheinisch-Westfalische-Elektrizitatswerk-Aktiengesellschaft",
+    "text": "# RWE Rheinisch-Westfalische-Elektrizitatswerk-Aktiengesellschaft) RWE AG TypeAktiengesellschaft FWB: RWEFWB: RWEA (ADR)DAX component (RWE) ISINDE0007037129 IndustryElectricity generation Founded25 April 1898 Edit this on Wikidata HeadquartersEssen, Germany Area served Asia-Pacific Europe United States Key people ProductsElectricity Revenue\u20ac17.63 billion (2025)[\\[1\\]](#cite_note-RWE-AR2025-1) \u20ac3.32 billion (2025)[\\[1\\]](#cite_note-RWE-AR2025-1) [...] Websitewww RWE AG is a German multinational energy company headquartered in Essen. It generates and trades electricity in the Asia-Pacific region, Europe and the United States.[\\[2\\]](#cite_note-RWE_Structure-2) In July 2020, RWE completed an asset swap with E.ON, a transaction originally announced in 2018. Under the agreement, RWE acquired the renewable energy generation portfolios of both E.ON and Innogy. [...] ## History ### Pre-World War I The company was founded in Essen in 1898, as Rheinisch-Westf\u00e4lisches Elektrizit\u00e4tswerk Aktiengesellschaft (Rhenish-Westphalian Power Plant) by Elektrizit\u00e4ts-Actien-Gesellschaft vorm. W.",
+    "rerank_score": 4.34178352355957
+   }
+  ],
+  "documents": [],
+  "web_sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Rheinisch-Westfalische-Elektrizitatswerk-Aktiengesellschaft",
+    "title": "RWE - Wikipedia",
+    "citation_numbers": [
+     1
+    ]
+   }
+  ],
+  "latency_ms": 5288.417874951847,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 20,
+   "top_relevance_score": 4.434439659118652,
+   "context_tokens": 2135,
+   "input_tokens": 3317,
+   "output_tokens": 67
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "correction": {
+   "status": "web_fallback",
+   "initial_category": "INCORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 4.43 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": true,
+   "web_used": true,
+   "web_error": null,
+   "web_query": null
+  },
+  "warnings": [
+   "Part of this answer comes from the web, not your documents."
+  ],
+  "wall_ms": 5310.724875016604
+ },
+ "W1": {
+  "question": "When was Nvidia founded and by whom?",
+  "answer": "Nvidia was founded on April\u202f5,\u202f1993, by Jensen\u202fHuang, Chris\u202fMalachowsky, and Curtis\u202fPriem[1].",
+  "answered": true,
+  "abstain_reason": null,
+  "generator": "llm",
+  "citations": [
+   {
+    "number": 1,
+    "source_type": "web",
+    "chunk_id": "24ec12fd-5fcf-50ef-a53a-63553a95e748",
+    "document_id": null,
+    "filename": "Nvidia",
+    "page_number": null,
+    "section_title": null,
+    "url": "https://en.wikipedia.org/wiki/Nvidia",
+    "text": "# Nvidia American multinational technology company - Type: Public - Traded as: Nasdaq: NVDA; Nasdaq-100 component; DJIA component; S&P 100 component; S&P 500 component - Industry: Semiconductors; Artificial intelligence; Computer hardware - Founded: April 5, 1993, in Sunnyvale, California, U.S. - Founders: Jensen Huang; Chris Malachowsky; Curtis Priem [...] Founded in 1993 by Jensen Huang, Chris Malachowsky, and Curtis Priem, Nvidia has been described as a Big Tech company and is among the largest companies by market capitalization. Originally focused on GPUs for video games, Nvidia broadened their usage into other markets, including AI, professional visualization, and supercomputing. [...] ## History ### Founding Nvidia was founded on April 5, 1993, by Jensen Huang, a Taiwanese-American electrical engineer who was previously the director of CoreWare at LSI Logic and a microprocessor designer at AMD, Chris Malachowsky, an engineer who worked at Sun Microsystems, and Curtis Priem, who was previously a senior staff engineer and graphics chip designer at IBM and Sun Microsystems.",
+    "rerank_score": 8.019183158874512
+   }
+  ],
+  "documents": [],
+  "web_sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Nvidia",
+    "title": "Nvidia",
+    "citation_numbers": [
+     1
+    ]
+   }
+  ],
+  "latency_ms": 4360.367458953988,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 20,
+   "top_relevance_score": 8.019183158874512,
+   "context_tokens": 1216,
+   "input_tokens": 1835,
+   "output_tokens": 75
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "correction": {
+   "status": "web_fallback",
+   "initial_category": "INCORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 8.02 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": false,
+   "web_used": true,
+   "web_error": null,
+   "web_query": null
+  },
+  "warnings": [
+   "Part of this answer comes from the web, not your documents."
+  ],
+  "wall_ms": 4373.15108400071
+ },
+ "W2": {
+  "question": "Where is Siemens headquartered?",
+  "answer": "Siemens AG is headquartered in Munich, Germany[1].",
+  "answered": true,
+  "abstain_reason": null,
+  "generator": "llm",
+  "citations": [
+   {
+    "number": 1,
+    "source_type": "web",
+    "chunk_id": "c29546c0-8bba-5e63-97d4-911b366be792",
+    "document_id": null,
+    "filename": "Siemens - Wikipedia",
+    "page_number": null,
+    "section_title": null,
+    "url": "https://en.wikipedia.org/wiki/Siemens.com",
+    "text": "# Siemens Siemens.com) Siemens AG Headquarters in Munich TypePublic ISINDE0007236101 Industry Predecessors Founded1 October 1847Berlin, Kingdom of Prussia FounderWerner von Siemens HeadquartersMunich, Germany[\\[1\\]](#cite_note-1) Area served Worldwide Key people Products Services RevenueIncrease \u20ac78.91 billion (2025)[\\[2\\]](#cite_note-Earnings2025-2) Increase \u20ac10.83 billion (2025)[\\[2\\]](#cite_note-Earnings2025-2)",
+    "rerank_score": 8.431943893432617
+   }
+  ],
+  "documents": [],
+  "web_sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Siemens.com",
+    "title": "Siemens - Wikipedia",
+    "citation_numbers": [
+     1
+    ]
+   }
+  ],
+  "latency_ms": 4202.311417029705,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 19,
+   "top_relevance_score": 2.11810302734375,
+   "context_tokens": 980,
+   "input_tokens": 3099,
+   "output_tokens": 101
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "correction": {
+   "status": "web_supplement",
+   "initial_category": "CORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 2.12 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": false,
+   "web_used": true,
+   "web_error": null,
+   "web_query": "Where is Siemens headquartered?"
+  },
+  "warnings": [
+   "Part of this answer comes from the web, not your documents."
+  ],
+  "wall_ms": 4230.663624999579
+ },
+ "W3": {
+  "question": "Which company acquired Blue Apron in 2023?",
+  "answer": "Wonder Group acquired Blue Apron in 2023[1].",
+  "answered": true,
+  "abstain_reason": null,
+  "generator": "llm",
+  "citations": [
+   {
+    "number": 1,
+    "source_type": "web",
+    "chunk_id": "38cf953b-cdc5-55c8-9d99-97b7e6772d94",
+    "document_id": null,
+    "filename": "Blue Apron",
+    "page_number": null,
+    "section_title": null,
+    "url": "https://en.wikipedia.org/wiki/Blue_Apron",
+    "text": "# Blue Apron Meal delivery service - Company type: Subsidiary - Traded as: NYSE: APRN (2017\u20132023) - Founded: August 2012 - Headquarters: New York City, New York, U.S. - Area served: United States - Founders: Matt Wadiak; Matt Salzberg; Ilia Papas - Industry: Meal kit - Revenue: US$458 million (2022) - Employees: 165 (2023) - Parent: Wonder Group (2023\u2013present) - Subsidiaries: Blue Apron Market; BN Ranch - Website: www.blueapron.com [...] As of September 2016, the company had shipped 8 million meal servings. In June 2017, the company went public through an initial public offering. Since November 2023, Blue Apron operates as a subsidiary of food delivery startup Wonder Group. ## History Blue Apron meal kit shipping box Blue Apron meal kit ingredients [...] In November 2020, Alan Blake was succeeded by Charlean Gmunder as the new COO. Blake left the company in June to lead operations at Kettle Cuisine. In September 2023, food delivery startup Wonder Group agreed to acquire the company for $103 million, which was finalized couple of months later.",
+    "rerank_score": 7.787026882171631
+   }
+  ],
+  "documents": [],
+  "web_sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Blue_Apron",
+    "title": "Blue Apron",
+    "citation_numbers": [
+     1
+    ]
+   }
+  ],
+  "latency_ms": 5583.847375004552,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 20,
+   "top_relevance_score": 7.95303201675415,
+   "context_tokens": 1258,
+   "input_tokens": 2816,
+   "output_tokens": 90
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "correction": {
+   "status": "web_supplement",
+   "initial_category": "CORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 7.95 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": false,
+   "web_used": true,
+   "web_error": null,
+   "web_query": "Which company acquired Blue Apron in 2023?"
+  },
+  "warnings": [
+   "Part of this answer comes from the web, not your documents."
+  ],
+  "wall_ms": 5612.958749989048
+ },
+ "W4": {
+  "question": "What happened to MGM Resorts' computer systems in September 2023?",
+  "answer": "In September\u202f2023 MGM Resorts\u2019 computer systems were knocked offline by a cyberattack carried out by the hacking group Scattered\u202fSpider, disrupting hotel and casino operations for several days and disabling functions such as on\u2011site ATMs, remote room\u2011key access and the ability to charge patrons for parking, with many systems remaining offline after the attack[1]. The company disclosed the breach on September\u202f12,\u202f2023 and noted that, despite having \u201cdealt\u201d with the attack, numerous computer systems at its resorts continued to be non\u2011functional[1]. Not covered: the evidence does not detail the specific technical cause of the system failures or the full scope of data compromised.",
+  "answered": true,
+  "abstain_reason": null,
+  "generator": "llm",
+  "citations": [
+   {
+    "number": 1,
+    "source_type": "web",
+    "chunk_id": "f56abf2c-29b7-54e6-be41-f0aa68d9eea2",
+    "document_id": null,
+    "filename": "Scattered Spider",
+    "page_number": null,
+    "section_title": null,
+    "url": "https://en.wikipedia.org/wiki/Scattered_Spider",
+    "text": "# Scattered Spider ## Casino hacks (2023) ### MGM Resorts MGM Resorts first disclosed the cyberattack on September 12, 2023, in a Form 8-K report with the SEC the next day. The company stated that though it has \"dealt\" with the cyberattack, many of the computer systems at its resorts remain offline, which include but are not limited to credits for food, beverages, and free credits. The attack further disabled on-site ATMs as well as remote room keys, and prevented MGM from charging patrons for parking. [...] ### Aftermath Moody's Corporation has stated that due to MGM's heavy reliance on computers for much of its operations, its credit rating could go down as a result of the cyberattack. Upon the announcement of both companies' attacks, the stock prices for both Caesars and MGM dropped. MGM's CEO William Hornbuckle went on to note at an industry conference that the hack caused the company to be \"completely in the dark\" about its properties. [...] In September 2023, both MGM and Caesars were sued in class action lawsuits by customers following the hacks, with all stating that the failure for both of the casino operators to adequately secure their data constituted breach of contract. The law firms' clients also all demanded jury trials. In January 2025, MGM agreed to pay a $45 million settlement to the victims of the breach.",
+    "rerank_score": 8.213979721069336
+   }
+  ],
+  "documents": [],
+  "web_sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Scattered_Spider",
+    "title": "Scattered Spider",
+    "citation_numbers": [
+     1
+    ]
+   }
+  ],
+  "latency_ms": 5138.691042026039,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 18,
+   "top_relevance_score": 8.213979721069336,
+   "context_tokens": 1746,
+   "input_tokens": 2294,
+   "output_tokens": 213
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "correction": {
+   "status": "web_fallback",
+   "initial_category": "INCORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 8.21 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": true,
+   "web_used": true,
+   "web_error": null,
+   "web_query": null
+  },
+  "warnings": [
+   "Part of this answer comes from the web, not your documents."
+  ],
+  "wall_ms": 5160.626458993647
+ },
+ "W5": {
+  "question": "What is Ritchie Bros. Auctioneers called today, and why did the name change?",
+  "answer": "Ritchie\u202fBros.\u202fAuctioneers\u202fInc. is now known as RB\u202fGlobal, Inc., the company\u2019s current corporate name after it was renamed from Ritchie\u202fBros.\u202fAuctioneers\u202fIncorporated[1]. \n\nNot covered: the specific reason why the company changed its name.",
+  "answered": true,
+  "abstain_reason": null,
+  "generator": "llm",
+  "citations": [
+   {
+    "number": 1,
+    "source_type": "web",
+    "chunk_id": "67442bf6-6eaa-5883-9844-dbd8eb35e9f9",
+    "document_id": null,
+    "filename": "RB Global - Wikipedia",
+    "page_number": null,
+    "section_title": null,
+    "url": "https://en.wikipedia.org/wiki/Ritchie_bros_auctioneers",
+    "text": "# RB Global Ritchie bros auctioneers) RB Global, Inc. FormerlyRitchie Bros. Auctioneers Incorporated TypePublic company ISINCA7677441056 IndustryAuctions & Industrial products distribution FoundedKelowna, British Columbia, Canada FounderDavid Edward Ritchie HeadquartersWestchester, Illinois, U.S. Key peopleErik Olsson (Chairman) Jim Kessler (CEO) RevenueIncrease US$4.59 billion (2025)[\\[1\\]](#cite_note-AR_FY2025-1) Increase US$428 million (2025)[\\[1\\]](#cite_note-AR_FY2025-1) [...] ## History ### The Ritchie Brothers The brothers began conducting auctions more regularly and in 1958 incorporated Ritchie Bros. Auction Galleries Ltd. to formalize their new business.[\\[4\\]](#cite_note-legend-4): 17 Ritchie Bros. began selling used equipment in the 1960s. In 1963 Dave Ritchie moved to Vancouver, B.C. and rented an auction site on S.E. Marine Drive. He set up the company's first equipment auction in Vancouver shortly after.[\\[4\\]](#cite_note-legend-4): 24 ### The early auction years [edit] [...] In 1965, Ken Ritchie left the company to spend more time with his family and the company's name was changed from Ritchie Bros. Auction Galleries Ltd. to Ritchie Bros. Auctioneers Ltd.[\\[4\\]](#cite_note-legend-4): 35 Ken established his own auction company, but returned to work with his brothers in 1968. He stayed with Ritchie Bros. Auctioneers until 1980.[\\[4\\]](#cite_note-legend-4): 39, 48, 70",
+    "rerank_score": 4.179721355438232
+   }
+  ],
+  "documents": [],
+  "web_sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Ritchie_bros_auctioneers",
+    "title": "RB Global - Wikipedia",
+    "citation_numbers": [
+     1
+    ]
+   }
+  ],
+  "latency_ms": 3989.575708983466,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 17,
+   "top_relevance_score": 3.339463710784912,
+   "context_tokens": 1853,
+   "input_tokens": 4504,
+   "output_tokens": 262
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "correction": {
+   "status": "web_supplement",
+   "initial_category": "CORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 3.34 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": false,
+   "web_used": true,
+   "web_error": null,
+   "web_query": "What is Ritchie Bros. Auctioneers called today, and why did the name change?"
+  },
+  "warnings": [
+   "Part of this answer comes from the web, not your documents."
+  ],
+  "wall_ms": 4008.2306250114925
+ },
+ "W6": {
+  "question": "Was Toshiba delisted from the Tokyo Stock Exchange, and when?",
+  "answer": "I can't answer this question based on the available documents.",
+  "answered": false,
+  "abstain_reason": "Only 1 of 2 statements in the answer are backed by the cited evidence.",
+  "generator": "llm",
+  "citations": [],
+  "documents": [],
+  "web_sources": [],
+  "latency_ms": 6652.525709010661,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 19,
+   "top_relevance_score": 7.90485143661499,
+   "context_tokens": 2502,
+   "input_tokens": 3344,
+   "output_tokens": 71
+  },
+  "provider": null,
+  "model": null,
+  "correction": {
+   "status": "web_fallback",
+   "initial_category": "INCORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 7.90 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": true,
+   "web_used": true,
+   "web_error": null,
+   "web_query": null
+  },
+  "warnings": [],
+  "wall_ms": 6676.2408330105245
+ },
+ "M1": {
+  "question": "How many hospitals did HCA Healthcare operate at December 31, 2022, and who founded HCA?",
+  "answer": "HCA Healthcare operated 182 hospitals at December\u202f31\u202f2022[1][2]. \n\nNot covered: the evidence does not state who founded HCA.",
+  "answered": true,
+  "abstain_reason": null,
+  "generator": "llm",
+  "citations": [
+   {
+    "number": 1,
+    "source_type": "document",
+    "chunk_id": "8fb67ab7-5692-5738-97bf-d852b0862aef",
+    "document_id": "aa01bd6a-e1cc-5b60-bcd1-20dfcea49c90",
+    "filename": "a69ebee82a9acd54117407ca3697db0d7bfbfdac.pdf",
+    "page_number": 10,
+    "section_title": "General",
+    "url": null,
+    "text": "General\n\nHCA Healthcare, Inc. is one of the leading health care services companies in the United States. At December 31,\n2022, we operated 182 hospitals, comprised of 175 general, acute care hospitals; five psychiatric hospitals; and two\nrehabilitation hospitals. In addition, we operated 126 freestanding surgery centers and 21 freestanding endoscopy centers.\nOur facilities are located in 20 states and England.\n\nThe terms \u201cCompany,\u201d \u201cHCA,\u201d \u201cHCA Healthcare,\u201d \u201cwe,\u201d \u201cour\u201d or \u201cus,\u201d as used herein and unless otherwise stated\nor indicated by context, refer to HCA Healthcare, Inc. and its affiliates. The term \u201caffiliates\u201d means direct and indirect\nsubsidiaries of HCA Healthcare, Inc. and partnerships and joint ventures in which such subsidiaries are partners. The\nterms \u201cfacilities\u201d or \u201chospitals\u201d refer to entities owned and operated by affiliates of HCA, and the term \u201cemployees\u201d refers\nto employees of affiliates of HCA.\n\nOur primary objective is to provide a comprehensive array of quality health care services in the most cost-effective\nmanner possible. Our general, acute care hospitals typically provide a full range of services to accommodate such medical\nspecialties as internal medicine, general surgery, cardiology, oncology, neurosurgery, orthopedics and obstetrics, as well\nas diagnostic and emergency services. Outpatient and ancillary health care services are provided by our general, acute\ncare hospitals, freestanding surgery centers, freestanding emergency care facilities, urgent care facilities, walk-in clinics,\ndiagnostic centers and rehabilitation facilities. Our psychiatric hospitals provide a full range of mental health care services\nthrough inpatient, partial hospitalization and outpatient settings.",
+    "rerank_score": 8.484077453613281
+   },
+   {
+    "number": 2,
+    "source_type": "document",
+    "chunk_id": "3a1b5011-2392-50bb-b6be-976cb913daab",
+    "document_id": "aa01bd6a-e1cc-5b60-bcd1-20dfcea49c90",
+    "filename": "a69ebee82a9acd54117407ca3697db0d7bfbfdac.pdf",
+    "page_number": 106,
+    "section_title": "Reporting Entity",
+    "url": null,
+    "text": "Reporting Entity\n\nHCA Healthcare, Inc. is a holding company whose affiliates own and operate hospitals and related health care\nentities. The term \u201caffiliates\u201d includes direct and indirect subsidiaries of HCA Healthcare, Inc. and partnerships and joint\nventures in which such subsidiaries are partners. At December 31, 2022 these affiliates owned and operated 182 hospitals,\n126 freestanding surgery centers, 21 freestanding endoscopy centers and provided extensive outpatient and ancillary\nservices. HCA Healthcare, Inc.\u2019s facilities are located in 20 states and England. The terms \u201cCompany,\u201d \u201cHCA,\u201d \u201cwe,\u201d\n\u201cour\u201d or \u201cus,\u201d as used herein and unless otherwise stated or indicated by context, refer to HCA Healthcare, Inc. and its\naffiliates. The terms \u201cfacilities\u201d or \u201chospitals\u201d refer to entities owned and operated by affiliates of HCA and the term\n\u201cemployees\u201d refers to employees of affiliates of HCA.\n\nBasis of Presentation\n\nThe preparation of financial statements in conformity with generally accepted accounting principles requires\nmanagement to make estimates and assumptions that affect the amounts reported in the consolidated financial statements\nand accompanying notes. Actual results could differ from those estimates.\n\nThe consolidated financial statements include all subsidiaries and entities controlled by HCA. We generally define\n\u201ccontrol\u201d as ownership of a majority of the voting interest of an entity. The consolidated financial statements include\nentities in which we absorb a majority of the entity\u2019s expected losses, receive a majority of the entity\u2019s expected residual\nreturns, or both, as a result of ownership, contractual or other financial interests in the entity. The accounts of acquired\nentities are included in our consolidated financial statements for periods subsequent to our acquisition of controlling\ninterests. Significant intercompany transactions have been eliminated. Investments in entities we do not control, but in\nwhich we have a substantial ownership interest and can exercise significant influence, are accounted for using the equity\nmethod.",
+    "rerank_score": 6.828746795654297
+   }
+  ],
+  "documents": [
+   {
+    "document_id": "aa01bd6a-e1cc-5b60-bcd1-20dfcea49c90",
+    "filename": "a69ebee82a9acd54117407ca3697db0d7bfbfdac.pdf",
+    "pages": [
+     10,
+     106
+    ],
+    "citation_numbers": [
+     1,
+     2
+    ]
+   }
+  ],
+  "web_sources": [],
+  "latency_ms": 3329.254167038016,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 15,
+   "top_relevance_score": 8.484077453613281,
+   "context_tokens": 1811,
+   "input_tokens": 4633,
+   "output_tokens": 192
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "correction": {
+   "status": "accepted",
+   "initial_category": "CORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 8.48 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": false,
+   "web_used": false,
+   "web_error": "none of the results answered it.",
+   "web_query": "who founded HCA"
+  },
+  "warnings": [
+   "Searched the web for \"who founded HCA\", but none of the results answered it."
+  ],
+  "wall_ms": 3352.0179169718176
+ },
+ "M2": {
+  "question": "How did Playtech's net debt to Adjusted EBITDA ratio change between 31 December 2021 and 31 December 2022, and who founded Playtech, in what year, and who is its current CEO?",
+  "answer": "Playtech\u2019s net\u2011debt\u2011to\u2011Adjusted\u2011EBITDA ratio fell from 1.9\u202ftimes at 31\u202fDecember\u202f2021 to 0.7\u202ftimes at 31\u202fDecember\u202f2022, a reduction of 1.2\u202ftimes\u202f[1]. Playtech was founded in 1999 by Teddy\u202fSagi\u202f[2]. Its current chief executive officer is Mor\u202fWeizer\u202f[3].",
+  "answered": true,
+  "abstain_reason": null,
+  "generator": "llm",
+  "citations": [
+   {
+    "number": 1,
+    "source_type": "document",
+    "chunk_id": "29de7766-5ad0-5dba-a80d-dfa80f6040d3",
+    "document_id": "85c9e1f8-5613-5fda-8e03-419540204000",
+    "filename": "ded965ce7e3ea0ad9b83272b8c36f529793a2887.pdf",
+    "page_number": 86,
+    "section_title": "Strategic Report",
+    "url": null,
+    "text": "Strategic Report\n\nChief Financial Officer\u2019s review continued\n\nBalance sheet, liquidity and financing continued\nNet debt\nNet debt decreased in the period by \u20ac332.6 million to \u20ac275.2 million as at 31 December 2022 (2021: \u20ac607.8 million), while net debt/Adjusted\nEBITDA was 0.7x (31 December 2021: 1.9x).\n\nFinalto sale\nThe sale of the Finalto division to Gopher Investments, which was first presented by the Group under discontinued operations at 31 December\n2020, completed in July 2022. The cash proceeds from the disposal were $228.1 million (\u20ac223.9 million), which includes an enterprise value of\nUS$250 million, offset by a completion accounts adjustment.\n\nPlaytech used part of these proceeds to repay its RCF in full in July 2022.\n\nContingent consideration\nContingent consideration and redemption liability decreased to \u20ac2.9 million (2021: \u20ac11.0 million) mostly due to the completed payment relating\nto Eyecon Limited, Wplay and Statscore. The existing liability as at 31 December 2022 comprised the following:\n\nMaximum payable earnout                  Contingent consideration and redemption    Payment date (based on\nAcquisition                                  (per terms of acquisition)                            liability as at 31 December 2022           maximum payable earnout)\n\nAUS GMTC PTY Ltd             \u20ac46.7 million                       \u20ac2.1 million                Q4 2025\n\nOther                         \u20ac0.8 million                    \u20ac0.8 million                      Various",
+    "rerank_score": 5.607758522033691
+   },
+   {
+    "number": 2,
+    "source_type": "web",
+    "chunk_id": "2c7d0a74-d090-57eb-902f-a7060169b43b",
+    "document_id": null,
+    "filename": "Playtech - Wikipedia",
+    "page_number": null,
+    "section_title": null,
+    "url": "https://en.wikipedia.org/wiki/Playtech#:~:text=The%20company%20provides%20software%20for,fixed%2Dodds%20arcade%20games%20online.",
+    "text": "# Playtech Playtech plc TypePublic ISINIM00B7S9G985 IndustrySoftware Founded1999(1999) FounderTeddy SagiEdit this on Wikidata HeadquartersDouglas, Isle of Man KeypeopleBrian Mattingley, (Chairman) Mor Weizer, ( CEO) ProductsOnline gaming and casinos software and associated services RevenueDecrease \u20ac 763.6 million (2025)[\\[1\\]](#cite_note-results-1) Decrease \u20ac (128.6) million (2025)[\\[1\\]](#cite_note-results-1) Increase \u20ac 1,484.3 million (2025)[\\[1\\]](#cite_note-results-1) [...] ## History [edit] Playtech was founded in 1999 by the Israeli entrepreneur Teddy Sagi in Tartu, Estonia, with partners from the casino, software engineering and multimedia industries. Playtech launched its first casino product in 2001, and since then it has grown to become the world's leading and largest international designer, developer and licensor of web and mobile application software to the digital gaming industry, whose customers are most of the blue chip companies in this industry [...] In November 2018, founder Teddy Sagi sold his remaining shares in Playtech.[\\[24\\]](#cite_note-24) Though Sagi had been steadily reducing his holdings in the company,[\\[25\\]](#cite_note-25) the final sale came not long after investor Jason Ader urged the company to shed its remaining ties to Sagi, whose ongoing involvement Ader claimed might have hindered Playtech's U.S. market ambitions.[\\[26\\]](#cite_note-26)",
+    "rerank_score": -2.109637975692749
+   },
+   {
+    "number": 3,
+    "source_type": "web",
+    "chunk_id": "b32f4287-bd43-56d8-8516-ae3bf95b2541",
+    "document_id": null,
+    "filename": "Playtech - Wikipedia",
+    "page_number": null,
+    "section_title": null,
+    "url": "https://en.wikipedia.org/wiki/Playtech_Estonia",
+    "text": "# Playtech Playtech Estonia) Playtech plc TypePublic ISINIM00B7S9G985 IndustrySoftware Founded1999 FounderTeddy Sagi Edit this on Wikidata Headquarters Key peopleBrian Mattingley, (Chairman) Mor Weizer, ( CEO) ProductsOnline gaming and casinos software and associated services RevenueDecrease \u20ac 763.6 million (2025)[\\[1\\]](#cite_note-results-1) Decrease \u20ac (128.6) million (2025)[\\[1\\]](#cite_note-results-1) Increase \u20ac 1,484.3 million (2025)[\\[1\\]](#cite_note-results-1) [...] ## History Following media reports of the controversy, Playtech agreed to pay the \u00a33.5 million and chairperson Claire Milne promised to personally apologize to Bruney's family.[\\[30\\]](#cite_note-30) In August 2020, Playtech began offering online casino games via Bet365\u2019s New Jersey-licensed website, marking the company's debut in the US regulated online gambling market.[\\[31\\]](#cite_note-31) In August 2020 Playtech confirmed that it was exploring",
+    "rerank_score": -1.358154058456421
+   }
+  ],
+  "documents": [
+   {
+    "document_id": "85c9e1f8-5613-5fda-8e03-419540204000",
+    "filename": "ded965ce7e3ea0ad9b83272b8c36f529793a2887.pdf",
+    "pages": [
+     86
+    ],
+    "citation_numbers": [
+     1
+    ]
+   }
+  ],
+  "web_sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Playtech#:~:text=The%20company%20provides%20software%20for,fixed%2Dodds%20arcade%20games%20online.",
+    "title": "Playtech - Wikipedia",
+    "citation_numbers": [
+     2
+    ]
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Playtech_Estonia",
+    "title": "Playtech - Wikipedia",
+    "citation_numbers": [
+     3
+    ]
+   }
+  ],
+  "latency_ms": 4445.757625042461,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 20,
+   "top_relevance_score": 5.607758522033691,
+   "context_tokens": 2644,
+   "input_tokens": 6189,
+   "output_tokens": 220
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "correction": {
+   "status": "web_supplement",
+   "initial_category": "CORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 5.61 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": false,
+   "web_used": true,
+   "web_error": null,
+   "web_query": "How did Playtech's net debt to Adjusted EBITDA ratio change between 31 December 2021 and 31 December 2022, and who founded Playtech, in what year, and who is its current CEO?"
+  },
+  "warnings": [
+   "Part of this answer comes from the web, not your documents."
+  ],
+  "wall_ms": 4464.905124972574
+ },
+ "M3": {
+  "question": "What was Playtech's Adjusted EBITDA in 2022 compared with 2021, and where is the company headquartered?",
+  "answer": "Playtech\u2019s Adjusted EBITDA was \u20ac405.6\u202fmillion in 2022, up from \u20ac317.1\u202fmillion in 2021, an increase of 28%\u202f[1]. \nNot covered: the location of the company\u2019s headquarters.",
+  "answered": true,
+  "abstain_reason": null,
+  "generator": "llm",
+  "citations": [
+   {
+    "number": 1,
+    "source_type": "document",
+    "chunk_id": "f2c7a7ea-e3bf-5e3e-b922-50cf9fc1fab3",
+    "document_id": "85c9e1f8-5613-5fda-8e03-419540204000",
+    "filename": "ded965ce7e3ea0ad9b83272b8c36f529793a2887.pdf",
+    "page_number": 80,
+    "section_title": "Chief Financial Officer\u2019s review",
+    "url": null,
+    "text": "Chief Financial Officer\u2019s review\n\nRecord performance\nwith continued\nstrength in B2B and B2C\n\nOverview                                              The strong performance was driven by both the B2C and B2B\n                                                                                divisions. In B2C, Snaitech had an excellent 2022 performance as\nGroup performance\n                                                                     the strong results in its online business continued and its retail shops\nOverall, Playtech had an excellent 2022, with Adjusted EBITDA\n                                                           were open for the entirety of 2022, following the pandemic-related\nof \u20ac405.6 million (2021: \u20ac317.1 million), an increase of 28%\n                                                                     closures for most of H1 2021. This led to B2C Adjusted EBITDA of\n(22% on a constant currency basis) compared to 2021. Similarly,\n                                                              \u20ac245.4 million, an increase of 38% compared to 2021.\nreported EBITDA increased by \u20ac91.2 million to \u20ac372.5 million\n(2021: \u20ac281.3 million). Total reported revenue from continuing               In B2B, the results were driven by strong growth in regulated markets,\noperations was \u20ac1,601.8 million (2021: \u20ac1,205.4 million), representing      with revenues growing by 22% from \u20ac378.7 million to \u20ac461.6 million\na 33% increase (31% on a constant currency basis) compared to        (18% on a constant currency basis), led by Caliente in the Americas\n\n2021. The excellent overall results in 2022 were driven by continued     and Holland Casino in Europe, validating the strategy of focusing on",
+    "rerank_score": 6.058351516723633
+   }
+  ],
+  "documents": [
+   {
+    "document_id": "85c9e1f8-5613-5fda-8e03-419540204000",
+    "filename": "ded965ce7e3ea0ad9b83272b8c36f529793a2887.pdf",
+    "pages": [
+     80
+    ],
+    "citation_numbers": [
+     1
+    ]
+   }
+  ],
+  "web_sources": [],
+  "latency_ms": 6248.558124992996,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 20,
+   "top_relevance_score": 6.058351516723633,
+   "context_tokens": 2647,
+   "input_tokens": 5906,
+   "output_tokens": 250
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "correction": {
+   "status": "accepted",
+   "initial_category": "CORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 6.06 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": false,
+   "web_used": false,
+   "web_error": "none of the results answered it.",
+   "web_query": "the location of the company\u2019s headquarters"
+  },
+  "warnings": [
+   "Searched the web for \"the location of the company\u2019s headquarters\", but none of the results answered it."
+  ],
+  "wall_ms": 6270.066917000804
+ },
+ "M4": {
+  "question": "How many hospitals did HCA Healthcare operate at December 31, 2022, and what is the population of Nashville, where HCA is headquartered?",
+  "answer": "HCA Healthcare operated 182 hospitals at December\u202f31\u202f2022[1][2]. \nNot covered: the population of Nashville, where HCA is headquartered.",
+  "answered": true,
+  "abstain_reason": null,
+  "generator": "llm",
+  "citations": [
+   {
+    "number": 1,
+    "source_type": "document",
+    "chunk_id": "8fb67ab7-5692-5738-97bf-d852b0862aef",
+    "document_id": "aa01bd6a-e1cc-5b60-bcd1-20dfcea49c90",
+    "filename": "a69ebee82a9acd54117407ca3697db0d7bfbfdac.pdf",
+    "page_number": 10,
+    "section_title": "General",
+    "url": null,
+    "text": "General\n\nHCA Healthcare, Inc. is one of the leading health care services companies in the United States. At December 31,\n2022, we operated 182 hospitals, comprised of 175 general, acute care hospitals; five psychiatric hospitals; and two\nrehabilitation hospitals. In addition, we operated 126 freestanding surgery centers and 21 freestanding endoscopy centers.\nOur facilities are located in 20 states and England.\n\nThe terms \u201cCompany,\u201d \u201cHCA,\u201d \u201cHCA Healthcare,\u201d \u201cwe,\u201d \u201cour\u201d or \u201cus,\u201d as used herein and unless otherwise stated\nor indicated by context, refer to HCA Healthcare, Inc. and its affiliates. The term \u201caffiliates\u201d means direct and indirect\nsubsidiaries of HCA Healthcare, Inc. and partnerships and joint ventures in which such subsidiaries are partners. The\nterms \u201cfacilities\u201d or \u201chospitals\u201d refer to entities owned and operated by affiliates of HCA, and the term \u201cemployees\u201d refers\nto employees of affiliates of HCA.\n\nOur primary objective is to provide a comprehensive array of quality health care services in the most cost-effective\nmanner possible. Our general, acute care hospitals typically provide a full range of services to accommodate such medical\nspecialties as internal medicine, general surgery, cardiology, oncology, neurosurgery, orthopedics and obstetrics, as well\nas diagnostic and emergency services. Outpatient and ancillary health care services are provided by our general, acute\ncare hospitals, freestanding surgery centers, freestanding emergency care facilities, urgent care facilities, walk-in clinics,\ndiagnostic centers and rehabilitation facilities. Our psychiatric hospitals provide a full range of mental health care services\nthrough inpatient, partial hospitalization and outpatient settings.",
+    "rerank_score": 6.396584987640381
+   },
+   {
+    "number": 2,
+    "source_type": "document",
+    "chunk_id": "3a1b5011-2392-50bb-b6be-976cb913daab",
+    "document_id": "aa01bd6a-e1cc-5b60-bcd1-20dfcea49c90",
+    "filename": "a69ebee82a9acd54117407ca3697db0d7bfbfdac.pdf",
+    "page_number": 106,
+    "section_title": "Reporting Entity",
+    "url": null,
+    "text": "Reporting Entity\n\nHCA Healthcare, Inc. is a holding company whose affiliates own and operate hospitals and related health care\nentities. The term \u201caffiliates\u201d includes direct and indirect subsidiaries of HCA Healthcare, Inc. and partnerships and joint\nventures in which such subsidiaries are partners. At December 31, 2022 these affiliates owned and operated 182 hospitals,\n126 freestanding surgery centers, 21 freestanding endoscopy centers and provided extensive outpatient and ancillary\nservices. HCA Healthcare, Inc.\u2019s facilities are located in 20 states and England. The terms \u201cCompany,\u201d \u201cHCA,\u201d \u201cwe,\u201d\n\u201cour\u201d or \u201cus,\u201d as used herein and unless otherwise stated or indicated by context, refer to HCA Healthcare, Inc. and its\naffiliates. The terms \u201cfacilities\u201d or \u201chospitals\u201d refer to entities owned and operated by affiliates of HCA and the term\n\u201cemployees\u201d refers to employees of affiliates of HCA.\n\nBasis of Presentation\n\nThe preparation of financial statements in conformity with generally accepted accounting principles requires\nmanagement to make estimates and assumptions that affect the amounts reported in the consolidated financial statements\nand accompanying notes. Actual results could differ from those estimates.\n\nThe consolidated financial statements include all subsidiaries and entities controlled by HCA. We generally define\n\u201ccontrol\u201d as ownership of a majority of the voting interest of an entity. The consolidated financial statements include\nentities in which we absorb a majority of the entity\u2019s expected losses, receive a majority of the entity\u2019s expected residual\nreturns, or both, as a result of ownership, contractual or other financial interests in the entity. The accounts of acquired\nentities are included in our consolidated financial statements for periods subsequent to our acquisition of controlling\ninterests. Significant intercompany transactions have been eliminated. Investments in entities we do not control, but in\nwhich we have a substantial ownership interest and can exercise significant influence, are accounted for using the equity\nmethod.",
+    "rerank_score": 4.097503185272217
+   }
+  ],
+  "documents": [
+   {
+    "document_id": "aa01bd6a-e1cc-5b60-bcd1-20dfcea49c90",
+    "filename": "a69ebee82a9acd54117407ca3697db0d7bfbfdac.pdf",
+    "pages": [
+     10,
+     106
+    ],
+    "citation_numbers": [
+     1,
+     2
+    ]
+   }
+  ],
+  "web_sources": [],
+  "latency_ms": 3960.374957998283,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 16,
+   "top_relevance_score": 6.396584987640381,
+   "context_tokens": 1944,
+   "input_tokens": 4862,
+   "output_tokens": 160
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "correction": {
+   "status": "accepted",
+   "initial_category": "CORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 6.40 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": false,
+   "web_used": false,
+   "web_error": "the answer using the web results failed the citation check.",
+   "web_query": "the population of Nashville, where HCA is headquartered"
+  },
+  "warnings": [
+   "Searched the web for \"the population of Nashville, where HCA is headquartered\", but the answer using the web results failed the citation check."
+  ],
+  "wall_ms": 3981.865082983859
+ },
+ "M5": {
+  "question": "How much money was available under Liberty Broadband's share repurchase program as of December 31, 2021, and who founded Liberty Broadband?",
+  "answer": "As of December\u202f31\u202f2021, Liberty Broadband had $669\u202fmillion available for share repurchases under its share repurchase program [1].\n\nNot covered: the evidence does not state who founded Liberty Broadband.",
+  "answered": true,
+  "abstain_reason": null,
+  "generator": "llm",
+  "citations": [
+   {
+    "number": 1,
+    "source_type": "document",
+    "chunk_id": "577523a3-3543-58ba-b253-11f513229dbc",
+    "document_id": "3481b77a-d856-528a-b4e2-068eb7df5ff5",
+    "filename": "446545ae548543d8744f8d885ff75face3424ba4.pdf",
+    "page_number": 89,
+    "section_title": "Dividends",
+    "url": null,
+    "text": "Dividends\n\nWe have not paid any cash dividends on our common stock, and we have no present intention of so doing. Payment of\ncash dividends, if any, in the future will be determined by our board of directors in light of our earnings, financial condition and\nother relevant considerations.\n\nPurchases of Equity Securities by the Issuer\n\nAs of December 31, 2021, the Company had $669 million available to be used for share repurchases under the\nCompany\u2019s share repurchase program. On January 26, 2022, a duly authorized committee of the board of directors authorized\nthe repurchase of an additional $2.215 billion of Liberty Broadband common stock and on August 17, 2022, the board of directors\nauthorized the repurchase of an additional $2 billion of Liberty Broadband common stock.",
+    "rerank_score": 7.668670654296875
+   }
+  ],
+  "documents": [
+   {
+    "document_id": "3481b77a-d856-528a-b4e2-068eb7df5ff5",
+    "filename": "446545ae548543d8744f8d885ff75face3424ba4.pdf",
+    "pages": [
+     89
+    ],
+    "citation_numbers": [
+     1
+    ]
+   }
+  ],
+  "web_sources": [],
+  "latency_ms": 5276.120249996893,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 18,
+   "top_relevance_score": 7.7795610427856445,
+   "context_tokens": 1699,
+   "input_tokens": 4361,
+   "output_tokens": 204
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "correction": {
+   "status": "accepted",
+   "initial_category": "CORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 7.78 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": false,
+   "web_used": false,
+   "web_error": "none of the results answered it.",
+   "web_query": "who founded Liberty Broadband"
+  },
+  "warnings": [
+   "Searched the web for \"who founded Liberty Broadband\", but none of the results answered it."
+  ],
+  "wall_ms": 5295.304000028409
+ },
+ "R1": {
+  "question": "What will HCA Healthcare's revenue be in 2030?",
+  "answer": "I can't answer this question based on the available documents.",
+  "answered": false,
+  "abstain_reason": "The evidence found does not answer this question.",
+  "generator": "llm",
+  "citations": [],
+  "documents": [],
+  "web_sources": [],
+  "latency_ms": 5255.726042028982,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 18,
+   "top_relevance_score": 5.3569016456604,
+   "context_tokens": 1714,
+   "input_tokens": 4279,
+   "output_tokens": 73
+  },
+  "provider": null,
+  "model": null,
+  "correction": {
+   "status": "accepted",
+   "initial_category": "CORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 5.36 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": false,
+   "web_used": false,
+   "web_error": "the answer using the web results failed the citation check.",
+   "web_query": "What will HCA Healthcare's revenue be in 2030?"
+  },
+  "warnings": [
+   "Searched the web for \"What will HCA Healthcare's revenue be in 2030?\", but the answer using the web results failed the citation check."
+  ],
+  "wall_ms": 5277.17479103012
+ },
+ "R2": {
+  "question": "What was Blue Apron's internal employee satisfaction score in March 2022?",
+  "answer": "I can't answer this question based on the available documents.",
+  "answered": false,
+  "abstain_reason": "The evidence found does not answer this question.",
+  "generator": "llm",
+  "citations": [],
+  "documents": [],
+  "web_sources": [],
+  "latency_ms": 3808.4727919776924,
+  "metrics": {
+   "chunks_searched": 59183,
+   "candidates_reranked": 18,
+   "top_relevance_score": 3.8828439712524414,
+   "context_tokens": 1767,
+   "input_tokens": 4372,
+   "output_tokens": 84
+  },
+  "provider": null,
+  "model": null,
+  "correction": {
+   "status": "accepted",
+   "initial_category": "CORRECT",
+   "final_category": "CORRECT",
+   "reason": "Top relevance 3.88 is at or above the CORRECT edge 1.70.",
+   "attempts": [],
+   "judge_used": false,
+   "web_used": false,
+   "web_error": "the answer using the web results failed the citation check.",
+   "web_query": "What was Blue Apron's internal employee satisfaction score in March 2022?"
+  },
+  "warnings": [
+   "Searched the web for \"What was Blue Apron's internal employee satisfaction score in March 2022?\", but the answer using the web results failed the citation check."
+  ],
+  "wall_ms": 3830.1958329975605
+ }
+}

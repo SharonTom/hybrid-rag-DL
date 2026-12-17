@@ -242,3 +242,29 @@ def test_pipeline_records_pipeline_name():
         response.metadata["retrieval_pipeline"]
         == "HYBRID_RRF_CROSS_ENCODER"
     )
+
+
+def test_pipeline_keeps_best_reranked_results_after_wide_candidate_pool():
+    from tests.fakes import KeywordReranker, make_chunk, make_result
+
+    texts = ["self attention", "unrelated", "self attention weights", "attention", "nothing", "self"]
+    hybrid_results = [make_result(make_chunk(t), None, rank=i) for i, t in enumerate(texts, 1)]
+    hybrid = FakeHybridRetriever(
+        RetrievalResponse(query="What is self attention?", results=hybrid_results, retrieval_time_ms=1.0)
+    )
+    pipeline = RetrievalPipeline(hybrid, KeywordReranker(), final_top_k=2)
+
+    response = pipeline.search(make_query())
+
+    assert len(response.results) == 2
+    assert [r.rerank_rank for r in response.results] == [1, 2]
+    assert response.metadata["input_candidate_count"] == 6
+    assert response.metadata["final_result_count"] == 2
+    # The cross-encoder promoted a candidate RRF ranked third.
+    assert "self attention weights" in [r.chunk.text for r in response.results]
+
+
+@pytest.mark.parametrize("value", [0, -1, True, 2.5])
+def test_pipeline_rejects_invalid_final_top_k(value):
+    with pytest.raises(RetrievalPipelineError):
+        RetrievalPipeline(FakeHybridRetriever(), FakeReranker(), final_top_k=value)

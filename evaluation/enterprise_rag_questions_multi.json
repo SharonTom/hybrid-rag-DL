@@ -1,0 +1,154 @@
+[
+  {
+    "question_id": "ERC023",
+    "question": "Which of the companies had the lowest total assets in EUR at the end of the period listed in annual report: \"Datalogic\", \"Terns Pharmaceuticals, Inc.\", \"Incyte Corporation\", \"INMUNE BIO INC.\", \"Duni Group\"? If data for the company is not available, exclude it from the comparison. If only one company is left, return this company.",
+    "kind": "name",
+    "companies": [
+      "Incyte Corporation",
+      "INMUNE BIO INC.",
+      "Terns Pharmaceuticals, Inc.",
+      "Datalogic",
+      "Duni Group"
+    ],
+    "source_documents": [
+      "4d3e52b69b4b5366e54ce87cf641b01b1419bdee.pdf",
+      "553afbf09b6d83166b17acb02431c6cf38e4defc.pdf",
+      "79ffb9b8682aa565172233c070a47d944464644c.pdf",
+      "980742aa08ea64d552c153bcefbd7e8243fb9efd.pdf",
+      "e7a45fed0d7ebfd13a524e7fcc443318bac654e2.pdf"
+    ]
+  },
+  {
+    "question_id": "ERC025",
+    "question": "Which of the companies had the lowest total revenue in EUR at the end of the period listed in annual report: \"Atreca, Inc.\", \"Poste Italiane\", \"Datalogic\", \"NuCana plc\", \"RWE AG\"? If data for the company is not available, exclude it from the comparison. If only one company is left, return this company.",
+    "kind": "name",
+    "companies": [
+      "Atreca, Inc.",
+      "Datalogic",
+      "NuCana plc",
+      "Poste Italiane",
+      "RWE AG"
+    ],
+    "source_documents": [
+      "5f226fe96206888930e3baaf0bff70d4b0a1db40.pdf",
+      "980742aa08ea64d552c153bcefbd7e8243fb9efd.pdf",
+      "9b7fdb871fc4d4a8babc25448257ae0b81a6442d.pdf",
+      "c74139ce26a6f803725f5074a8a0f539abb99c09.pdf",
+      "cc0fc5888b99758100a7ff024863fc4337b6b3c5.pdf"
+    ]
+  },
+  {
+    "question_id": "ERC042",
+    "question": "Which of the companies had the lowest total revenue in EUR at the end of the period listed in annual report: \"Atreca, Inc.\", \"Poste Italiane\", \"Datalogic\", \"Duni Group\", \"Incyte Corporation\"? If data for the company is not available, exclude it from the comparison. If only one company is left, return this company.",
+    "kind": "name",
+    "companies": [
+      "Incyte Corporation",
+      "Atreca, Inc.",
+      "Datalogic",
+      "Poste Italiane",
+      "Duni Group"
+    ],
+    "source_documents": [
+      "4d3e52b69b4b5366e54ce87cf641b01b1419bdee.pdf",
+      "5f226fe96206888930e3baaf0bff70d4b0a1db40.pdf",
+      "980742aa08ea64d552c153bcefbd7e8243fb9efd.pdf",
+      "c74139ce26a6f803725f5074a8a0f539abb99c09.pdf",
+      "e7a45fed0d7ebfd13a524e7fcc443318bac654e2.pdf"
+    ]
+  },
+  {
+    "question_id": "ERC054",
+    "question": "Which of the companies had the lowest total assets in EUR at the end of the period listed in annual report: \"Poste Italiane\", \"NuCana plc\", \"Incyte Corporation\", \"INMUNE BIO INC.\", \"Atreca, Inc.\"? If data for the company is not available, exclude it from the comparison. If only one company is left, return this company.",
+    "kind": "name",
+    "companies": [
+      "Incyte Corporation",
+      "INMUNE BIO INC.",
+      "Atreca, Inc.",
+      "NuCana plc",
+      "Poste Italiane"
+    ],
+    "source_documents": [
+      "4d3e52b69b4b5366e54ce87cf641b01b1419bdee.pdf",
+      "553afbf09b6d83166b17acb02431c6cf38e4defc.pdf",
+      "5f226fe96206888930e3baaf0bff70d4b0a1db40.pdf",
+      "9b7fdb871fc4d4a8babc25448257ae0b81a6442d.pdf",
+      "c74139ce26a6f803725f5074a8a0f539abb99c09.pdf"
+    ]
+  },
+  {
+    "question_id": "ERC057",
+    "question": "Which of the companies had the lowest net income in EUR at the end of the period listed in annual report: \"Atreca, Inc.\", \"INMUNE BIO INC.\", \"Datalogic\", \"NuCana plc\", \"RWE AG\"? If data for the company is not available, exclude it from the comparison. If only one company is left, return this company.",
+    "kind": "name",
+    "companies": [
+      "INMUNE BIO INC.",
+      "Atreca, Inc.",
+      "Datalogic",
+      "NuCana plc",
+      "RWE AG"
+    ],
+    "source_documents": [
+      "553afbf09b6d83166b17acb02431c6cf38e4defc.pdf",
+      "5f226fe96206888930e3baaf0bff70d4b0a1db40.pdf",
+      "980742aa08ea64d552c153bcefbd7e8243fb9efd.pdf",
+      "9b7fdb871fc4d4a8babc25448257ae0b81a6442d.pdf",
+      "cc0fc5888b99758100a7ff024863fc4337b6b3c5.pdf"
+    ]
+  },
+  {
+    "question_id": "ERC061",
+    "question": "Which of the companies had the lowest net income in EUR at the end of the period listed in annual report: \"Datalogic\", \"NuCana plc\", \"Duni Group\", \"Playtech plc\", \"Atreca, Inc.\"? If data for the company is not available, exclude it from the comparison. If only one company is left, return this company.",
+    "kind": "name",
+    "companies": [
+      "Atreca, Inc.",
+      "Datalogic",
+      "NuCana plc",
+      "Playtech plc",
+      "Duni Group"
+    ],
+    "source_documents": [
+      "5f226fe96206888930e3baaf0bff70d4b0a1db40.pdf",
+      "980742aa08ea64d552c153bcefbd7e8243fb9efd.pdf",
+      "9b7fdb871fc4d4a8babc25448257ae0b81a6442d.pdf",
+      "ded965ce7e3ea0ad9b83272b8c36f529793a2887.pdf",
+      "e7a45fed0d7ebfd13a524e7fcc443318bac654e2.pdf"
+    ]
+  },
+  {
+    "question_id": "ERC063",
+    "question": "Which of the companies had the lowest total assets in EUR at the end of the period listed in annual report: \"Playtech plc\", \"Datalogic\", \"Duni Group\", \"Poste Italiane\", \"Incyte Corporation\"? If data for the company is not available, exclude it from the comparison. If only one company is left, return this company.",
+    "kind": "name",
+    "companies": [
+      "Incyte Corporation",
+      "Datalogic",
+      "Poste Italiane",
+      "Playtech plc",
+      "Duni Group"
+    ],
+    "source_documents": [
+      "4d3e52b69b4b5366e54ce87cf641b01b1419bdee.pdf",
+      "980742aa08ea64d552c153bcefbd7e8243fb9efd.pdf",
+      "c74139ce26a6f803725f5074a8a0f539abb99c09.pdf",
+      "ded965ce7e3ea0ad9b83272b8c36f529793a2887.pdf",
+      "e7a45fed0d7ebfd13a524e7fcc443318bac654e2.pdf"
+    ]
+  },
+  {
+    "question_id": "ERC084",
+    "question": "Which of the companies had the lowest total assets in EUR at the end of the period listed in annual report: \"Incyte Corporation\", \"INMUNE BIO INC.\", \"Datalogic\", \"Terns Pharmaceuticals, Inc.\", \"RWE AG\"? If data for the company is not available, exclude it from the comparison. If only one company is left, return this company.",
+    "kind": "name",
+    "companies": [
+      "Incyte Corporation",
+      "INMUNE BIO INC.",
+      "Terns Pharmaceuticals, Inc.",
+      "Datalogic",
+      "RWE AG"
+    ],
+    "source_documents": [
+      "4d3e52b69b4b5366e54ce87cf641b01b1419bdee.pdf",
+      "553afbf09b6d83166b17acb02431c6cf38e4defc.pdf",
+      "79ffb9b8682aa565172233c070a47d944464644c.pdf",
+      "980742aa08ea64d552c153bcefbd7e8243fb9efd.pdf",
+      "cc0fc5888b99758100a7ff024863fc4337b6b3c5.pdf"
+    ]
+  }
+]

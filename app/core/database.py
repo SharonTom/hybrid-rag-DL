@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import sqlite3
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -24,7 +26,7 @@ CREATE TABLE IF NOT EXISTS document_versions (
     id TEXT PRIMARY KEY,
     document_id TEXT NOT NULL,
     version_number INTEGER NOT NULL,
-    content_hash TEXT NOT NOT NULL,
+    content_hash TEXT NOT NULL,
     extraction_version TEXT NOT NULL,
     chunking_config TEXT NOT NULL,
     embedding_model TEXT NOT NULL,
@@ -63,7 +65,7 @@ CREATE INDEX IF NOT EXISTS idx_ingestion_jobs_document
 ON ingestion_jobs(document_id);
 CREATE INDEX IF NOT EXISTS idx_chat_messages_session
 ON chat_messages(session_id, created_at);
-""".replace("NOT NOT", "NOT")
+"""
 
 
 class Database:
@@ -74,21 +76,38 @@ class Database:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.initialize()
 
-    def connect(self) -> sqlite3.Connection:
+    @contextmanager
+    def connect(self) -> Iterator[sqlite3.Connection]:
+        """One short transaction: commit on success, roll back on error, always close."""
         connection = sqlite3.connect(self.path, timeout=10)
-        connection.row_factory = sqlite3.Row
-        connection.execute("PRAGMA foreign_keys = ON")
-        connection.execute("PRAGMA busy_timeout = 10000")
-        return connection
+        try:
+            connection.row_factory = sqlite3.Row
+            connection.execute("PRAGMA foreign_keys = ON")
+            connection.execute("PRAGMA busy_timeout = 10000")
+            yield connection
+            connection.commit()
+        except BaseException:
+            connection.rollback()
+            raise
+        finally:
+            connection.close()
 
     def initialize(self) -> None:
         with self.connect() as connection:
             connection.executescript(SCHEMA)
+            # Columns added after the first schema version.
+            columns = {row["name"] for row in connection.execute("PRAGMA table_info(documents)")}
+            for name, ddl in (
+                ("page_count", "ALTER TABLE documents ADD COLUMN page_count INTEGER"),
+                ("chunk_count", "ALTER TABLE documents ADD COLUMN chunk_count INTEGER NOT NULL DEFAULT 0"),
+                ("source", "ALTER TABLE documents ADD COLUMN source TEXT NOT NULL DEFAULT 'upload'"),
+            ):
+                if name not in columns:
+                    connection.execute(ddl)
 
     def execute(self, statement: str, parameters: tuple[Any, ...] = ()) -> str:
         with self.connect() as connection:
             cursor = connection.execute(statement, parameters)
-            connection.commit()
             return str(cursor.lastrowid or "")
 
     def fetchall(self, statement: str, parameters: tuple[Any, ...] = ()) -> list[dict[str, Any]]:

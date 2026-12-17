@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+!.env.enc
 
 # Python virtual environments
 old_dl-project/
@@ -28,3 +29,12 @@ dist/
 
 # Q&A UI recent questions (local only)
 data/ui_recent_questions.json
+
+# Runtime state (SQLite, uploaded PDFs): created by the app, never committed
+data/hybrid_rag.db
+data/uploads/
+data/raw/
+
+# Enterprise RAG challenge reports (links into the kagglehub cache)
+data/enterprise_rag/
+

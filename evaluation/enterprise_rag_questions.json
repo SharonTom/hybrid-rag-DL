@@ -1,0 +1,830 @@
+[
+  {
+    "question_id": "ERC001",
+    "question": "For Ziff Davis, Inc., what was the value of Cloud storage capacity (TB) at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "ecabab4934d4b80570c4bb3b8e35b7476694b3fb.pdf",
+    "company": "Ziff Davis, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC002",
+    "question": "Did Liberty Broadband Corporation announce a share buyback plan in the annual report? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "446545ae548543d8744f8d885ff75face3424ba4.pdf",
+    "company": "Liberty Broadband Corporation",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC003",
+    "question": "What is the total number of employees let go by Pintec Technology Holdings Limited according to the annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "9e794a58e511f6a6a9a13b201d652deff9f9f69a.pdf",
+    "company": "Pintec Technology Holdings Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC004",
+    "question": "Which leadership positions changed at Westwater Resources, Inc. in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",
+    "kind": "names",
+    "expected_label": "ANSWERABLE",
+    "source_document": "92d9de8e4db96e0b95a484afcd1c54c6beb62c03.pdf",
+    "company": "Westwater Resources, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC005",
+    "question": "Did Brave Bison Group plc mention any mergers or acquisitions in the annual report? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "ddd10e4612006205c4b1ba050a11648071e6e429.pdf",
+    "company": "Brave Bison Group plc",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC006",
+    "question": "According to the annual report, what is the Cash flow from operations (in USD) for Sonic Automotive, Inc.  (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "682de8e45fd9688f3452bc0e18257132a8f3cff6.pdf",
+    "company": "Sonic Automotive, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC007",
+    "question": "Did Poste Italiane announce any changes to its dividend policy in the annual report? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "c74139ce26a6f803725f5074a8a0f539abb99c09.pdf",
+    "company": "Poste Italiane",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC008",
+    "question": "What was the largest single spending of MGM Resorts International on executive compensation in USD? If data is not available in this currency, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "e117005fc313bf0d49429d34bc8e1ef64de54898.pdf",
+    "company": "MGM Resorts International",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC009",
+    "question": "What was the Gross margin (%) for INMUNE BIO INC. according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "553afbf09b6d83166b17acb02431c6cf38e4defc.pdf",
+    "company": "INMUNE BIO INC.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC010",
+    "question": "Did BetMakers Technology Group Ltd mention any mergers or acquisitions in the annual report? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "1af8f906e34af6e0acfe4f73e37093bbe34700f3.pdf",
+    "company": "BetMakers Technology Group Ltd",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC011",
+    "question": "For Franklin Covey Co., what was the value of Year-end box office market share (if applicable) at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "e30ece688caf7602b734bbbcf39559b4acdb2739.pdf",
+    "company": "Franklin Covey Co.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC012",
+    "question": "Did Downer EDI Limited announce a share buyback plan in the annual report? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "0a61a353b1ea9fd9b8f63b60239634ca3007d58f.pdf",
+    "company": "Downer EDI Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC013",
+    "question": "What was the Gross margin (%) for Armadale Capital Plc according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "a85dba6c75031912d56a811637f803ba4ddeb257.pdf",
+    "company": "Armadale Capital Plc",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC014",
+    "question": "Did AA Limited announce any new product launches in the annual report? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "aa781901e117281bfee6f8e4bea6fc9c9bada62e.pdf",
+    "company": "AA Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC015",
+    "question": "Did Franklin Covey Co. outline any new ESG initiatives in the annual report? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "e30ece688caf7602b734bbbcf39559b4acdb2739.pdf",
+    "company": "Franklin Covey Co.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC016",
+    "question": "What was the largest single spending of Ocugen, Inc. on executive compensation in AUD? If data is not available in this currency, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "36dd058d3237202cbb94139611c8b8a35ff8c158.pdf",
+    "company": "Ocugen, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC017",
+    "question": "Did Bionano Genomics, Inc. mention any mergers or acquisitions in the annual report? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "5a24fa827d172a7669eca206b2a5f47c2b19b48d.pdf",
+    "company": "Bionano Genomics, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC018",
+    "question": "Did Seiko Epson Corporation announce any changes to its dividend policy in the annual report? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "6d76ccb75bbf1b27ca60b8419c5343ac050cebb0.pdf",
+    "company": "Seiko Epson Corporation",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC019",
+    "question": "What was the value of Number of hotels at year-end of MGM Resorts International at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "e117005fc313bf0d49429d34bc8e1ef64de54898.pdf",
+    "company": "MGM Resorts International",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC020",
+    "question": "What is the total number of employees let go by NZME Limited according to the annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "c7475e1d98f9a46a4652e503881d4a67232b41d3.pdf",
+    "company": "NZME Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC021",
+    "question": "For Incyte Corporation, what was the value of Clinical trial sites operating at year-end at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "4d3e52b69b4b5366e54ce87cf641b01b1419bdee.pdf",
+    "company": "Incyte Corporation",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC022",
+    "question": "For Aurora Innovation, Inc., what was the value of Number of patents at year-end at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "13999998018cc53440310d94a26d1e8957e2277f.pdf",
+    "company": "Aurora Innovation, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC024",
+    "question": "What is the total number of employees let go by Downer EDI Limited according to the annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "0a61a353b1ea9fd9b8f63b60239634ca3007d58f.pdf",
+    "company": "Downer EDI Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC026",
+    "question": "What was the value of Total power generation capacity (MW) of Elixir Energy Limited at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "f879b3a802ccd6e8e6ca0a07ed8464318b7c0724.pdf",
+    "company": "Elixir Energy Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC027",
+    "question": "What was the value of Number of active pharmaceutical patents of Kiniksa Pharmaceuticals, Ltd. at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "74c690176ce433301f4d1e808bb002a2f4dc321a.pdf",
+    "company": "Kiniksa Pharmaceuticals, Ltd.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC028",
+    "question": "What was the value of Total deposits at year-end of CoreCard Corporation at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "f015d4bfeec43fe65c003b6f4420ae864efbb58f.pdf",
+    "company": "CoreCard Corporation",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC029",
+    "question": "For HCA Healthcare, Inc., what was the value of Outstanding insurance claims (if applicable) at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "a69ebee82a9acd54117407ca3697db0d7bfbfdac.pdf",
+    "company": "HCA Healthcare, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC030",
+    "question": "Which leadership positions changed at Datalogic in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",
+    "kind": "names",
+    "expected_label": "ANSWERABLE",
+    "source_document": "980742aa08ea64d552c153bcefbd7e8243fb9efd.pdf",
+    "company": "Datalogic",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC031",
+    "question": "Did Incitec Pivot Limited mention any mergers or acquisitions in the annual report? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "6529fba868216a923407fb0d4e15a811a8e89ebc.pdf",
+    "company": "Incitec Pivot Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC032",
+    "question": "For Franklin Covey Co., what was the value of Number of active licensing deals at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "e30ece688caf7602b734bbbcf39559b4acdb2739.pdf",
+    "company": "Franklin Covey Co.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC033",
+    "question": "According to the annual report, what is the Cash flow from operations (in USD) for Wheeler Real Estate Investment Trust, Inc.  (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "b947c33b370d8a3251ef9c36ce7d71e8d16f4f8e.pdf",
+    "company": "Wheeler Real Estate Investment Trust, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC034",
+    "question": "Did Incitec Pivot Limited announce any changes to its dividend policy in the annual report? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "6529fba868216a923407fb0d4e15a811a8e89ebc.pdf",
+    "company": "Incitec Pivot Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC035",
+    "question": "What was the largest single spending of archTIS Limited on executive compensation in USD? If data is not available in this currency, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "c06d5ad4b6408fec26675d30b37a6042c007095a.pdf",
+    "company": "archTIS Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC036",
+    "question": "Did Guaranty Bancshares, Inc. announce any new product launches in the annual report? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "4e3efdc544140b872a59e124443a64c34f356911.pdf",
+    "company": "Guaranty Bancshares, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC037",
+    "question": "According to the annual report, what is the Cash flow from operations (in GBP) for AA Limited  (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "aa781901e117281bfee6f8e4bea6fc9c9bada62e.pdf",
+    "company": "AA Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC038",
+    "question": "For Peako Limited, what was the value of Cloud storage capacity (TB) at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "105688726e097505beef4934896193ac51295037.pdf",
+    "company": "Peako Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC039",
+    "question": "According to the annual report, what is the Total revenue (in USD) for Medallion Financial Corp.  (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "1a12ef3f11a64e92eeca39e493a17d2860c014a6.pdf",
+    "company": "Medallion Financial Corp.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC040",
+    "question": "Did AA Limited report any changes to its capital structure? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "aa781901e117281bfee6f8e4bea6fc9c9bada62e.pdf",
+    "company": "AA Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC041",
+    "question": "What is the total number of employees let go by KP Tissue Inc. according to the annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "d14ae2b6284e48b5c1e6659a0a5863d84697b3b9.pdf",
+    "company": "KP Tissue Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC043",
+    "question": "Which leadership positions changed at Blue Apron Holdings, Inc. in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",
+    "kind": "names",
+    "expected_label": "ANSWERABLE",
+    "source_document": "35839effbc332f23d5f34263aab3dcb2c6976420.pdf",
+    "company": "Blue Apron Holdings, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC044",
+    "question": "What was the Dividend per share (in USD) for Ritchie Bros. Auctioneers Incorporated according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "78c71282723c2d66216cbba13183d19349d302b8.pdf",
+    "company": "Ritchie Bros. Auctioneers Incorporated",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC045",
+    "question": "What are the names of new products launched by Albany International Corp. as mentioned in the annual report?",
+    "kind": "names",
+    "expected_label": "ANSWERABLE",
+    "source_document": "da663e46fbf02ec8a90b3f3c1079ef4c9f7907e1.pdf",
+    "company": "Albany International Corp.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC046",
+    "question": "For Sonic Automotive, Inc., what was the value of Number of hybrid models available at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "682de8e45fd9688f3452bc0e18257132a8f3cff6.pdf",
+    "company": "Sonic Automotive, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC047",
+    "question": "Did ACRES Commercial Realty Corp. outline any new ESG initiatives in the annual report? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "0279901b645e568591ad95dac2c2bf939ef0c00d.pdf",
+    "company": "ACRES Commercial Realty Corp.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC048",
+    "question": "What was the value of Generic product count of Kiniksa Pharmaceuticals, Ltd. at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "74c690176ce433301f4d1e808bb002a2f4dc321a.pdf",
+    "company": "Kiniksa Pharmaceuticals, Ltd.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC049",
+    "question": "What was the value of Number of fulfillment centers at year-end of 1-800-FLOWERS.COM, INC. at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "30f64d1043f4cb425eb636763580ae27094ffef1.pdf",
+    "company": "1-800-FLOWERS.COM, INC.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC050",
+    "question": "What was the largest single spending of Kiniksa Pharmaceuticals, Ltd. on executive compensation in USD? If data is not available in this currency, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "74c690176ce433301f4d1e808bb002a2f4dc321a.pdf",
+    "company": "Kiniksa Pharmaceuticals, Ltd.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC051",
+    "question": "For Origin Bancorp, Inc., what was the value of Total assets on balance sheet at year-end at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "3f36d4f26ada778d89cf5a7344be0b9e9a5223a3.pdf",
+    "company": "Origin Bancorp, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC052",
+    "question": "Did Ritchie Bros. Auctioneers Incorporated mention any ongoing litigation or regulatory inquiries? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "78c71282723c2d66216cbba13183d19349d302b8.pdf",
+    "company": "Ritchie Bros. Auctioneers Incorporated",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC053",
+    "question": "What is the total number of employees let go by Commerzbank according to the annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "696ddc4c80febe0f1559ed3b1272487c74ca91cc.pdf",
+    "company": "Commerzbank",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC055",
+    "question": "For HCA Healthcare, Inc., what was the value of Number of managed clinics at year-end at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "a69ebee82a9acd54117407ca3697db0d7bfbfdac.pdf",
+    "company": "HCA Healthcare, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC056",
+    "question": "For RWE AG, what was the value of Number of facilities at year-end at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "cc0fc5888b99758100a7ff024863fc4337b6b3c5.pdf",
+    "company": "RWE AG",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC058",
+    "question": "For Albany International Corp., what was the value of R&D spending on advanced programs at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "da663e46fbf02ec8a90b3f3c1079ef4c9f7907e1.pdf",
+    "company": "Albany International Corp.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC059",
+    "question": "For Rectifier Technologies Ltd, what was the value of Number of patents at year-end at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "3bb894b4201667baf60b0b2c8a47109fa2357acb.pdf",
+    "company": "Rectifier Technologies Ltd",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC060",
+    "question": "For Albany International Corp., what was the value of Year-end patent portfolio (aerospace tech) at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "da663e46fbf02ec8a90b3f3c1079ef4c9f7907e1.pdf",
+    "company": "Albany International Corp.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC062",
+    "question": "For SThree plc, what was the value of End-of-year total headcount at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "67185fca2a09b3c46ee961b2c1ae160dab8b5231.pdf",
+    "company": "SThree plc",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC064",
+    "question": "For HCA Healthcare, Inc., what was the value of Number of healthcare professionals on staff at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "a69ebee82a9acd54117407ca3697db0d7bfbfdac.pdf",
+    "company": "HCA Healthcare, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC065",
+    "question": "For SIG plc, what was the value of Number of stores at year-end at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "2db41ba86cc015db1f5f7de00b764a06e6de3dcc.pdf",
+    "company": "SIG plc",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC066",
+    "question": "Which leadership positions changed at Kelly Partners Group Holdings Limited in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",
+    "kind": "names",
+    "expected_label": "ANSWERABLE",
+    "source_document": "c8af22dbedd95ee719273792e5964ab8bbba17b2.pdf",
+    "company": "Kelly Partners Group Holdings Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC067",
+    "question": "Did Trinity Place Holdings Inc. mention any mergers or acquisitions in the annual report? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "e229fc9f5c694e93b02ac312c231607a04e3e528.pdf",
+    "company": "Trinity Place Holdings Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC068",
+    "question": "For FNCB Bancorp, Inc., what was the value of Non-performing loan ratio (NPL) at year-end at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "23b2c590c4887dfb86761730dd7156fe3b216ab7.pdf",
+    "company": "FNCB Bancorp, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC069",
+    "question": "Did Elixir Energy Limited outline any new ESG initiatives in the annual report? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "f879b3a802ccd6e8e6ca0a07ed8464318b7c0724.pdf",
+    "company": "Elixir Energy Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC070",
+    "question": "What was the value of Year-end user base of archTIS Limited at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "c06d5ad4b6408fec26675d30b37a6042c007095a.pdf",
+    "company": "archTIS Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC071",
+    "question": "What was the largest single spending of MainStreet Bancshares, Inc. on executive compensation in USD? If data is not available in this currency, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "53a00624418f6c5c2d044344a4125bba7743614f.pdf",
+    "company": "MainStreet Bancshares, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC072",
+    "question": "What was the Capital expenditures (in USD) for Structural Monitoring Systems Plc according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "3e5ccdb58faf901e75e31f154cb8330869ca5efa.pdf",
+    "company": "Structural Monitoring Systems Plc",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC073",
+    "question": "What was the Capital expenditures (in EUR) for INMUNE BIO INC. according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "553afbf09b6d83166b17acb02431c6cf38e4defc.pdf",
+    "company": "INMUNE BIO INC.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC074",
+    "question": "What is the name of the last product launched by 1-800-FLOWERS.COM, INC. as mentioned in the annual report?",
+    "kind": "name",
+    "expected_label": "ANSWERABLE",
+    "source_document": "30f64d1043f4cb425eb636763580ae27094ffef1.pdf",
+    "company": "1-800-FLOWERS.COM, INC.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC075",
+    "question": "For Peako Limited, what was the value of Year-end customer base at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "105688726e097505beef4934896193ac51295037.pdf",
+    "company": "Peako Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC076",
+    "question": "According to the annual report, what is the Cash flow from operations (in USD) for FNCB Bancorp, Inc.  (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "23b2c590c4887dfb86761730dd7156fe3b216ab7.pdf",
+    "company": "FNCB Bancorp, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC077",
+    "question": "For Peako Limited, what was the value of Total expensed R&D expenditure at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "105688726e097505beef4934896193ac51295037.pdf",
+    "company": "Peako Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC078",
+    "question": "Did Empire Company Limited announce any changes to its dividend policy in the annual report? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "8f5e29eea4f4a3e944707c71148439ca1fd4b2d8.pdf",
+    "company": "Empire Company Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC079",
+    "question": "Which leadership positions changed at Duni Group in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",
+    "kind": "names",
+    "expected_label": "ANSWERABLE",
+    "source_document": "e7a45fed0d7ebfd13a524e7fcc443318bac654e2.pdf",
+    "company": "Duni Group",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC080",
+    "question": "Did SIG plc mention any mergers or acquisitions in the annual report? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "2db41ba86cc015db1f5f7de00b764a06e6de3dcc.pdf",
+    "company": "SIG plc",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC081",
+    "question": "For Pintec Technology Holdings Limited, what was the value of End-of-year net interest margin (NIM) at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "9e794a58e511f6a6a9a13b201d652deff9f9f69a.pdf",
+    "company": "Pintec Technology Holdings Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC082",
+    "question": "For AA Limited, what was the value of Fleet size (vehicles) at year-end at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "aa781901e117281bfee6f8e4bea6fc9c9bada62e.pdf",
+    "company": "AA Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC083",
+    "question": "Did HCA Healthcare, Inc. announce any changes to its dividend policy in the annual report? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "a69ebee82a9acd54117407ca3697db0d7bfbfdac.pdf",
+    "company": "HCA Healthcare, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC085",
+    "question": "What was the value of E-commerce active customer accounts of Mosaic Brands Limited at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "12bff07b957b1c8f8cad9d917ca18005720cce9b.pdf",
+    "company": "Mosaic Brands Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC086",
+    "question": "What was the largest single spending of Toshiba Corporation on executive compensation in AUD? If data is not available in this currency, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "e273ed0d9626b9feaf50c09405c2b70d461e41d7.pdf",
+    "company": "Toshiba Corporation",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC087",
+    "question": "For Sonic Automotive, Inc., what was the value of Year-end fleet average CO₂ emissions at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "682de8e45fd9688f3452bc0e18257132a8f3cff6.pdf",
+    "company": "Sonic Automotive, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC088",
+    "question": "Did Wheeler Real Estate Investment Trust, Inc. report any changes to its capital structure? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "b947c33b370d8a3251ef9c36ce7d71e8d16f4f8e.pdf",
+    "company": "Wheeler Real Estate Investment Trust, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC089",
+    "question": "For Atreca, Inc., what was the value of Number of managed clinics at year-end at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "5f226fe96206888930e3baaf0bff70d4b0a1db40.pdf",
+    "company": "Atreca, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC090",
+    "question": "Which leadership positions changed at Crombie REIT in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",
+    "kind": "names",
+    "expected_label": "ANSWERABLE",
+    "source_document": "14fa568899745270c4ff2c10073f97f2c2e7764b.pdf",
+    "company": "Crombie REIT",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC091",
+    "question": "Did Mosaic Brands Limited mention any mergers or acquisitions in the annual report? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "12bff07b957b1c8f8cad9d917ca18005720cce9b.pdf",
+    "company": "Mosaic Brands Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC092",
+    "question": "Did Incitec Pivot Limited detail any restructuring plans in the latest filing? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "6529fba868216a923407fb0d4e15a811a8e89ebc.pdf",
+    "company": "Incitec Pivot Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC093",
+    "question": "What was the value of Number of active software licenses of Rapid7 at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "99cd0edaf5bfb233e5f46ee55af837de0b725274.pdf",
+    "company": "Rapid7",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC094",
+    "question": "Which leadership positions changed at Wheeler Real Estate Investment Trust, Inc. in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",
+    "kind": "names",
+    "expected_label": "ANSWERABLE",
+    "source_document": "b947c33b370d8a3251ef9c36ce7d71e8d16f4f8e.pdf",
+    "company": "Wheeler Real Estate Investment Trust, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC095",
+    "question": "Did Aptevo Therapeutics Inc. mention any mergers or acquisitions in the annual report? If there is no mention, return False.",
+    "kind": "boolean",
+    "expected_label": "ANSWERABLE",
+    "source_document": "0981826b4b43a88920f3e01c71ae73539bab84cc.pdf",
+    "company": "Aptevo Therapeutics Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC096",
+    "question": "According to the annual report, what is the Cash flow from operations (in GBP) for James Halstead plc  (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "71d137454a1524843e1f49b34603438510232919.pdf",
+    "company": "James Halstead plc",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC097",
+    "question": "What was the value of End-of-year tech staff headcount of archTIS Limited at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "c06d5ad4b6408fec26675d30b37a6042c007095a.pdf",
+    "company": "archTIS Limited",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC098",
+    "question": "For Westwater Resources, Inc., what was the value of Percentage of renewable energy capacity at the end of the period listed in annual report? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "92d9de8e4db96e0b95a484afcd1c54c6beb62c03.pdf",
+    "company": "Westwater Resources, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC099",
+    "question": "Which leadership positions changed at Origin Bancorp, Inc. in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",
+    "kind": "names",
+    "expected_label": "ANSWERABLE",
+    "source_document": "3f36d4f26ada778d89cf5a7344be0b9e9a5223a3.pdf",
+    "company": "Origin Bancorp, Inc.",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  },
+  {
+    "question_id": "ERC100",
+    "question": "What was the Gross margin (%) for Ritchie Bros. Auctioneers Incorporated according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",
+    "kind": "number",
+    "expected_label": "ANSWERABLE",
+    "source_document": "78c71282723c2d66216cbba13183d19349d302b8.pdf",
+    "company": "Ritchie Bros. Auctioneers Incorporated",
+    "supporting_evidence_or_rationale": "Target report known from subset.json; the fact itself may be absent (the question allows N/A/False). Answers are not in the dataset."
+  }
+]
