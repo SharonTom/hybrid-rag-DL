@@ -25,6 +25,36 @@ uv run streamlit run ui/rag_ui.py
 uv run pytest
 ```
 
+## API keys and secrets
+
+Keys live in `.env`, which git ignores. Without any key the app still runs and answers
+with extractive quotes from the documents; with your own free keys (see `.env.example`)
+it writes answers with an LLM and can search the web.
+
+The team's keys are committed only in encrypted form, in `.env.enc`, using
+[SOPS](https://github.com/getsops/sops) with [age](https://github.com/FiloSottile/age).
+Only holders of a team private key can read it; everyone else sees `ENC[...]` values.
+
+Team members, once (`brew install sops age`), save the private key you were given to
+`~/.config/sops/age/keys.txt`, then:
+
+```bash
+export SOPS_AGE_KEY_FILE=~/.config/sops/age/keys.txt
+sops decrypt --input-type dotenv --output-type dotenv .env.enc > .env
+```
+
+After changing `.env`, re-encrypt it:
+
+```bash
+sops encrypt --input-type dotenv --output-type dotenv --filename-override .env .env > .env.enc
+```
+
+Adding a team member: they run `age-keygen -o ~/.config/sops/age/keys.txt` and send their
+public key (not secret); add it to `.sops.yaml` (comma-separated), then run
+`sops updatekeys --input-type dotenv .env.enc`. Never commit a private key. If one leaks,
+revoke the API keys at the providers: removing `.env.enc` from the repo does not remove
+it from git history.
+
 ## Pipeline
 
 1. **Ingestion**: PyMuPDF extraction, quality checks, structure-aware chunking.
