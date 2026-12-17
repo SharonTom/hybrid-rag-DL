@@ -39,11 +39,12 @@ class FakeWeb:
         return self.results
 
 
-def controller(reformulator=None, judge=None, web=None, attempts=2):
+def controller(reformulator=None, judge=None, web=None, attempts=2, straight_to_web=True):
     reranker = KeywordReranker()
     return CorrectiveRetrievalController(
         CorpusPipeline(CORPUS, reranker), reranker, GRADER,
         reformulator or StaticReformulator(), judge=judge, web_search=web, max_attempts=attempts,
+        incorrect_straight_to_web=straight_to_web,
     )
 
 
@@ -152,3 +153,135 @@ def test_reformulator_receives_attempt_numbers():
 def test_with_real_reformulator_without_llm():
     outcome = controller(QueryReformulator()).run("What is dropout and what is momentum?")
     assert outcome.status in {"accepted", "corrected", "ambiguous", "abstained"}
+
+
+def test_web_result_scoring_zero_is_kept():
+    # KeywordReranker offset 4: a web text with 4 question words scores exactly 0.0.
+    web = FakeWeb([WebSearchResult("Q", "https://en.wikipedia.org/wiki/Q", "alpha beta gamma delta")])
+    c = CorrectiveRetrievalController(
+        CorpusPipeline(CORPUS, KeywordReranker()), KeywordReranker(),
+        CrossEncoderEvidenceGrader(incorrect_threshold=-1.0, correct_threshold=0.0),
+        StaticReformulator(), web_search=web,
+    )
+    outcome = c.run("alpha beta gamma delta")
+    assert outcome.web_used
+    assert outcome.status == "web_fallback"
+
+
+def test_weak_web_evidence_is_graded_and_not_answered():
+    # Web text matches 2 of 5 words -> -2.0: clears the INCORRECT edge but grades AMBIGUOUS,
+    # which does not improve on local AMBIGUOUS evidence, so the web result is not used.
+    web = FakeWeb([WebSearchResult("M", "https://en.wikipedia.org/wiki/M", "momentum gradient trivia")])
+    outcome = controller(StaticReformulator(), web=web).run("Does momentum help gradient?")
+    assert not outcome.web_used
+    assert outcome.status == "ambiguous"
+    assert outcome.web_error
+
+
+def test_web_evidence_that_lifts_incorrect_to_ambiguous_is_answered_as_ambiguous():
+    web = FakeWeb([WebSearchResult("G", "https://en.wikipedia.org/wiki/G", "gluons quarks bind")])
+    outcome = controller(StaticReformulator(), web=web).run("Explain gluons quarks strong force")
+    assert outcome.web_used
+    assert outcome.final.category is EvidenceCategory.AMBIGUOUS
+    assert outcome.status == "ambiguous"
+
+
+def test_keep_filter_applies_before_grading():
+    deleted = uuid4()
+    corpus = [make_chunk("Dropout randomly zeroes activations during training to prevent overfitting.", deleted)]
+    reranker = KeywordReranker()
+    c = CorrectiveRetrievalController(
+        CorpusPipeline(corpus, reranker), reranker, GRADER, StaticReformulator(),
+        keep=lambda r: r.chunk.document_id != deleted,
+    )
+    outcome = c.run("How does dropout prevent overfitting during training randomly?")
+    assert outcome.initial.category is EvidenceCategory.INCORRECT
+    assert outcome.status == "abstained"
+
+
+def test_failed_corrective_retrieval_keeps_initial_evidence():
+    class FailsOnRewrite(CorpusPipeline):
+        def search(self, query, document_id=None):
+            if query.text == "rewritten":
+                raise RuntimeError("qdrant down")
+            return super().search(query, document_id)
+
+    reranker = KeywordReranker()
+    c = CorrectiveRetrievalController(
+        FailsOnRewrite(CORPUS, reranker), reranker, GRADER, StaticReformulator(["rewritten"]),
+    )
+    outcome = c.run("Does momentum help gradient?")
+    assert outcome.status == "ambiguous"
+    assert outcome.response.results
+    assert outcome.attempts[0].reason.startswith("Retrieval failed")
+
+
+def test_corrective_queries_skip_the_pipeline_reranker_when_hybrid_is_available():
+    class Hybrid:
+        def __init__(self, inner):
+            self.inner = inner
+
+        def search(self, query, document_id=None):
+            response = self.inner.search(query, document_id)
+            return response
+
+    reranker = KeywordReranker()
+    inner = CorpusPipeline(CORPUS, KeywordReranker())
+    pipeline = CorpusPipeline(CORPUS, reranker)
+    pipeline.hybrid_retriever = Hybrid(inner)
+    c = CorrectiveRetrievalController(pipeline, reranker, GRADER, StaticReformulator(["momentum descent"]))
+    c.run("Does momentum help gradient?")
+    assert pipeline.queries == ["Does momentum help gradient?"]  # rewrite went to the hybrid retriever
+    assert inner.queries == ["momentum descent"]
+
+
+GLUON_WEB = [WebSearchResult("Gluon", "https://en.wikipedia.org/wiki/Gluon",
+                             "Gluons bind quarks explain gluons quarks strong force.")]
+
+
+def test_incorrect_evidence_goes_straight_to_the_web_without_local_retries():
+    reformulator = StaticReformulator(["gluons"], ["quarks"])
+    web = FakeWeb(GLUON_WEB)
+    outcome = controller(reformulator, web=web).run("Explain gluons quarks strong force")
+    assert outcome.initial.category is EvidenceCategory.INCORRECT
+    assert reformulator.calls == []
+    assert outcome.attempts == []
+    assert web.calls == ["Explain gluons quarks strong force"]
+    assert outcome.status == "web_fallback"
+
+
+def test_incorrect_evidence_abstains_when_the_web_has_nothing_useful():
+    reformulator = StaticReformulator(["gluons"])
+    outcome = controller(reformulator, web=FakeWeb(error=WebSearchError("down"))).run("Explain gluons quarks")
+    assert reformulator.calls == []
+    assert outcome.status == "abstained"
+
+
+def test_straight_to_web_can_be_turned_off():
+    reformulator = StaticReformulator(["gluons"], ["quarks"])
+    web = FakeWeb(GLUON_WEB)
+    outcome = controller(reformulator, web=web, straight_to_web=False).run("Explain gluons quarks strong force")
+    assert reformulator.calls and reformulator.calls[0][0] == 1  # local retry ran
+    assert outcome.web_used
+
+
+def test_incorrect_evidence_still_retries_locally_without_web_search():
+    reformulator = StaticReformulator(["gluons"], ["quarks"])
+    controller(reformulator).run("Explain gluons quarks strong force")
+    assert reformulator.calls and reformulator.calls[0][0] == 1  # local retry ran
+
+
+def test_document_scoped_incorrect_evidence_still_retries_locally():
+    reformulator = StaticReformulator(["gluons"], ["quarks"])
+    web = FakeWeb(GLUON_WEB)
+    controller(reformulator, web=web).run("Explain gluons quarks strong force", document_id=DOC)
+    assert web.calls == []
+    assert reformulator.calls and reformulator.calls[0][0] == 1  # local retry ran
+
+
+def test_ambiguous_evidence_still_retries_locally_before_the_web():
+    reformulator = StaticReformulator(["momentum"], ["gradient"])
+    web = FakeWeb(GLUON_WEB)
+    outcome = controller(reformulator, web=web).run("Does momentum help gradient?")
+    assert outcome.initial.category is EvidenceCategory.AMBIGUOUS
+    assert reformulator.calls and reformulator.calls[0][0] == 1  # local retry ran

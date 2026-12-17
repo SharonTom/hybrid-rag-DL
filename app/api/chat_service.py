@@ -12,17 +12,27 @@ Flow (Phases 3 and 4):
 4. Citation validation: invalid markers are removed and the answer is
    rejected (abstain) when its statements are not backed by the cited
    evidence.
+5. Web follow-up: when an answer from the documents ends with a
+   "Not covered:" line, or the documents could not answer at all (the
+   model declined or the citation check failed), and web search is
+   available, the web is searched,
+   relevant results are added after the document evidence and the answer
+   is generated again. The new answer replaces the first one only if it
+   passes the citation check.
 """
 
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
+import re
+from concurrent.futures import Future, ThreadPoolExecutor
+from dataclasses import dataclass, replace
 from pathlib import Path
 from time import perf_counter
 from uuid import UUID
 
 from app.api.answer_generator import AnswerGenerator, Evidence, GeneratedAnswer, GenerationError
+from app.generation.citation_validator import NOT_COVERED_PREFIX
 from app.api.schemas import (
     AnswerMetrics,
     ChatResponse,
@@ -41,6 +51,14 @@ ABSTAIN_MESSAGE = "I can't answer this question based on the available documents
 
 
 @dataclass(frozen=True)
+class Rejected:
+    """A drafted answer that cannot be returned, and why."""
+
+    reason: str
+    generator: str = "none"
+
+
+@dataclass(frozen=True)
 class DocumentRecord:
     document_id: UUID
     filename: str
@@ -52,6 +70,43 @@ class DocumentRecord:
 
 def _is_web(result: RetrievalResult) -> bool:
     return result.chunk.metadata.get("source_type") == "web"
+
+
+_MISSING_LEAD = re.compile(
+    r"^(?:the\s+)?(?:provided\s+|supplied\s+|available\s+)?(?:evidence|documents?|passages?|context)\s+"
+    r"(?:does|do)\s+not\s+(?:contain|include|provide|state|mention|say|specify|cover|give)\s+"
+    r"(?:any\s+)?(?:information\s+)?(?:(?:about|on|regarding|of)\s+)?",
+    re.IGNORECASE,
+)
+
+
+def web_query_for(missing: str, question: str) -> str:
+    """A web search query for the part of the question the documents did not cover.
+
+    "The provided evidence does not state who founded HCA." -> "who founded HCA".
+    Falls back to the whole question when nothing useful is left.
+    """
+    query = _MISSING_LEAD.sub("", missing.strip()).strip(" .")
+    return query if len(query.split()) >= 2 else question
+
+
+_MULTI_PART = re.compile(r"\band\b|\bas well as\b|\balso\b|;", re.IGNORECASE)
+_PREFETCH_POOL = ThreadPoolExecutor(max_workers=4, thread_name_prefix="web-prefetch")
+_PREFETCH_WAIT_SECONDS = 20.0
+
+
+def looks_multi_part(question: str) -> bool:
+    """Whether a question probably asks for more than one thing (so may need the web for a part)."""
+    return question.count("?") > 1 or bool(_MULTI_PART.search(question))
+
+
+def _not_covered(answer: str) -> str | None:
+    """The text of the answer's "Not covered:" line, if it has one."""
+    for line in answer.splitlines():
+        stripped = line.strip()
+        if stripped.lower().startswith(NOT_COVERED_PREFIX.lower()):
+            return stripped[len(NOT_COVERED_PREFIX):].strip() or None
+    return None
 
 
 class ChatService:
@@ -67,6 +122,7 @@ class ChatService:
         citation_validator=None,
         corrective_controller=None,
         fallback_generator: AnswerGenerator | None = None,
+        web_prefetch: bool = False,
     ):
         self.retrieval_pipeline = retrieval_pipeline
         self.relevance_evaluator = relevance_evaluator
@@ -76,6 +132,7 @@ class ChatService:
         self.citation_validator = citation_validator
         self.corrective_controller = corrective_controller
         self.fallback_generator = fallback_generator
+        self.web_prefetch = web_prefetch
 
     # -- retrieval -------------------------------------------------------
     def _retrieve(self, question, document_id):
@@ -140,7 +197,11 @@ class ChatService:
 
         start = perf_counter()
         warnings: list[str] = []
-        retrieval, correction, abstain_reason = self._retrieve(question, document_id)
+        try:
+            retrieval, correction, abstain_reason = self._retrieve(question, document_id)
+        except Exception as exc:
+            logger.error("Retrieval failed: %s", exc)
+            raise RuntimeError(f"Retrieval failed: {exc}") from exc
         results = sorted(
             (r for r in retrieval.results if self._known(r)),
             key=lambda r: r.rerank_rank if r.rerank_rank is not None else r.rank,
@@ -158,43 +219,26 @@ class ChatService:
         if not results:
             return abstain("No retrieval results were found.")
 
-        # Step 12: context assembly.
-        if self.context_assembler is not None:
-            context = self.context_assembler.assemble(results)
-            selected = [(item.result, item.text) for item in context.items]
-            metrics.context_tokens = context.total_tokens
-        else:
-            selected = [(r, r.chunk.text) for r in results]
-        evidence = [
-            Evidence(number=i, text=text, label=self._label(r))
-            for i, (r, text) in enumerate(selected, 1)
-        ]
+        selected, evidence = self._evidence(results, metrics)
+        prefetch = self._start_prefetch(question, document_id, selected)
+        drafted = self._draft(question, evidence, warnings, metrics)
+        if isinstance(drafted, Rejected):
+            # The documents matched but could not answer: CRAG goes to the web.
+            rescue = None
+            if document_id is None and not any(_is_web(r) for r, _ in selected):
+                rescue = self._web_follow_up(question, question, results, metrics, correction, warnings, prefetch)
+            if rescue is None:
+                return abstain(drafted.reason, drafted.generator)
+            selected, evidence, drafted = rescue
+        answer, cited, generated, generator_name, draft_warnings = drafted
 
-        # Step 13: generation.
-        try:
-            generated, generator_name = self._generate(question, evidence, warnings)
-        except GenerationError as exc:
-            raise RuntimeError(f"Answer generation failed: {exc}") from exc
-        metrics.input_tokens = generated.input_tokens
-        metrics.output_tokens = generated.output_tokens
-
-        if generated.abstained or not generated.text.strip():
-            return abstain("The evidence found does not answer this question.", generator_name)
-
-        # Step 14: citation validation.
-        answer = generated.text
-        cited = list(generated.cited_numbers)
-        if self.citation_validator is not None:
-            check = self.citation_validator.validate(answer, {e.number: e.text for e in evidence})
-            if not check.is_valid:
-                logger.info("Answer rejected by citation check: %s", check.reason)
-                return abstain(check.reason, generator_name)
-            answer, cited = check.answer_text, list(check.cited_numbers)
-            if check.unsupported_sentences:
-                warnings.append(
-                    f"{len(check.unsupported_sentences)} statement(s) in this answer are not "
-                    "clearly backed by the cited passages."
-                )
+        # Step 15: the documents covered only part of the question -> ask the web.
+        missing = _not_covered(answer)
+        if missing and document_id is None and not any(_is_web(r) for r, _ in selected):
+            supplement = self._web_follow_up(question, missing, results, metrics, correction, warnings, prefetch)
+            if supplement is not None:
+                selected, evidence, (answer, cited, generated, generator_name, draft_warnings) = supplement
+        warnings.extend(draft_warnings)
 
         valid = [n for n in cited if 1 <= n <= len(selected)]
         if not valid:
@@ -243,6 +287,137 @@ class ChatService:
             correction=correction, warnings=warnings, generator=generator_name,
             provider=generated.provider, model=generated.model,
         )
+
+
+    # -- answer drafting ---------------------------------------------------
+    def _evidence(self, results, metrics):
+        """Step 12: context assembly -> (selected results with text, numbered evidence)."""
+        if self.context_assembler is not None:
+            context = self.context_assembler.assemble(results)
+            selected = [(item.result, item.text) for item in context.items]
+            metrics.context_tokens = context.total_tokens
+        else:
+            selected = [(r, r.chunk.text) for r in results]
+        evidence = [
+            Evidence(number=i, text=text, label=self._label(r))
+            for i, (r, text) in enumerate(selected, 1)
+        ]
+        return selected, evidence
+
+    def _draft(self, question, evidence, warnings, metrics):
+        """Steps 13 and 14: generate, then check citations.
+
+        Returns (answer, cited numbers, generated, generator name, warnings)
+        or a ``Rejected`` with the reason. Warnings are returned rather than
+        added, so a draft that is later replaced leaves none behind.
+        """
+        try:
+            generated, generator_name = self._generate(question, evidence, warnings)
+        except GenerationError as exc:
+            raise RuntimeError(f"Answer generation failed: {exc}") from exc
+        metrics.input_tokens = (metrics.input_tokens or 0) + (generated.input_tokens or 0)
+        metrics.output_tokens = (metrics.output_tokens or 0) + (generated.output_tokens or 0)
+
+        if generated.abstained or not generated.text.strip():
+            return Rejected("The evidence found does not answer this question.", generator_name)
+
+        answer = generated.text
+        cited = list(generated.cited_numbers)
+        draft_warnings: list[str] = []
+        if self.citation_validator is not None:
+            check = self.citation_validator.validate(answer, {e.number: e.text for e in evidence})
+            if not check.is_valid:
+                logger.info("Answer rejected by citation check: %s", check.reason)
+                return Rejected(check.reason, generator_name)
+            answer, cited = check.answer_text, list(check.cited_numbers)
+            if check.unsupported_sentences:
+                draft_warnings.append(
+                    f"{len(check.unsupported_sentences)} statement(s) in this answer are not "
+                    "clearly backed by the cited passages."
+                )
+        return answer, cited, generated, generator_name, draft_warnings
+
+    def _start_prefetch(self, question, document_id, selected) -> Future | None:
+        """Start a web search for the whole question while the first answer is written.
+
+        Only for multi-part questions that could need the web follow-up, so
+        single questions spend no web search.
+        """
+        controller = self.corrective_controller
+        if (
+            not self.web_prefetch
+            or document_id is not None
+            or getattr(controller, "web_search", None) is None
+            or not hasattr(controller, "search_web")
+            or any(_is_web(r) for r, _ in selected)
+            or not looks_multi_part(question)
+        ):
+            return None
+        return _PREFETCH_POOL.submit(controller.search_web, question)
+
+    def _web_follow_up(self, question, missing, results, metrics, correction, notes, prefetch=None):
+        """Search the web for what the documents did not cover and answer again.
+
+        Returns (selected, evidence, draft) for the new answer, or None to
+        keep the first answer (web off, nothing relevant, or the new answer
+        failed its checks).
+        """
+        supplement = getattr(self.corrective_controller, "web_supplement", None)
+        if supplement is None or getattr(self.corrective_controller, "web_search", True) is None:
+            return None
+        query = web_query_for(missing, question)
+
+        def unused(reason):
+            # Say that the web was searched, so a remaining "Not covered" is not a silent gap.
+            if correction is not None:
+                correction.web_query = query
+                correction.web_error = reason
+            notes.append(f'Searched the web for "{query}", but {reason}')
+            return None
+
+        prefetched = None
+        if prefetch is not None:
+            try:
+                raw, _ = prefetch.result(timeout=_PREFETCH_WAIT_SECONDS)
+                prefetched = (question, raw)
+            except Exception as exc:  # timeout or search crash: fall back to the targeted search
+                logger.info("Web prefetch unusable (%s); searching now", exc)
+        if prefetched is not None:
+            web, error = supplement(question, search_query=query, prefetched=prefetched)
+        else:
+            web, error = supplement(question, search_query=query)
+        if not web:
+            logger.info("Web follow-up for %r found nothing usable (%s)", missing, error)
+            return unused("found no relevant result." if not error or "relevant" in error or "no results" in error
+                          else f"the search failed ({error}).")
+        local = [r for r in results if not _is_web(r)]
+        next_rank = len(local) + 1
+        combined = local + [replace(r, rerank_rank=next_rank + i) for i, r in enumerate(web)]
+        selected, evidence = self._evidence(combined, metrics)
+        if not any(_is_web(r) for r, _ in selected):
+            return unused("the web results did not fit in the answer context.")
+        fallback_notes: list[str] = []
+        try:
+            drafted = self._draft(question, evidence, fallback_notes, metrics)
+        except RuntimeError as exc:
+            logger.info("Web follow-up generation failed (%s); keeping the document answer", exc)
+            return unused("the language model failed while using the web results.")
+        if fallback_notes:  # the LLM failed and the extractive fallback answered: keep the LLM answer
+            return unused("the language model was unavailable to use the web results.")
+        if isinstance(drafted, Rejected):
+            logger.info("Web follow-up answer rejected (%s); keeping the document answer", drafted.reason)
+            return unused("the answer using the web results failed the citation check.")
+        web_numbers = {i for i, (r, _) in enumerate(selected, 1) if _is_web(r)}
+        if not web_numbers & set(drafted[1]):
+            # The web added nothing the answer could use: keep the honest first answer.
+            logger.info("Web follow-up answer cites no web source; keeping the document answer")
+            return unused("none of the results answered it.")
+        if correction is not None:
+            correction.web_query = query
+            correction.web_used = True
+            correction.status = "web_supplement"
+        logger.info("Web follow-up added %d web results for: %s", len(web), missing)
+        return selected, evidence, drafted
 
     @staticmethod
     def _renumber(answer: str, renumber: dict[int, int]) -> str:

@@ -7,7 +7,7 @@ import pytest
 
 from app.api.answer_generator import ExtractiveAnswerGenerator
 from app.api.chat_service import ABSTAIN_MESSAGE, ChatService, DocumentRecord
-from app.generation.citation_validator import CitationValidator
+from app.generation.citation_validator import INSUFFICIENT_EVIDENCE_MARKER, CitationValidator
 from app.generation.context_assembler import ContextAssembler
 from app.generation.llm_answer_generator import LLMAnswerGenerator
 from app.infrastructure.llm import LLMProviderError
@@ -69,7 +69,7 @@ def test_hallucinated_answer_is_rejected():
 
 
 def test_model_says_insufficient_evidence():
-    body = service(["INSUFFICIENT_EVIDENCE"]).ask("What is the learning rate schedule?")
+    body = service([INSUFFICIENT_EVIDENCE_MARKER]).ask("What is the learning rate schedule?")
     assert not body.answered and body.citations == []
 
 
@@ -143,3 +143,226 @@ def test_crag_abstention_reason_is_reported():
     assert not body.answered
     assert body.correction.final_category == EvidenceCategory.INCORRECT.value
     assert "indexed documents" in body.abstain_reason
+
+
+def test_retrieval_failure_becomes_a_runtime_error():
+    class Broken:
+        def search(self, query, document_id=None):
+            raise ValueError("qdrant down")
+
+    svc = ChatService(Broken(), RelevanceEvaluator(0.0), ExtractiveAnswerGenerator(), DOCS)
+    with pytest.raises(RuntimeError, match="Retrieval failed"):
+        svc.ask("anything?")
+
+
+# -- web follow-up for the part the documents did not cover ---------------------------------
+
+MIXED_QUESTION = "Does dropout zero activations during training, and who introduced dropout?"
+DOC_REPLY = "Dropout zeroes activations during training [1].\nNot covered: who introduced dropout."
+FOUNDER_PAGE = WebSearchResult(
+    "Dropout (neural networks)", "https://en.wikipedia.org/wiki/Dropout_(neural_networks)",
+    "Dropout was introduced by Hinton and colleagues in 2012 to reduce overfitting.",
+)
+
+
+class ListWeb:
+    def __init__(self, results):
+        self.results, self.calls = results, []
+
+    def search(self, query):
+        self.calls.append(query)
+        return list(self.results)
+
+
+def mixed_service(replies, web=None, fallback=False, prefetch=False):
+    """Local evidence grades CORRECT for the dropout part; the web may hold the rest."""
+    reranker = KeywordReranker(offset=2.0)
+    controller = CorrectiveRetrievalController(
+        CorpusPipeline([make_chunk(DROPOUT, DOC, 2, 0)], reranker), reranker,
+        CrossEncoderEvidenceGrader(-1.0, 3.0), reformulator=type("R", (), {"reformulate": lambda *a, **k: []})(),
+        web_search=web,
+    )
+    llm = FakeLLM(*replies)
+    svc = ChatService(
+        retrieval_pipeline=None, relevance_evaluator=None,
+        answer_generator=LLMAnswerGenerator(llm), documents=dict(DOCS),
+        context_assembler=ContextAssembler(2000), citation_validator=CitationValidator(),
+        corrective_controller=controller,
+        fallback_generator=ExtractiveAnswerGenerator() if fallback else None,
+        web_prefetch=prefetch,
+    )
+    return svc, llm
+
+
+def test_not_covered_part_is_answered_from_the_web():
+    web = ListWeb([FOUNDER_PAGE])
+    second = ("Dropout zeroes activations during training [1]. "
+              "Dropout was introduced by Hinton and colleagues in 2012 [2].")
+    svc, llm = mixed_service([DOC_REPLY, second], web=web)
+    body = svc.ask(MIXED_QUESTION)
+    assert body.answered
+    assert "Hinton" in body.answer and "Not covered" not in body.answer
+    assert [c.source_type for c in body.citations] == ["document", "web"]
+    assert body.documents[0].filename == "optim.pdf"
+    assert body.web_sources[0].url == FOUNDER_PAGE.url
+    assert body.correction.initial_category == "CORRECT"
+    assert body.correction.status == "web_supplement" and body.correction.web_used
+    assert any("web" in w for w in body.warnings)
+    assert len(llm.calls) == 2 and web.calls == ["who introduced dropout"]
+
+
+def test_no_web_follow_up_without_web_search():
+    svc, llm = mixed_service([DOC_REPLY], web=None)
+    body = svc.ask(MIXED_QUESTION)
+    assert body.answered and "Not covered: who introduced dropout." in body.answer
+    assert len(llm.calls) == 1
+
+
+def test_no_web_follow_up_for_document_scoped_questions():
+    web = ListWeb([FOUNDER_PAGE])
+    svc, llm = mixed_service([DOC_REPLY], web=web)
+    body = svc.ask(MIXED_QUESTION, document_id=DOC)
+    assert body.answered and "Not covered" in body.answer
+    assert web.calls == [] and len(llm.calls) == 1
+
+
+def test_no_web_follow_up_when_the_answer_is_complete():
+    web = ListWeb([FOUNDER_PAGE])
+    svc, llm = mixed_service(["Dropout zeroes activations during training [1]."], web=web)
+    body = svc.ask(MIXED_QUESTION)
+    assert body.answered and web.calls == [] and len(llm.calls) == 1
+
+
+def test_irrelevant_web_results_keep_the_document_answer():
+    web = ListWeb([WebSearchResult("Cat", "https://en.wikipedia.org/wiki/Cat", "Cats are mammals.")])
+    svc, llm = mixed_service([DOC_REPLY], web=web)
+    body = svc.ask(MIXED_QUESTION)
+    assert body.answered and "Not covered" in body.answer
+    assert [c.source_type for c in body.citations] == ["document"]
+    assert body.correction.web_error and not body.correction.web_used
+    assert len(llm.calls) == 1
+
+
+def test_follow_up_answer_that_fails_the_citation_check_keeps_the_document_answer():
+    web = ListWeb([FOUNDER_PAGE])
+    bad = "Dropout zeroes activations during training [1]. Bananas grow on tall tropical plants [2]."
+    svc, _ = mixed_service([DOC_REPLY, bad], web=web)
+    body = svc.ask(MIXED_QUESTION)
+    assert body.answered and "Not covered" in body.answer and "Bananas" not in body.answer
+    assert [c.source_type for c in body.citations] == ["document"]
+    assert body.correction.status == "accepted"
+
+
+def test_llm_failure_in_the_follow_up_keeps_the_document_answer():
+    web = ListWeb([FOUNDER_PAGE])
+    svc, _ = mixed_service([DOC_REPLY, LLMProviderError("down", transient=False)], web=web, fallback=True)
+    body = svc.ask(MIXED_QUESTION)
+    assert body.answered and body.generator == "llm"
+    assert "Not covered" in body.answer
+    assert not any("quotes the documents directly" in w for w in body.warnings)
+
+
+def test_follow_up_answer_without_a_web_citation_keeps_the_not_covered_line():
+    web = ListWeb([FOUNDER_PAGE])
+    # The model drops the "Not covered" line but uses nothing from the web.
+    svc, llm = mixed_service([DOC_REPLY, "Dropout zeroes activations during training [1]."], web=web)
+    body = svc.ask(MIXED_QUESTION)
+    assert body.answered and "Not covered: who introduced dropout." in body.answer
+    assert [c.source_type for c in body.citations] == ["document"]
+    assert len(llm.calls) == 2
+
+
+def test_web_query_targets_the_missing_part():
+    from app.api.chat_service import web_query_for
+
+    assert web_query_for(
+        "The provided evidence does not contain information about who founded Liberty Broadband.", "Q?"
+    ) == "who founded Liberty Broadband"
+    assert web_query_for("The evidence does not state who founded HCA.", "Q?") == "who founded HCA"
+    assert web_query_for("Who founded Playtech.", "Q?") == "Who founded Playtech"
+    assert web_query_for("everything.", "Full question?") == "Full question?"
+
+
+def test_document_refusal_falls_back_to_the_web():
+    web = ListWeb([FOUNDER_PAGE])
+    second = "Dropout was introduced by Hinton and colleagues in 2012 [2]."
+    svc, llm = mixed_service([INSUFFICIENT_EVIDENCE_MARKER, second], web=web)
+    body = svc.ask(MIXED_QUESTION)
+    assert body.answered and "Hinton" in body.answer
+    assert [c.source_type for c in body.citations] == ["web"]
+    assert body.correction.status == "web_supplement"
+    assert web.calls == [MIXED_QUESTION]
+
+
+def test_document_refusal_without_web_still_abstains():
+    svc, llm = mixed_service([INSUFFICIENT_EVIDENCE_MARKER], web=None)
+    body = svc.ask(MIXED_QUESTION)
+    assert not body.answered and len(llm.calls) == 1
+
+
+def test_unused_web_search_is_reported():
+    web = ListWeb([WebSearchResult("Cat", "https://en.wikipedia.org/wiki/Cat", "Cats are mammals.")])
+    svc, _ = mixed_service([DOC_REPLY], web=web)
+    body = svc.ask(MIXED_QUESTION)
+    assert "Not covered" in body.answer
+    assert body.correction.web_query == "who introduced dropout"
+    assert any('Searched the web for "who introduced dropout"' in w for w in body.warnings)
+
+
+def test_web_answer_that_ignores_the_web_is_reported():
+    web = ListWeb([FOUNDER_PAGE])
+    svc, _ = mixed_service([DOC_REPLY, "Dropout zeroes activations during training [1]."], web=web)
+    body = svc.ask(MIXED_QUESTION)
+    assert any("none of the results answered it" in w for w in body.warnings)
+
+
+def test_used_web_search_records_its_query():
+    web = ListWeb([FOUNDER_PAGE])
+    second = "Dropout zeroes activations during training [1]. Dropout was introduced by Hinton and colleagues in 2012 [2]."
+    svc, _ = mixed_service([DOC_REPLY, second], web=web)
+    body = svc.ask(MIXED_QUESTION)
+    assert body.correction.web_query == "who introduced dropout"
+    assert not any("Searched the web" in w for w in body.warnings)
+
+
+
+def test_prefetched_web_results_are_used_without_a_second_search():
+    web = ListWeb([FOUNDER_PAGE])
+    second = ("Dropout zeroes activations during training [1]. "
+              "Dropout was introduced by Hinton and colleagues in 2012 [2].")
+    svc, _ = mixed_service([DOC_REPLY, second], web=web, prefetch=True)
+    body = svc.ask(MIXED_QUESTION)
+    assert "Hinton" in body.answer and body.correction.status == "web_supplement"
+    assert web.calls == [MIXED_QUESTION]  # the prefetch only; the targeted search was not needed
+
+
+def test_off_target_prefetch_falls_back_to_the_targeted_search():
+    class TwoWeb:
+        def __init__(self):
+            self.calls = []
+
+        def search(self, query):
+            self.calls.append(query)
+            if len(self.calls) == 1:
+                return [WebSearchResult("Cat", "https://en.wikipedia.org/wiki/Cat", "Cats are mammals.")]
+            return [FOUNDER_PAGE]
+
+    web = TwoWeb()
+    second = ("Dropout zeroes activations during training [1]. "
+              "Dropout was introduced by Hinton and colleagues in 2012 [2].")
+    svc, _ = mixed_service([DOC_REPLY, second], web=web, prefetch=True)
+    body = svc.ask(MIXED_QUESTION)
+    assert "Hinton" in body.answer
+    assert web.calls == [MIXED_QUESTION, "who introduced dropout"]
+
+
+def test_single_part_questions_do_not_prefetch():
+    from app.api.chat_service import looks_multi_part
+
+    web = ListWeb([FOUNDER_PAGE])
+    svc, _ = mixed_service(["Dropout zeroes activations during training [1]."], web=web, prefetch=True)
+    svc.ask("Does dropout zero activations during training?")
+    assert web.calls == []
+    assert looks_multi_part("How many hospitals, and who founded HCA?")
+    assert looks_multi_part("What is X? Who founded Y?")
+    assert not looks_multi_part("How many hospitals did HCA operate?")
