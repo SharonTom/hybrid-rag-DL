@@ -12,7 +12,8 @@ import re
 from dataclasses import dataclass
 from typing import Protocol
 
-_SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+")
+from app.generation.citation_validator import split_sentences
+
 _WORD = re.compile(r"[a-z0-9]+")
 _STOPWORDS = frozenset(
     "a an and are as at be by can do does for from how in is it of on or "
@@ -71,7 +72,7 @@ class ExtractiveAnswerGenerator:
         for position, item in enumerate(evidence[: self.max_sources]):
             sentences = [
                 " ".join(s.split())
-                for s in _SENTENCE_SPLIT.split(item.text)
+                for s in split_sentences(item.text)
                 if len(s.split()) >= 4
             ]
             for order, sentence in enumerate(sentences):
